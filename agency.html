@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Agency | Codexa</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.13.3/dist/cdn.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: { sans: ['Manrope', 'sans-serif'], display: ['Syne', 'sans-serif'] },
+            colors: { codexa: { black: '#050505', dark: '#0a0a0a', gray: '#1a1a1a', lightGray: '#2a2a2a', accent: '#ccff00', accentHover: '#b3e600' } },
+            backgroundImage: { 'noise': "url('https://grainy-gradients.vercel.app/noise.svg')" },
+          }
+        }
+      }
+    </script>
+    <style>body { background-color: #050505; color: #ffffff; } .text-outline { -webkit-text-stroke: 1px rgba(255, 255, 255, 0.3); color: transparent; } ::selection { background-color: #ccff00; color: #000000; }</style>
+  </head>
+  <body class="bg-codexa-black text-white antialiased" x-data="{ mobileMenuOpen: false }">
+    <header x-data="{ isScrolled: false }" @scroll.window="isScrolled = (window.pageYOffset > 20)" :class="isScrolled ? 'bg-codexa-black/70 backdrop-blur-xl border-white/10 py-4' : 'bg-transparent border-transparent py-6'" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500 border-b">
+      <div class="container mx-auto px-6 flex items-center justify-between">
+        <a href="index.html" class="font-display font-black text-2xl tracking-tighter text-white">CODEXA<span class="text-codexa-accent">.</span></a>
+        <nav class="hidden md:flex items-center gap-10">
+            <a href="services.html" class="text-xs font-bold text-gray-300 hover:text-white transition-colors uppercase tracking-[0.2em]">Services</a>
+            <a href="work.html" class="text-xs font-bold text-gray-300 hover:text-white transition-colors uppercase tracking-[0.2em]">Work</a>
+            <a href="agency.html" class="text-xs font-bold text-white transition-colors uppercase tracking-[0.2em] border-b-2 border-codexa-accent">Agency</a>
+            <a href="#contact" class="text-xs font-bold text-gray-300 hover:text-white transition-colors uppercase tracking-[0.2em]">Contact</a>
+        </nav>
+        <button class="md:hidden text-white p-2 z-50 relative" @click="mobileMenuOpen = !mobileMenuOpen"><i data-lucide="menu"></i></button>
+      </div>
+       <div class="fixed inset-0 bg-codexa-black z-40 flex flex-col items-center justify-center transition-all duration-700 ease-in-out md:hidden" :class="mobileMenuOpen ? 'opacity-100 visible' : 'opacity-0 invisible pointer-events-none'">
+        <nav class="flex flex-col items-center gap-10 relative z-10">
+          <a href="services.html" class="font-display text-5xl font-bold text-transparent text-outline hover:text-white transition-all duration-300 uppercase tracking-tighter">Services</a>
+          <a href="work.html" class="font-display text-5xl font-bold text-transparent text-outline hover:text-white transition-all duration-300 uppercase tracking-tighter">Work</a>
+          <a href="agency.html" class="font-display text-5xl font-bold text-white uppercase tracking-tighter">Agency</a>
+          <a href="#contact" @click="mobileMenuOpen = false" class="font-display text-5xl font-bold text-transparent text-outline hover:text-white transition-all duration-300 uppercase tracking-tighter">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="pt-32">
+       <section class="py-20 relative">
+        <div class="container mx-auto px-6">
+           <div class="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+            <div>
+              <span class="text-codexa-accent font-mono text-sm tracking-[0.3em] uppercase mb-4 block">About Us</span>
+              <h1 class="font-display text-5xl md:text-7xl font-bold uppercase mb-10 leading-tight">
+                We are the <br />
+                <span class="text-codexa-accent">Outliers.</span>
+              </h1>
+              <div class="space-y-8 text-lg md:text-xl text-gray-400 font-light leading-relaxed">
+                <p>
+                  Codexa isn't just an agency; it's a collective of visionaries, rule-breakers, and technical wizards. We believe that true innovation happens at the edge of comfort.
+                </p>
+                <p>
+                  Founded in 2014, we've spent a decade redefining what's possible in the digital space, helping ambitious brands turn abstract ideas into market-shaping realities.
+                </p>
+              </div>
+              <div class="grid grid-cols-2 gap-10 mt-16">
+                <div>
+                  <span class="block font-display text-6xl font-bold text-white mb-2">10<span class="text-codexa-accent">+</span></span>
+                  <span class="text-sm font-mono uppercase tracking-widest text-gray-500">Years Experience</span>
+                </div>
+                <div>
+                  <span class="block font-display text-6xl font-bold text-white mb-2">50<span class="text-codexa-accent">+</span></span>
+                  <span class="text-sm font-mono uppercase tracking-widest text-gray-500">Global Awards</span>
+                </div>
+              </div>
+            </div>
+            <div class="relative">
+               <div class="aspect-square bg-codexa-dark overflow-hidden relative grayscale hover:grayscale-0 transition-all duration-700">
+                 <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=2070&auto=format&fit=crop" class="w-full h-full object-cover opacity-80" />
+                 <div class="absolute bottom-10 left-10">
+                    <p class="font-display text-3xl font-bold text-white max-w-xs uppercase leading-none">Strategy <br/> meets <br/> Soul</p>
+                 </div>
+               </div>
+            </div>
+           </div>
+        </div>
+       </section>
+       
+       <section class="py-20 bg-codexa-dark border-y border-white/10">
+          <div class="container mx-auto px-6 text-center">
+              <h3 class="font-display text-4xl font-bold uppercase mb-12">Our Core Values</h3>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+                  <div class="p-8 border border-white/5 hover:border-codexa-accent transition-colors">
+                      <h4 class="text-xl font-bold uppercase mb-4 text-white">Radical Transparency</h4>
+                      <p class="text-gray-400">No hidden fees, no jargon. Just honest collaboration.</p>
+                  </div>
+                   <div class="p-8 border border-white/5 hover:border-codexa-accent transition-colors">
+                      <h4 class="text-xl font-bold uppercase mb-4 text-white">Design First</h4>
+                      <p class="text-gray-400">Aesthetics are not an afterthought, they are the foundation.</p>
+                  </div>
+                   <div class="p-8 border border-white/5 hover:border-codexa-accent transition-colors">
+                      <h4 class="text-xl font-bold uppercase mb-4 text-white">Tech Forward</h4>
+                      <p class="text-gray-400">We don't follow trends, we build the tech that defines them.</p>
+                  </div>
+              </div>
+          </div>
+       </section>
+
+       <section id="contact" class="py-32 bg-codexa-black relative">
+         <div class="container mx-auto px-6 text-center">
+            <h2 class="font-display text-5xl md:text-7xl font-black uppercase mb-8">Join the movement</h2>
+            <a href="mailto:hello@codexa.com" class="bg-codexa-accent text-black px-12 py-5 text-xl font-bold inline-block hover:bg-white transition-colors">Get in touch</a>
+         </div>
+       </section>
+    </main>
+    <footer class="bg-codexa-black py-10 border-t border-white/10 text-center text-gray-500 text-sm uppercase tracking-widest">
+        &copy; 2024 Codexa.
+    </footer>
+    <script>lucide.createIcons();</script>
+  </body>
+</html>
