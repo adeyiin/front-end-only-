@@ -17,20 +17,142 @@
             backgroundImage: { 'noise': "url('https://grainy-gradients.vercel.app/noise.svg')" },
             animation: { 
               'slide-up': 'slideUp 1s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+              'fade-in': 'fadeIn 0.5s ease-out forwards',
             },
             keyframes: { 
               slideUp: {
                 '0%': { transform: 'translateY(40px)', opacity: '0' },
                 '100%': { transform: 'translateY(0)', opacity: '1' },
               },
+              fadeIn: {
+                '0%': { opacity: '0' },
+                '100%': { opacity: '1' },
+              }
             }
           }
         }
       }
     </script>
-    <style>body { background-color: #050505; color: #ffffff; } .text-outline { -webkit-text-stroke: 1px rgba(255, 255, 255, 0.3); color: transparent; } ::selection { background-color: #ccff00; color: #000000; }</style>
+    <style>
+      body { background-color: #050505; color: #ffffff; } 
+      .text-outline { -webkit-text-stroke: 1px rgba(255, 255, 255, 0.3); color: transparent; } 
+      ::selection { background-color: #ccff00; color: #000000; }
+      .no-scroll { overflow: hidden; }
+      /* Typography for blog content */
+      .prose p { margin-bottom: 1.5em; line-height: 1.8; color: #9ca3af; }
+      .prose h3 { font-family: 'Syne', sans-serif; font-size: 1.5rem; font-weight: 700; color: white; margin-top: 2em; margin-bottom: 1em; text-transform: uppercase; }
+      .prose ul { list-style-type: disc; padding-left: 1.5em; margin-bottom: 1.5em; color: #9ca3af; }
+      .prose li { margin-bottom: 0.5em; }
+    </style>
   </head>
-  <body class="bg-codexa-black text-white antialiased" x-data="{ mobileMenuOpen: false }">
+  <body 
+    class="bg-codexa-black text-white antialiased" 
+    x-data="{ 
+      mobileMenuOpen: false,
+      selectedPost: null,
+      posts: [
+        {
+          id: 1,
+          title: 'Web Design Trends for 2025',
+          category: 'Design',
+          date: 'Oct 24, 2024',
+          readTime: '5 Min Read',
+          image: 'https://images.unsplash.com/photo-1547658719-da2b51169166?q=80&w=2064&auto=format&fit=crop',
+          excerpt: 'Explore how minimalism and micro-interactions are shaping the next generation of web user interfaces.',
+          content: `
+            <p>As we barrel towards the middle of the decade, web design is shedding its skin once again. The clutter of the early 2020s is giving way to a new era of hyper-minimalism, but with a twist: it's alive. We are seeing a shift where static pages are becoming obsolete, replaced by fluid, reactive interfaces that respond to the user's every move.</p>
+            <h3>The Rise of Micro-Interactions</h3>
+            <p>Micro-interactions are the subtle animations that provide feedback and guidance. A button that morphs into a loading spinner, a card that elevates when hovered, or a navigation menu that responds to scroll velocity. In 2025, these aren't just decorative; they are essential for accessibility and user intuition.</p>
+            <h3>Dark Mode as Standard</h3>
+            <p>Dark mode is no longer a toggle buried in settings; it is often the default. With the prevalence of OLED screens on mobile devices, dark interfaces save battery life and reduce eye strain. Designers are now treating 'Dark Mode' as the primary canvas, using neon accents and high-contrast typography to create depth without relying on shadows.</p>
+            <h3>3D Integration</h3>
+            <p>With libraries like Three.js becoming more performant, we are seeing 3D elements integrated seamlessly into the DOM. It's not about heavy, laggy models anymore, but lightweight, interactive objects that add a layer of tangibility to the digital experience.</p>
+          `,
+          isFeatured: true
+        },
+        {
+          id: 2,
+          title: 'Maximizing Ad Spend ROI',
+          category: 'Marketing',
+          date: 'Nov 02, 2024',
+          readTime: '8 Min Read',
+          image: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?q=80&w=2070&auto=format&fit=crop',
+          excerpt: 'A deep dive into cross-channel attribution and how to stop wasting money on low-intent clicks.',
+          content: `
+            <p>Throwing money at Facebook and Google Ads is easy. Getting a return on that investment is an art form. In the current landscape of privacy regulations and cookie-less tracking, relying on last-click attribution is a recipe for disaster.</p>
+            <h3>The Fall of Third-Party Cookies</h3>
+            <p>With major browsers phasing out third-party cookies, marketers are forced to rely on first-party data. This means building your own lists, fostering community, and using server-side tracking (CAPI) to feed data back to ad platforms securely.</p>
+            <h3>Creative is the New Targeting</h3>
+            <p>AI algorithms have become so sophisticated that manual targeting is becoming less effective. The platforms know who to show your ad to. Your job is to create the content that stops the scroll. We are seeing a shift towards 'lo-fi', user-generated content (UGC) performing significantly better than polished studio productions.</p>
+            <h3>Cross-Channel Synergy</h3>
+            <p>Your customers don't live on one platform. They see you on TikTok, search for you on Google, and finally convert via an email retargeting campaign. Understanding this journey requires a holistic view of your data, moving away from siloed metrics.</p>
+          `,
+          isFeatured: true
+        },
+        {
+          id: 3,
+          title: 'AI in Creative Workflows',
+          category: 'Technology',
+          date: 'Nov 15, 2024',
+          readTime: '6 Min Read',
+          image: 'https://images.unsplash.com/photo-1620712943543-bcc4688e7485?q=80&w=1965&auto=format&fit=crop',
+          excerpt: 'How generative AI is augmenting human creativity rather than replacing it.',
+          content: `
+            <p>The fear that AI will replace artists is fading, replaced by the realization that AI is the most powerful tool creative professionals have ever had. It is not about generating final output, but about accelerating the messy middle of the creative process.</p>
+            <h3>Ideation at Warp Speed</h3>
+            <p>Tools like Midjourney and ChatGPT allow designers and copywriters to generate dozens of concepts in minutes. This rapid prototyping phase means we can explore directions that would have been too time-consuming to consider previously.</p>
+            <h3>The Human Touch</h3>
+            <p>AI is great at average. It aggregates the internet's knowledge. But it lacks a soul, a point of view. The role of the creative is shifting from 'maker' to 'curator' and 'director'. We guide the AI, refine its output, and inject the emotional resonance that algorithms cannot replicate.</p>
+          `,
+          isFeatured: false
+        },
+        {
+          id: 4,
+          title: 'The Return of Retro',
+          category: 'Branding',
+          date: 'Nov 10, 2024',
+          readTime: '4 Min Read',
+          image: 'https://images.unsplash.com/photo-1550745165-9bc0b252726f?q=80&w=2070&auto=format&fit=crop',
+          excerpt: 'Why 90s aesthetics are making a massive comeback in digital product design.',
+          content: `
+            <p>Nostalgia is a powerful drug. We are seeing a massive resurgence of 90s and Y2K aesthetics in branding and web design. Think pixel art, brutalist typography, and raw, unpolished visuals.</p>
+            <h3>Digital Brutalism</h3>
+            <p>This trend rejects the clean, corporate Memphis design that dominated the 2010s. It embraces ugliness, asymmetry, and raw HTML elements. It feels honest, authentic, and stands out in a sea of identical SaaS landing pages.</p>
+            <h3>Vaporwave & Glitch</h3>
+            <p>Color palettes are shifting to neon pinks, purples, and cyans. Glitch effects and CRT monitor filters add a layer of texture that makes digital objects feel physical and aged.</p>
+          `,
+          isFeatured: false
+        },
+        {
+          id: 5,
+          title: 'Data Privacy in 2024',
+          category: 'Analytics',
+          date: 'Oct 05, 2024',
+          readTime: '7 Min Read',
+          image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=2070&auto=format&fit=crop',
+          excerpt: 'Navigating the new landscape of cookies, consent, and user tracking.',
+          content: `
+            <p>Privacy is no longer a legal compliance checkbox; it is a brand asset. Users are increasingly aware of how their data is used, and they trust brands that respect their boundaries.</p>
+            <h3>Consent Mode V2</h3>
+            <p>With Google's recent updates, properly implementing consent mode is mandatory for running ads in the EU. This ensures that you respect user choices while still recovering modeled conversion data.</p>
+            <h3>Zero-Party Data</h3>
+            <p>The smartest brands are asking users directly for data. Quizzes, preferences centers, and interactive onboarding flows allow users to tell you exactly what they want, bypassing the need for creepy tracking pixels.</p>
+          `,
+          isFeatured: false
+        }
+      ],
+      get featuredPosts() { return this.posts.filter(p => p.isFeatured) },
+      get recentPosts() { return this.posts.filter(p => !p.isFeatured) },
+      openPost(post) {
+        this.selectedPost = post;
+        document.body.classList.add('no-scroll');
+      },
+      closePost() {
+        this.selectedPost = null;
+        document.body.classList.remove('no-scroll');
+      }
+    }"
+  >
     <header x-data="{ isScrolled: false }" @scroll.window="isScrolled = (window.pageYOffset > 20)" :class="isScrolled ? 'bg-codexa-black/70 backdrop-blur-xl border-white/10 py-4' : 'bg-transparent border-transparent py-6'" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500 border-b">
       <div class="container mx-auto px-6 flex items-center justify-between">
         <a href="index.html" class="font-display font-black text-2xl tracking-tighter text-white">CODEXA<span class="text-codexa-accent">.</span></a>
@@ -76,53 +198,30 @@
          <div class="container mx-auto px-6">
            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 opacity-0 animate-slide-up" style="animation-delay: 0.4s">
              
-             <!-- Featured Post 1 -->
-             <article class="group cursor-pointer">
-               <div class="relative overflow-hidden rounded-3xl aspect-[16/10] mb-8 border border-white/10">
-                 <img src="https://images.unsplash.com/photo-1547658719-da2b51169166?q=80&w=2064&auto=format&fit=crop" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" alt="Web Design">
-                 <div class="absolute top-6 left-6">
-                   <span class="bg-codexa-accent text-black text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Design</span>
+             <!-- Dynamic Featured Posts Loop -->
+             <template x-for="post in featuredPosts" :key="post.id">
+               <article class="group cursor-pointer" @click="openPost(post)">
+                 <div class="relative overflow-hidden rounded-3xl aspect-[16/10] mb-8 border border-white/10">
+                   <img :src="post.image" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" :alt="post.title">
+                   <div class="absolute top-6 left-6">
+                     <span class="bg-codexa-accent text-black text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider" x-text="post.category"></span>
+                   </div>
                  </div>
-               </div>
-               <div class="space-y-4">
-                 <div class="flex items-center gap-4 text-xs font-mono text-gray-500 uppercase tracking-widest">
-                   <span>Oct 24, 2024</span>
-                   <span class="w-1 h-1 rounded-full bg-codexa-accent"></span>
-                   <span>5 Min Read</span>
+                 <div class="space-y-4">
+                   <div class="flex items-center gap-4 text-xs font-mono text-gray-500 uppercase tracking-widest">
+                     <span x-text="post.date"></span>
+                     <span class="w-1 h-1 rounded-full bg-codexa-accent"></span>
+                     <span x-text="post.readTime"></span>
+                   </div>
+                   <h2 class="font-display text-3xl md:text-4xl font-bold uppercase group-hover:text-codexa-accent transition-colors" x-text="post.title"></h2>
+                   <p class="text-gray-400 leading-relaxed" x-text="post.excerpt"></p>
+                   <button class="inline-flex items-center gap-2 text-codexa-accent font-bold uppercase text-sm tracking-widest group-hover:gap-4 transition-all">
+                     Read Article <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                   </button>
                  </div>
-                 <h2 class="font-display text-3xl md:text-4xl font-bold uppercase group-hover:text-codexa-accent transition-colors">Web Design Trends for 2025</h2>
-                 <p class="text-gray-400 leading-relaxed">
-                   Explore how minimalism and micro-interactions are shaping the next generation of web user interfaces.
-                 </p>
-                 <a href="#" class="inline-flex items-center gap-2 text-codexa-accent font-bold uppercase text-sm tracking-widest group-hover:gap-4 transition-all">
-                   Read Article <i data-lucide="arrow-right" class="w-4 h-4"></i>
-                 </a>
-               </div>
-             </article>
+               </article>
+             </template>
 
-             <!-- Featured Post 2 -->
-             <article class="group cursor-pointer">
-               <div class="relative overflow-hidden rounded-3xl aspect-[16/10] mb-8 border border-white/10">
-                 <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?q=80&w=2070&auto=format&fit=crop" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 grayscale group-hover:grayscale-0" alt="Marketing">
-                 <div class="absolute top-6 left-6">
-                   <span class="bg-white text-black text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Marketing</span>
-                 </div>
-               </div>
-               <div class="space-y-4">
-                 <div class="flex items-center gap-4 text-xs font-mono text-gray-500 uppercase tracking-widest">
-                   <span>Nov 02, 2024</span>
-                   <span class="w-1 h-1 rounded-full bg-codexa-accent"></span>
-                   <span>8 Min Read</span>
-                 </div>
-                 <h2 class="font-display text-3xl md:text-4xl font-bold uppercase group-hover:text-codexa-accent transition-colors">Maximizing Ad Spend ROI</h2>
-                 <p class="text-gray-400 leading-relaxed">
-                   A deep dive into cross-channel attribution and how to stop wasting money on low-intent clicks.
-                 </p>
-                 <a href="#" class="inline-flex items-center gap-2 text-codexa-accent font-bold uppercase text-sm tracking-widest group-hover:gap-4 transition-all">
-                   Read Article <i data-lucide="arrow-right" class="w-4 h-4"></i>
-                 </a>
-               </div>
-             </article>
            </div>
          </div>
        </section>
@@ -133,38 +232,98 @@
             <h3 class="font-display text-2xl font-bold uppercase mb-12">Latest Articles</h3>
             
             <div class="grid grid-cols-1 md:grid-cols-3 gap-x-8 gap-y-16">
-               <!-- Post 3 -->
-               <article class="group cursor-pointer">
-                  <div class="overflow-hidden rounded-2xl mb-6 aspect-[4/3] border border-white/10">
-                    <img src="https://images.unsplash.com/photo-1620712943543-bcc4688e7485?q=80&w=1965&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" alt="AI">
-                  </div>
-                  <span class="text-codexa-accent text-xs font-bold uppercase tracking-widest block mb-3">Technology</span>
-                  <h4 class="font-display text-xl font-bold uppercase mb-3 group-hover:text-codexa-accent transition-colors">AI in Creative Workflows</h4>
-                  <p class="text-gray-400 text-sm mb-4 line-clamp-2">How generative AI is augmenting human creativity rather than replacing it.</p>
-               </article>
+               
+               <!-- Dynamic Recent Posts Loop -->
+               <template x-for="post in recentPosts" :key="post.id">
+                 <article class="group cursor-pointer" @click="openPost(post)">
+                    <div class="overflow-hidden rounded-2xl mb-6 aspect-[4/3] border border-white/10">
+                      <img :src="post.image" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" :alt="post.title">
+                    </div>
+                    <span class="text-codexa-accent text-xs font-bold uppercase tracking-widest block mb-3" x-text="post.category"></span>
+                    <h4 class="font-display text-xl font-bold uppercase mb-3 group-hover:text-codexa-accent transition-colors" x-text="post.title"></h4>
+                    <p class="text-gray-400 text-sm mb-4 line-clamp-2" x-text="post.excerpt"></p>
+                 </article>
+               </template>
 
-               <!-- Post 4 -->
-               <article class="group cursor-pointer">
-                  <div class="overflow-hidden rounded-2xl mb-6 aspect-[4/3] border border-white/10">
-                    <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?q=80&w=2070&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" alt="Retro">
-                  </div>
-                  <span class="text-codexa-accent text-xs font-bold uppercase tracking-widest block mb-3">Branding</span>
-                  <h4 class="font-display text-xl font-bold uppercase mb-3 group-hover:text-codexa-accent transition-colors">The Return of Retro</h4>
-                  <p class="text-gray-400 text-sm mb-4 line-clamp-2">Why 90s aesthetics are making a massive comeback in digital product design.</p>
-               </article>
-
-               <!-- Post 5 -->
-               <article class="group cursor-pointer">
-                  <div class="overflow-hidden rounded-2xl mb-6 aspect-[4/3] border border-white/10">
-                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=2070&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" alt="Data">
-                  </div>
-                  <span class="text-codexa-accent text-xs font-bold uppercase tracking-widest block mb-3">Analytics</span>
-                  <h4 class="font-display text-xl font-bold uppercase mb-3 group-hover:text-codexa-accent transition-colors">Data Privacy in 2024</h4>
-                  <p class="text-gray-400 text-sm mb-4 line-clamp-2">Navigating the new landscape of cookies, consent, and user tracking.</p>
-               </article>
             </div>
          </div>
        </section>
+
+       <!-- Article Modal -->
+       <div 
+         x-show="selectedPost" 
+         style="display: none;"
+         class="fixed inset-0 z-[100] flex items-center justify-center p-4"
+       >
+          <!-- Backdrop -->
+          <div 
+            x-show="selectedPost"
+            x-transition:enter="ease-out duration-300"
+            x-transition:enter-start="opacity-0"
+            x-transition:enter-end="opacity-100"
+            x-transition:leave="ease-in duration-200"
+            x-transition:leave-start="opacity-100"
+            x-transition:leave-end="opacity-0"
+            @click="closePost()"
+            class="absolute inset-0 bg-codexa-black/95 backdrop-blur-xl"
+          ></div>
+
+          <!-- Modal Content -->
+          <div 
+            x-show="selectedPost"
+            x-transition:enter="ease-out duration-500"
+            x-transition:enter-start="opacity-0 translate-y-10"
+            x-transition:enter-end="opacity-100 translate-y-0"
+            x-transition:leave="ease-in duration-300"
+            x-transition:leave-start="opacity-100 translate-y-0"
+            x-transition:leave-end="opacity-0 translate-y-10"
+            class="relative w-full max-w-4xl h-full md:h-[90vh] bg-codexa-dark border border-white/10 rounded-3xl overflow-hidden shadow-2xl flex flex-col"
+            @click.stop
+          >
+             <!-- Close Button -->
+             <button @click="closePost()" class="absolute top-6 right-6 z-20 w-12 h-12 rounded-full bg-black/50 hover:bg-white hover:text-black border border-white/20 text-white flex items-center justify-center transition-colors backdrop-blur-sm">
+               <i data-lucide="x" class="w-6 h-6"></i>
+             </button>
+
+             <template x-if="selectedPost">
+               <div class="overflow-y-auto h-full scroll-smooth">
+                 <!-- Article Hero Image -->
+                 <div class="h-64 md:h-96 w-full relative">
+                   <img :src="selectedPost.image" class="w-full h-full object-cover">
+                   <div class="absolute inset-0 bg-gradient-to-t from-codexa-dark to-transparent"></div>
+                   <div class="absolute bottom-0 left-0 p-8 md:p-12 w-full">
+                      <div class="flex items-center gap-4 text-xs font-mono text-codexa-accent uppercase tracking-widest mb-4">
+                         <span x-text="selectedPost.date"></span>
+                         <span class="w-1 h-1 rounded-full bg-codexa-accent"></span>
+                         <span x-text="selectedPost.category"></span>
+                      </div>
+                      <h2 class="font-display text-3xl md:text-5xl font-black uppercase tracking-tighter max-w-3xl" x-text="selectedPost.title"></h2>
+                   </div>
+                 </div>
+
+                 <!-- Article Content -->
+                 <div class="p-8 md:p-12 max-w-3xl mx-auto">
+                    <p class="text-xl text-white leading-relaxed font-light mb-12 border-l-4 border-codexa-accent pl-6 italic" x-text="selectedPost.excerpt"></p>
+                    
+                    <div class="prose prose-invert prose-lg max-w-none" x-html="selectedPost.content"></div>
+                    
+                    <!-- Share / Footer of Article -->
+                    <div class="mt-16 pt-8 border-t border-white/10 flex justify-between items-center">
+                       <p class="text-gray-500 font-mono text-sm uppercase tracking-widest">Thanks for reading.</p>
+                       <div class="flex gap-4">
+                          <button class="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center hover:bg-codexa-accent hover:text-black hover:border-codexa-accent transition-colors">
+                             <i data-lucide="twitter" class="w-4 h-4"></i>
+                          </button>
+                          <button class="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center hover:bg-codexa-accent hover:text-black hover:border-codexa-accent transition-colors">
+                             <i data-lucide="linkedin" class="w-4 h-4"></i>
+                          </button>
+                       </div>
+                    </div>
+                 </div>
+               </div>
+             </template>
+          </div>
+       </div>
 
        <!-- Newsletter -->
        <section class="py-32 bg-codexa-black relative border-t border-white/10">
