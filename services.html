@@ -20,6 +20,7 @@
             animation: { 
               'fade-in': 'fadeIn 1s ease-out forwards',
               'slide-up': 'slideUp 1s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+              'pulse-slow': 'pulse 8s cubic-bezier(0.4, 0, 0.6, 1) infinite',
             },
             keyframes: { 
               fadeIn: { '0%': { opacity: '0' }, '100%': { opacity: '1' } },
@@ -38,7 +39,28 @@
       ::selection { background-color: #ccff00; color: #000000; }
     </style>
   </head>
-  <body class="bg-codexa-black text-white antialiased" x-data="{ mobileMenuOpen: false }">
+  <body 
+    class="bg-codexa-black text-white antialiased selection:bg-codexa-accent selection:text-black" 
+    x-data="{ mobileMenuOpen: false, mouseX: 0, mouseY: 0 }"
+    @mousemove.window="mouseX = $event.clientX; mouseY = $event.clientY"
+  >
+
+    <!-- Global Ambient Background -->
+    <div class="fixed inset-0 z-0 pointer-events-none overflow-hidden">
+        <!-- Static Pulsing Blobs -->
+        <div class="absolute top-[-10%] left-[-10%] w-[50vw] h-[50vw] bg-codexa-purple/20 rounded-full blur-[120px] opacity-40 animate-pulse-slow"></div>
+        <div class="absolute bottom-[-10%] right-[-10%] w-[50vw] h-[50vw] bg-codexa-accent/10 rounded-full blur-[120px] opacity-40 animate-pulse-slow" style="animation-delay: 2s"></div>
+        <div class="absolute top-[40%] left-[50%] -translate-x-1/2 w-[40vw] h-[40vw] bg-blue-600/10 rounded-full blur-[150px] opacity-30 animate-pulse-slow" style="animation-delay: 4s"></div>
+        
+        <!-- Reactive Mouse Fluo Effect -->
+        <div 
+            class="absolute top-0 left-0 w-[600px] h-[600px] bg-codexa-accent/15 rounded-full blur-[100px] pointer-events-none mix-blend-screen transition-transform duration-75 ease-out will-change-transform"
+            :style="`transform: translate3d(${mouseX - 300}px, ${mouseY - 300}px, 0)`"
+        ></div>
+
+        <div class="absolute inset-0 bg-noise opacity-[0.03]"></div>
+    </div>
+
     <header x-data="{ isScrolled: false }" @scroll.window="isScrolled = (window.pageYOffset > 20)" :class="isScrolled ? 'bg-codexa-black/70 backdrop-blur-xl border-white/10 py-4' : 'bg-transparent border-transparent py-6'" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500 border-b">
       <div class="container mx-auto px-6 flex items-center justify-between">
         <a href="index.html" class="font-display font-black text-2xl tracking-tighter text-white">CODEXA<span class="text-codexa-accent">.</span></a>
@@ -62,7 +84,7 @@
       </div>
     </header>
 
-    <main class="pt-32">
+    <main class="pt-32 relative z-10">
        
        <!-- Hero & Grid Section -->
        <section class="py-20 relative">
@@ -79,7 +101,7 @@
            <!-- Cards Grid -->
            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-32 opacity-0 animate-slide-up" style="animation-delay: 0.4s">
               <!-- Card 1 -->
-              <div class="p-10 border border-white/10 rounded-3xl bg-white/5 hover:border-codexa-accent transition-colors duration-300 group">
+              <div class="p-10 border border-white/10 rounded-3xl bg-white/5 hover:border-codexa-accent transition-colors duration-300 group backdrop-blur-sm">
                  <div class="w-14 h-14 bg-codexa-lightGray rounded-xl flex items-center justify-center mb-8 group-hover:bg-codexa-accent group-hover:text-black transition-colors">
                     <i data-lucide="monitor" class="w-7 h-7"></i>
                  </div>
@@ -88,7 +110,7 @@
               </div>
 
               <!-- Card 2 -->
-              <div class="p-10 border border-white/10 rounded-3xl bg-white/5 hover:border-codexa-accent transition-colors duration-300 group">
+              <div class="p-10 border border-white/10 rounded-3xl bg-white/5 hover:border-codexa-accent transition-colors duration-300 group backdrop-blur-sm">
                  <div class="w-14 h-14 bg-codexa-lightGray rounded-xl flex items-center justify-center mb-8 group-hover:bg-codexa-accent group-hover:text-black transition-colors">
                     <i data-lucide="user" class="w-7 h-7"></i>
                  </div>
@@ -97,7 +119,7 @@
               </div>
 
               <!-- Card 3 -->
-              <div class="p-10 border border-white/10 rounded-3xl bg-white/5 hover:border-codexa-accent transition-colors duration-300 group">
+              <div class="p-10 border border-white/10 rounded-3xl bg-white/5 hover:border-codexa-accent transition-colors duration-300 group backdrop-blur-sm">
                  <div class="w-14 h-14 bg-codexa-lightGray rounded-xl flex items-center justify-center mb-8 group-hover:bg-codexa-accent group-hover:text-black transition-colors">
                     <i data-lucide="megaphone" class="w-7 h-7"></i>
                  </div>
@@ -106,7 +128,7 @@
               </div>
 
               <!-- Card 4 -->
-              <div class="p-10 border border-white/10 rounded-3xl bg-white/5 hover:border-codexa-accent transition-colors duration-300 group">
+              <div class="p-10 border border-white/10 rounded-3xl bg-white/5 hover:border-codexa-accent transition-colors duration-300 group backdrop-blur-sm">
                  <div class="w-14 h-14 bg-codexa-lightGray rounded-xl flex items-center justify-center mb-8 group-hover:bg-codexa-accent group-hover:text-black transition-colors">
                     <i data-lucide="pen-tool" class="w-7 h-7"></i>
                  </div>
@@ -115,7 +137,7 @@
               </div>
 
               <!-- Card 5 -->
-              <div class="p-10 border border-white/10 rounded-3xl bg-white/5 hover:border-codexa-accent transition-colors duration-300 group">
+              <div class="p-10 border border-white/10 rounded-3xl bg-white/5 hover:border-codexa-accent transition-colors duration-300 group backdrop-blur-sm">
                  <div class="w-14 h-14 bg-codexa-lightGray rounded-xl flex items-center justify-center mb-8 group-hover:bg-codexa-accent group-hover:text-black transition-colors">
                     <i data-lucide="share-2" class="w-7 h-7"></i>
                  </div>
@@ -127,7 +149,7 @@
        </section>
 
        <!-- Detailed Alternating Sections -->
-       <section class="py-20 bg-codexa-dark border-y border-white/10">
+       <section class="py-20 bg-codexa-dark/80 backdrop-blur-md border-y border-white/10">
          <div class="container mx-auto px-6 space-y-32">
            
            <!-- Item 1: Web Dev -->
@@ -218,7 +240,7 @@
        </section>
 
        <!-- CTA -->
-       <section id="contact" class="py-32 bg-codexa-black relative">
+       <section id="contact" class="py-32 bg-transparent relative">
          <div class="container mx-auto px-6 text-center">
             <h2 class="font-display text-5xl md:text-7xl font-black uppercase mb-8">Ready to start?</h2>
             <a href="mailto:hello@codexa.com" class="bg-codexa-accent text-black px-12 py-5 text-xl font-bold inline-block hover:bg-white transition-colors rounded-full">Contact Us</a>

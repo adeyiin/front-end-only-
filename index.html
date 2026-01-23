@@ -38,7 +38,7 @@
             animation: {
               'marquee': 'marquee 25s linear infinite',
               'marquee-reverse': 'marquee-reverse 25s linear infinite',
-              'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+              'pulse-slow': 'pulse 8s cubic-bezier(0.4, 0, 0.6, 1) infinite',
               'slide-up': 'slideUp 1s cubic-bezier(0.16, 1, 0.3, 1) forwards',
               'fade-in': 'fadeIn 1s ease-out forwards',
               'spin-slow': 'spin 8s linear infinite',
@@ -74,14 +74,34 @@
   <script type="importmap">
 {
   "imports": {
-    "react": "https://esm.sh/react@^19.2.3",
+    "lucide-react": "https://esm.sh/lucide-react@^0.562.0",
     "react/": "https://esm.sh/react@^19.2.3/",
-    "lucide-react": "https://esm.sh/lucide-react@^0.562.0"
+    "react": "https://esm.sh/react@^19.2.3"
   }
 }
 </script>
 </head>
-  <body class="bg-codexa-black text-white antialiased" x-data="{ mobileMenuOpen: false }">
+  <body 
+    class="bg-codexa-black text-white antialiased selection:bg-codexa-accent selection:text-black" 
+    x-data="{ mobileMenuOpen: false, mouseX: 0, mouseY: 0 }"
+    @mousemove.window="mouseX = $event.clientX; mouseY = $event.clientY"
+  >
+
+    <!-- Global Ambient Background -->
+    <div class="fixed inset-0 z-0 pointer-events-none overflow-hidden">
+        <!-- Static Pulsing Blobs -->
+        <div class="absolute top-[-10%] left-[-10%] w-[50vw] h-[50vw] bg-codexa-purple/20 rounded-full blur-[120px] opacity-40 animate-pulse-slow"></div>
+        <div class="absolute bottom-[-10%] right-[-10%] w-[50vw] h-[50vw] bg-codexa-accent/10 rounded-full blur-[120px] opacity-40 animate-pulse-slow" style="animation-delay: 2s"></div>
+        <div class="absolute top-[40%] left-[50%] -translate-x-1/2 w-[40vw] h-[40vw] bg-blue-600/10 rounded-full blur-[150px] opacity-30 animate-pulse-slow" style="animation-delay: 4s"></div>
+        
+        <!-- Reactive Mouse Fluo Effect -->
+        <div 
+            class="absolute top-0 left-0 w-[600px] h-[600px] bg-codexa-accent/15 rounded-full blur-[100px] pointer-events-none mix-blend-screen transition-transform duration-75 ease-out will-change-transform"
+            :style="`transform: translate3d(${mouseX - 300}px, ${mouseY - 300}px, 0)`"
+        ></div>
+
+        <div class="absolute inset-0 bg-noise opacity-[0.03]"></div>
+    </div>
 
     <!-- Header -->
     <header 
@@ -135,12 +155,12 @@
       </div>
     </header>
 
-    <main>
+    <main class="relative z-10">
       <!-- Hero -->
-      <section class="relative min-h-screen flex items-center pt-20 overflow-hidden bg-codexa-black">
+      <section class="relative min-h-screen flex items-center pt-20 overflow-hidden">
+        <!-- Local Hero Ambience (layered on global) -->
         <div class="absolute top-0 right-0 w-[800px] h-[800px] bg-codexa-purple/20 rounded-full blur-[180px] -translate-y-1/2 translate-x-1/2 animate-pulse-slow mix-blend-screen"></div>
         <div class="absolute bottom-0 left-0 w-[600px] h-[600px] bg-codexa-accent/10 rounded-full blur-[150px] translate-y-1/3 -translate-x-1/3 mix-blend-screen"></div>
-        <div class="absolute inset-0 bg-noise opacity-30 pointer-events-none"></div>
         <div class="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:6rem_6rem] [mask-image:radial-gradient(ellipse_70%_70%_at_50%_0%,#000_70%,transparent_100%)] pointer-events-none"></div>
 
         <div class="container mx-auto px-6 relative z-10 flex flex-col justify-center h-full min-h-[80vh]">
@@ -170,7 +190,7 @@
       </section>
 
       <!-- Marquee -->
-      <div class="relative flex overflow-hidden py-10 bg-codexa-black border-b border-white/5">
+      <div class="relative flex overflow-hidden py-10 bg-codexa-black/50 backdrop-blur-sm border-b border-white/5">
         <div class="flex whitespace-nowrap animate-marquee">
           <template x-for="item in ['Strategy', 'Design', 'Development', 'Marketing', 'Content', 'Strategy', 'Design', 'Development', 'Marketing', 'Content']">
             <span class="text-6xl md:text-8xl font-display font-black uppercase mx-8 text-outline hover:text-codexa-accent transition-colors duration-300 select-none">
@@ -181,7 +201,7 @@
       </div>
 
       <!-- Services -->
-      <section id="services" class="py-32 bg-codexa-dark relative" x-data="{ activeService: null }">
+      <section id="services" class="py-32 bg-codexa-dark/80 backdrop-blur-md relative" x-data="{ activeService: null }">
         <div class="container mx-auto px-6">
           <div class="flex flex-col md:flex-row justify-between items-end mb-24 pb-8 border-b border-white/10">
             <h2 class="font-display text-6xl md:text-8xl font-bold uppercase tracking-tighter">
@@ -193,28 +213,31 @@
           </div>
 
           <div class="flex flex-col">
-            <!-- Service 01 -->
+            <!-- Service Items -->
+            <template x-for="(service, index) in [
+              {id: '01', title: 'Brand Strategy', desc: 'We dig deep to find the soul of your brand, crafting a voice and visual identity that cuts through the noise.', tags: ['Identity', 'Positioning']},
+              {id: '02', title: 'Web Experience', desc: 'Immersive digital worlds. We use the latest frameworks like React and WebGL to build lightning-fast platforms.', tags: ['React/Next.js', 'WebGL']},
+              {id: '03', title: 'Digital Marketing', desc: 'Data-driven campaigns that convert. We analyze, optimize, and scale your reach.', tags: ['SEO', 'Analytics']},
+              {id: '04', title: 'Product Design', desc: 'User-centric UI/UX design that solves real problems. We prototype, test, and refine.', tags: ['UI/UX', 'Prototyping']}
+            ]">
             <div 
               class="group border-b border-white/10 py-12 transition-all duration-500 hover:bg-white/5"
-              @mouseenter="activeService = '01'"
+              @mouseenter="activeService = service.id"
               @mouseleave="activeService = null"
             >
               <div class="flex flex-col md:flex-row md:items-start gap-8 md:gap-0">
                 <div class="w-full md:w-1/4">
-                  <span class="font-mono text-codexa-accent text-xl">01</span>
+                  <span class="font-mono text-codexa-accent text-xl" x-text="service.id"></span>
                 </div>
                 <div class="w-full md:w-2/4">
-                  <h3 class="font-display text-4xl md:text-6xl font-bold uppercase mb-6 group-hover:text-codexa-accent transition-colors duration-300">
-                    Brand Strategy
-                  </h3>
+                  <h3 class="font-display text-4xl md:text-6xl font-bold uppercase mb-6 group-hover:text-codexa-accent transition-colors duration-300" x-text="service.title"></h3>
                   <div class="overflow-hidden transition-all duration-500 ease-in-out"
-                       :class="activeService === '01' ? 'max-h-48 opacity-100' : 'max-h-0 opacity-0 md:opacity-100 md:max-h-0'">
-                    <p class="text-xl text-gray-300 leading-relaxed max-w-xl">
-                      We dig deep to find the soul of your brand, crafting a voice and visual identity that cuts through the noise.
-                    </p>
+                       :class="activeService === service.id ? 'max-h-48 opacity-100' : 'max-h-0 opacity-0 md:opacity-100 md:max-h-0'">
+                    <p class="text-xl text-gray-300 leading-relaxed max-w-xl" x-text="service.desc"></p>
                     <div class="flex gap-4 mt-6">
-                       <span class="text-xs border border-white/20 px-3 py-1 rounded-full text-gray-400 uppercase tracking-widest">Identity</span>
-                       <span class="text-xs border border-white/20 px-3 py-1 rounded-full text-gray-400 uppercase tracking-widest">Positioning</span>
+                       <template x-for="tag in service.tags">
+                          <span class="text-xs border border-white/20 px-3 py-1 rounded-full text-gray-400 uppercase tracking-widest" x-text="tag"></span>
+                       </template>
                     </div>
                   </div>
                 </div>
@@ -225,111 +248,13 @@
                 </div>
               </div>
             </div>
-
-            <!-- Service 02 -->
-            <div 
-              class="group border-b border-white/10 py-12 transition-all duration-500 hover:bg-white/5"
-              @mouseenter="activeService = '02'"
-              @mouseleave="activeService = null"
-            >
-              <div class="flex flex-col md:flex-row md:items-start gap-8 md:gap-0">
-                <div class="w-full md:w-1/4">
-                  <span class="font-mono text-codexa-accent text-xl">02</span>
-                </div>
-                <div class="w-full md:w-2/4">
-                  <h3 class="font-display text-4xl md:text-6xl font-bold uppercase mb-6 group-hover:text-codexa-accent transition-colors duration-300">
-                    Web Experience
-                  </h3>
-                  <div class="overflow-hidden transition-all duration-500 ease-in-out"
-                       :class="activeService === '02' ? 'max-h-48 opacity-100' : 'max-h-0 opacity-0 md:opacity-100 md:max-h-0'">
-                    <p class="text-xl text-gray-300 leading-relaxed max-w-xl">
-                      Immersive digital worlds. We use the latest frameworks like React and WebGL to build lightning-fast platforms.
-                    </p>
-                    <div class="flex gap-4 mt-6">
-                       <span class="text-xs border border-white/20 px-3 py-1 rounded-full text-gray-400 uppercase tracking-widest">React/Next.js</span>
-                       <span class="text-xs border border-white/20 px-3 py-1 rounded-full text-gray-400 uppercase tracking-widest">WebGL</span>
-                    </div>
-                  </div>
-                </div>
-                <div class="w-full md:w-1/4 flex justify-end items-start">
-                  <div class="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center group-hover:bg-codexa-accent group-hover:text-black group-hover:border-codexa-accent transition-all duration-300 transform group-hover:-rotate-45">
-                    <i data-lucide="arrow-up-right" class="w-6 h-6"></i>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Service 03 -->
-            <div 
-              class="group border-b border-white/10 py-12 transition-all duration-500 hover:bg-white/5"
-              @mouseenter="activeService = '03'"
-              @mouseleave="activeService = null"
-            >
-              <div class="flex flex-col md:flex-row md:items-start gap-8 md:gap-0">
-                <div class="w-full md:w-1/4">
-                  <span class="font-mono text-codexa-accent text-xl">03</span>
-                </div>
-                <div class="w-full md:w-2/4">
-                  <h3 class="font-display text-4xl md:text-6xl font-bold uppercase mb-6 group-hover:text-codexa-accent transition-colors duration-300">
-                    Digital Marketing
-                  </h3>
-                  <div class="overflow-hidden transition-all duration-500 ease-in-out"
-                       :class="activeService === '03' ? 'max-h-48 opacity-100' : 'max-h-0 opacity-0 md:opacity-100 md:max-h-0'">
-                    <p class="text-xl text-gray-300 leading-relaxed max-w-xl">
-                       Data-driven campaigns that convert. We analyze, optimize, and scale your reach.
-                    </p>
-                    <div class="flex gap-4 mt-6">
-                       <span class="text-xs border border-white/20 px-3 py-1 rounded-full text-gray-400 uppercase tracking-widest">SEO</span>
-                       <span class="text-xs border border-white/20 px-3 py-1 rounded-full text-gray-400 uppercase tracking-widest">Analytics</span>
-                    </div>
-                  </div>
-                </div>
-                <div class="w-full md:w-1/4 flex justify-end items-start">
-                  <div class="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center group-hover:bg-codexa-accent group-hover:text-black group-hover:border-codexa-accent transition-all duration-300 transform group-hover:-rotate-45">
-                    <i data-lucide="arrow-up-right" class="w-6 h-6"></i>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-             <!-- Service 04 -->
-             <div 
-              class="group border-b border-white/10 py-12 transition-all duration-500 hover:bg-white/5"
-              @mouseenter="activeService = '04'"
-              @mouseleave="activeService = null"
-            >
-              <div class="flex flex-col md:flex-row md:items-start gap-8 md:gap-0">
-                <div class="w-full md:w-1/4">
-                  <span class="font-mono text-codexa-accent text-xl">04</span>
-                </div>
-                <div class="w-full md:w-2/4">
-                  <h3 class="font-display text-4xl md:text-6xl font-bold uppercase mb-6 group-hover:text-codexa-accent transition-colors duration-300">
-                    Product Design
-                  </h3>
-                  <div class="overflow-hidden transition-all duration-500 ease-in-out"
-                       :class="activeService === '04' ? 'max-h-48 opacity-100' : 'max-h-0 opacity-0 md:opacity-100 md:max-h-0'">
-                    <p class="text-xl text-gray-300 leading-relaxed max-w-xl">
-                       User-centric UI/UX design that solves real problems. We prototype, test, and refine.
-                    </p>
-                    <div class="flex gap-4 mt-6">
-                       <span class="text-xs border border-white/20 px-3 py-1 rounded-full text-gray-400 uppercase tracking-widest">UI/UX</span>
-                       <span class="text-xs border border-white/20 px-3 py-1 rounded-full text-gray-400 uppercase tracking-widest">Prototyping</span>
-                    </div>
-                  </div>
-                </div>
-                <div class="w-full md:w-1/4 flex justify-end items-start">
-                  <div class="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center group-hover:bg-codexa-accent group-hover:text-black group-hover:border-codexa-accent transition-all duration-300 transform group-hover:-rotate-45">
-                    <i data-lucide="arrow-up-right" class="w-6 h-6"></i>
-                  </div>
-                </div>
-              </div>
-            </div>
+            </template>
           </div>
         </div>
       </section>
 
       <!-- Marquee Right -->
-      <div class="relative flex overflow-hidden py-10 bg-codexa-dark border-y border-white/10">
+      <div class="relative flex overflow-hidden py-10 bg-codexa-black/50 backdrop-blur-sm border-y border-white/10">
         <div class="flex whitespace-nowrap animate-marquee-reverse">
           <template x-for="item in ['Innovation', 'Creativity', 'Technology', 'Results', 'Growth', 'Innovation', 'Creativity', 'Technology', 'Results', 'Growth']">
             <span class="text-6xl md:text-8xl font-display font-black uppercase mx-8 text-outline hover:text-codexa-accent transition-colors duration-300 select-none">
@@ -340,7 +265,7 @@
       </div>
 
       <!-- Portfolio -->
-      <section id="work" class="py-32 bg-codexa-black text-white relative">
+      <section id="work" class="py-32 bg-transparent text-white relative">
         <div class="container mx-auto px-6">
           <div class="flex flex-col items-center text-center mb-32">
             <span class="text-codexa-accent font-mono uppercase tracking-[0.2em] mb-4">Selected Works</span>
@@ -352,7 +277,7 @@
           <div class="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-24">
             <!-- Project 1 -->
             <a href="work.html" class="group cursor-pointer">
-              <div class="relative overflow-hidden aspect-[3/4] mb-8">
+              <div class="relative overflow-hidden aspect-[3/4] mb-8 bg-black/20 backdrop-blur-sm">
                 <div class="absolute inset-0 bg-gray-800 animate-pulse"></div>
                 <img 
                   src="https://images.unsplash.com/photo-1550684848-fac1c5b4e853?q=80&w=2070&auto=format&fit=crop" 
@@ -375,7 +300,7 @@
 
             <!-- Project 2 -->
             <a href="work.html" class="group cursor-pointer md:mt-32">
-              <div class="relative overflow-hidden aspect-[3/4] mb-8">
+              <div class="relative overflow-hidden aspect-[3/4] mb-8 bg-black/20 backdrop-blur-sm">
                 <div class="absolute inset-0 bg-gray-800 animate-pulse"></div>
                 <img 
                   src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=2070&auto=format&fit=crop" 
@@ -398,7 +323,7 @@
             
              <!-- Project 3 -->
              <a href="work.html" class="group cursor-pointer">
-              <div class="relative overflow-hidden aspect-[3/4] mb-8">
+              <div class="relative overflow-hidden aspect-[3/4] mb-8 bg-black/20 backdrop-blur-sm">
                 <div class="absolute inset-0 bg-gray-800 animate-pulse"></div>
                 <img 
                   src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?q=80&w=2664&auto=format&fit=crop" 
@@ -421,7 +346,7 @@
 
             <!-- Project 4 -->
             <a href="work.html" class="group cursor-pointer md:mt-32">
-              <div class="relative overflow-hidden aspect-[3/4] mb-8">
+              <div class="relative overflow-hidden aspect-[3/4] mb-8 bg-black/20 backdrop-blur-sm">
                 <div class="absolute inset-0 bg-gray-800 animate-pulse"></div>
                 <img 
                   src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=2070&auto=format&fit=crop" 
@@ -452,7 +377,7 @@
       </section>
 
       <!-- Agency -->
-      <section id="agency" class="py-32 bg-codexa-lightGray text-white relative overflow-hidden">
+      <section id="agency" class="py-32 bg-codexa-lightGray/80 backdrop-blur-md text-white relative overflow-hidden">
         <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[80vw] h-[80vw] border border-white/5 rounded-full opacity-30 pointer-events-none"></div>
         <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[60vw] h-[60vw] border border-white/5 rounded-full opacity-30 pointer-events-none"></div>
 
@@ -485,9 +410,9 @@
             </div>
             
             <div class="relative">
-               <div class="aspect-square bg-codexa-black overflow-hidden relative grayscale hover:grayscale-0 transition-all duration-700">
+               <div class="aspect-square bg-codexa-black/50 overflow-hidden relative grayscale hover:grayscale-0 transition-all duration-700 rounded-lg">
                  <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=2070&auto=format&fit=crop" alt="Team" loading="lazy" class="w-full h-full object-cover opacity-80" />
-                 <div class="absolute inset-0 bg-gradient-to-tr from-codexa-black via-transparent to-transparent"></div>
+                 <div class="absolute inset-0 bg-gradient-to-tr from-codexa-black/80 via-transparent to-transparent"></div>
                  <div class="absolute bottom-10 left-10">
                     <p class="font-display text-3xl font-bold text-white max-w-xs uppercase leading-none">
                       Strategy <br/> meets <br/> Soul
@@ -501,7 +426,7 @@
       </section>
 
       <!-- Contact CTA -->
-      <section id="contact" class="py-32 bg-codexa-black relative border-t border-white/10">
+      <section id="contact" class="py-32 bg-transparent relative border-t border-white/10">
          <div class="container mx-auto px-6 text-center">
             <h2 class="font-display text-5xl md:text-7xl font-black uppercase mb-8">Have a vision?</h2>
             <a href="contact.html" class="bg-codexa-accent text-black px-12 py-5 text-xl font-bold inline-block hover:bg-white transition-colors rounded-full">Start Project</a>

@@ -20,6 +20,7 @@
             animation: { 
               'slide-up': 'slideUp 1s cubic-bezier(0.16, 1, 0.3, 1) forwards',
               'fade-in': 'fadeIn 0.5s ease-out forwards',
+              'pulse-slow': 'pulse 8s cubic-bezier(0.4, 0, 0.6, 1) infinite',
             },
             keyframes: { 
               slideUp: {
@@ -48,10 +49,12 @@
     </style>
   </head>
   <body 
-    class="bg-codexa-black text-white antialiased" 
+    class="bg-codexa-black text-white antialiased selection:bg-codexa-accent selection:text-black" 
     x-data="{ 
       mobileMenuOpen: false,
       selectedPost: null,
+      mouseX: 0,
+      mouseY: 0,
       posts: [
         {
           id: 1,
@@ -154,7 +157,25 @@
         document.body.classList.remove('no-scroll');
       }
     }"
+    @mousemove.window="mouseX = $event.clientX; mouseY = $event.clientY"
   >
+
+    <!-- Global Ambient Background -->
+    <div class="fixed inset-0 z-0 pointer-events-none overflow-hidden">
+        <!-- Static Pulsing Blobs -->
+        <div class="absolute top-[-10%] left-[-10%] w-[50vw] h-[50vw] bg-codexa-purple/20 rounded-full blur-[120px] opacity-40 animate-pulse-slow"></div>
+        <div class="absolute bottom-[-10%] right-[-10%] w-[50vw] h-[50vw] bg-codexa-accent/10 rounded-full blur-[120px] opacity-40 animate-pulse-slow" style="animation-delay: 2s"></div>
+        <div class="absolute top-[40%] left-[50%] -translate-x-1/2 w-[40vw] h-[40vw] bg-blue-600/10 rounded-full blur-[150px] opacity-30 animate-pulse-slow" style="animation-delay: 4s"></div>
+        
+        <!-- Reactive Mouse Fluo Effect -->
+        <div 
+            class="absolute top-0 left-0 w-[600px] h-[600px] bg-codexa-accent/15 rounded-full blur-[100px] pointer-events-none mix-blend-screen transition-transform duration-75 ease-out will-change-transform"
+            :style="`transform: translate3d(${mouseX - 300}px, ${mouseY - 300}px, 0)`"
+        ></div>
+
+        <div class="absolute inset-0 bg-noise opacity-[0.03]"></div>
+    </div>
+
     <header x-data="{ isScrolled: false }" @scroll.window="isScrolled = (window.pageYOffset > 20)" :class="isScrolled ? 'bg-codexa-black/70 backdrop-blur-xl border-white/10 py-4' : 'bg-transparent border-transparent py-6'" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500 border-b">
       <div class="container mx-auto px-6 flex items-center justify-between">
         <a href="index.html" class="font-display font-black text-2xl tracking-tighter text-white">CODEXA<span class="text-codexa-accent">.</span></a>
@@ -178,7 +199,7 @@
       </div>
     </header>
 
-    <main class="pt-32">
+    <main class="pt-32 relative z-10">
        
        <!-- Hero Section -->
        <section class="py-20 text-center">
@@ -203,7 +224,7 @@
              <!-- Dynamic Featured Posts Loop -->
              <template x-for="post in featuredPosts" :key="post.id">
                <article class="group cursor-pointer" @click="openPost(post)">
-                 <div class="relative overflow-hidden rounded-3xl aspect-[16/10] mb-8 border border-white/10">
+                 <div class="relative overflow-hidden rounded-3xl aspect-[16/10] mb-8 border border-white/10 bg-white/5 backdrop-blur-sm">
                    <img :src="post.image" loading="lazy" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" :alt="post.title">
                    <div class="absolute top-6 left-6">
                      <span class="bg-codexa-accent text-black text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider" x-text="post.category"></span>
@@ -229,7 +250,7 @@
        </section>
 
        <!-- Recent Posts Grid -->
-       <section class="py-20 border-t border-white/10 bg-codexa-dark">
+       <section class="py-20 border-t border-white/10 bg-codexa-dark/80 backdrop-blur-md">
          <div class="container mx-auto px-6">
             <h3 class="font-display text-2xl font-bold uppercase mb-12">Latest Articles</h3>
             
@@ -238,7 +259,7 @@
                <!-- Dynamic Recent Posts Loop -->
                <template x-for="post in recentPosts" :key="post.id">
                  <article class="group cursor-pointer" @click="openPost(post)">
-                    <div class="overflow-hidden rounded-2xl mb-6 aspect-[4/3] border border-white/10">
+                    <div class="overflow-hidden rounded-2xl mb-6 aspect-[4/3] border border-white/10 bg-white/5 backdrop-blur-sm">
                       <img :src="post.image" loading="lazy" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" :alt="post.title">
                     </div>
                     <span class="text-codexa-accent text-xs font-bold uppercase tracking-widest block mb-3" x-text="post.category"></span>
@@ -328,7 +349,7 @@
        </div>
 
        <!-- Newsletter -->
-       <section class="py-32 bg-codexa-black relative border-t border-white/10">
+       <section class="py-32 bg-transparent relative border-t border-white/10">
           <div class="absolute inset-0 bg-codexa-purple/5 pointer-events-none"></div>
           <div class="container mx-auto px-6 max-w-4xl relative z-10 text-center">
              <h2 class="font-display text-4xl md:text-6xl font-bold uppercase mb-6">Don't Miss an Update</h2>
@@ -338,7 +359,7 @@
                 <input 
                   type="email" 
                   placeholder="Enter your email" 
-                  class="bg-white/5 border border-white/20 rounded-full px-8 py-4 text-white placeholder-gray-500 focus:outline-none focus:border-codexa-accent w-full md:w-96 transition-colors"
+                  class="bg-white/5 border border-white/20 rounded-full px-8 py-4 text-white placeholder-gray-500 focus:outline-none focus:border-codexa-accent w-full md:w-96 transition-colors backdrop-blur-sm"
                   required
                 >
                 <button type="submit" class="bg-codexa-purple text-white hover:bg-white hover:text-black font-bold uppercase tracking-widest px-10 py-4 rounded-full transition-all duration-300">
