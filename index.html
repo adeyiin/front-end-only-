@@ -98,11 +98,12 @@
             <a href="services.html" class="text-xs font-bold text-gray-300 hover:text-white transition-colors uppercase tracking-[0.2em] relative group">Services<span class="absolute -bottom-2 left-0 w-0 h-[2px] bg-codexa-accent transition-all duration-300 group-hover:w-full"></span></a>
             <a href="work.html" class="text-xs font-bold text-gray-300 hover:text-white transition-colors uppercase tracking-[0.2em] relative group">Work<span class="absolute -bottom-2 left-0 w-0 h-[2px] bg-codexa-accent transition-all duration-300 group-hover:w-full"></span></a>
             <a href="agency.html" class="text-xs font-bold text-gray-300 hover:text-white transition-colors uppercase tracking-[0.2em] relative group">Agency<span class="absolute -bottom-2 left-0 w-0 h-[2px] bg-codexa-accent transition-all duration-300 group-hover:w-full"></span></a>
-            <a href="#contact" class="text-xs font-bold text-gray-300 hover:text-white transition-colors uppercase tracking-[0.2em] relative group">Contact<span class="absolute -bottom-2 left-0 w-0 h-[2px] bg-codexa-accent transition-all duration-300 group-hover:w-full"></span></a>
+            <a href="blog.html" class="text-xs font-bold text-gray-300 hover:text-white transition-colors uppercase tracking-[0.2em] relative group">Blog<span class="absolute -bottom-2 left-0 w-0 h-[2px] bg-codexa-accent transition-all duration-300 group-hover:w-full"></span></a>
+            <a href="contact.html" class="text-xs font-bold text-gray-300 hover:text-white transition-colors uppercase tracking-[0.2em] relative group">Contact<span class="absolute -bottom-2 left-0 w-0 h-[2px] bg-codexa-accent transition-all duration-300 group-hover:w-full"></span></a>
         </nav>
 
         <div class="hidden md:flex">
-          <a href="#contact" class="bg-transparent border border-white/30 text-white hover:border-codexa-accent hover:text-codexa-accent px-4 py-2 text-sm inline-flex items-center justify-center font-bold tracking-wide transition-all duration-300 ease-out group relative overflow-hidden">
+          <a href="contact.html" class="bg-transparent border border-white/30 text-white hover:border-codexa-accent hover:text-codexa-accent px-4 py-2 text-sm inline-flex items-center justify-center font-bold tracking-wide transition-all duration-300 ease-out group relative overflow-hidden">
             <span class="relative z-10 flex items-center gap-2">
               Start Project
               <i data-lucide="arrow-up-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
@@ -125,7 +126,8 @@
           <a href="services.html" class="font-display text-5xl font-bold text-transparent text-outline hover:text-white transition-all duration-300 uppercase tracking-tighter">Services</a>
           <a href="work.html" class="font-display text-5xl font-bold text-transparent text-outline hover:text-white transition-all duration-300 uppercase tracking-tighter">Work</a>
           <a href="agency.html" class="font-display text-5xl font-bold text-transparent text-outline hover:text-white transition-all duration-300 uppercase tracking-tighter">Agency</a>
-          <a href="#contact" @click="mobileMenuOpen = false" class="font-display text-5xl font-bold text-transparent text-outline hover:text-white transition-all duration-300 uppercase tracking-tighter">Contact</a>
+          <a href="blog.html" class="font-display text-5xl font-bold text-transparent text-outline hover:text-white transition-all duration-300 uppercase tracking-tighter">Blog</a>
+          <a href="contact.html" class="font-display text-5xl font-bold text-transparent text-outline hover:text-white transition-all duration-300 uppercase tracking-tighter">Contact</a>
         </nav>
       </div>
     </header>
@@ -491,89 +493,13 @@
         </div>
       </section>
 
-      <!-- Contact -->
-      <section id="contact" class="py-32 bg-codexa-black relative border-t border-white/10" 
-               x-data="{ name: '', email: '', message: '' }" 
-               @submit.prevent="alert('Thank you for reaching out!'); name=''; email=''; message='';">
-        <div class="container mx-auto px-6 max-w-5xl">
-          <div class="text-center mb-20">
-            <h2 class="font-display text-6xl md:text-8xl font-black uppercase mb-6">
-              Let's <span class="text-codexa-accent">Talk</span>
-            </h2>
-            <p class="text-xl text-gray-400">Have a project in mind? We'd love to hear about it.</p>
-          </div>
-
-          <form class="space-y-12">
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
-              <div class="group relative">
-                <input 
-                  type="text" 
-                  required
-                  x-model="name"
-                  class="w-full bg-transparent border-b-2 border-white/20 py-4 text-2xl font-display font-bold text-white focus:outline-none focus:border-codexa-accent transition-colors placeholder-transparent peer"
-                  placeholder="Name"
-                  id="name"
-                />
-                <label htmlFor="name" class="absolute left-0 top-4 text-xl text-gray-500 transition-all duration-300 peer-focus:-top-6 peer-focus:text-xs peer-focus:text-codexa-accent peer-focus:tracking-widest peer-placeholder-shown:top-4 peer-valid:-top-6 peer-valid:text-xs peer-valid:text-codexa-accent peer-valid:tracking-widest uppercase">
-                  Your Name
-                </label>
-              </div>
-
-              <div class="group relative">
-                <input 
-                  type="email" 
-                  required
-                  x-model="email"
-                  class="w-full bg-transparent border-b-2 border-white/20 py-4 text-2xl font-display font-bold text-white focus:outline-none focus:border-codexa-accent transition-colors placeholder-transparent peer"
-                  placeholder="Email"
-                  id="email"
-                />
-                <label htmlFor="email" class="absolute left-0 top-4 text-xl text-gray-500 transition-all duration-300 peer-focus:-top-6 peer-focus:text-xs peer-focus:text-codexa-accent peer-focus:tracking-widest peer-placeholder-shown:top-4 peer-valid:-top-6 peer-valid:text-xs peer-valid:text-codexa-accent peer-valid:tracking-widest uppercase">
-                  Your Email
-                </label>
-              </div>
-            </div>
-
-            <div class="group relative">
-              <textarea 
-                rows="1"
-                required
-                x-model="message"
-                class="w-full bg-transparent border-b-2 border-white/20 py-4 text-2xl font-display font-bold text-white focus:outline-none focus:border-codexa-accent transition-colors placeholder-transparent peer resize-none"
-                placeholder="Message"
-                id="message"
-                style="min-height: 80px;"
-                @input="$el.style.height = 'auto'; $el.style.height = $el.scrollHeight + 'px'"
-              ></textarea>
-              <label htmlFor="message" class="absolute left-0 top-4 text-xl text-gray-500 transition-all duration-300 peer-focus:-top-6 peer-focus:text-xs peer-focus:text-codexa-accent peer-focus:tracking-widest peer-placeholder-shown:top-4 peer-valid:-top-6 peer-valid:text-xs peer-valid:text-codexa-accent peer-valid:tracking-widest uppercase">
-                Tell us about your vision
-              </label>
-            </div>
-
-            <div class="pt-10 flex justify-center">
-              <button type="submit" class="bg-codexa-accent text-codexa-black hover:bg-white hover:text-black w-full md:w-auto px-16 py-6 text-xl inline-flex items-center justify-center font-bold tracking-wide transition-all duration-300">
-                Send Inquiry
-              </button>
-            </div>
-          </form>
-          
-          <div class="mt-24 grid grid-cols-1 md:grid-cols-3 gap-8 text-center border-t border-white/10 pt-12">
-              <div>
-                  <h4 class="text-codexa-accent font-mono uppercase text-xs tracking-widest mb-4">Email</h4>
-                  <a href="mailto:hello@codexa.com" class="text-xl font-bold hover:text-gray-400 transition-colors">hello@codexa.com</a>
-              </div>
-              <div>
-                  <h4 class="text-codexa-accent font-mono uppercase text-xs tracking-widest mb-4">Phone</h4>
-                  <a href="tel:+15550000000" class="text-xl font-bold hover:text-gray-400 transition-colors">+1 (555) 000-0000</a>
-              </div>
-              <div>
-                  <h4 class="text-codexa-accent font-mono uppercase text-xs tracking-widest mb-4">Location</h4>
-                  <p class="text-xl font-bold">New York, NY</p>
-              </div>
-          </div>
-        </div>
-      </section>
-
+      <!-- Contact CTA -->
+      <section id="contact" class="py-32 bg-codexa-black relative border-t border-white/10">
+         <div class="container mx-auto px-6 text-center">
+            <h2 class="font-display text-5xl md:text-7xl font-black uppercase mb-8">Have a vision?</h2>
+            <a href="contact.html" class="bg-codexa-accent text-black px-12 py-5 text-xl font-bold inline-block hover:bg-white transition-colors rounded-full">Start Project</a>
+         </div>
+       </section>
     </main>
 
     <!-- Footer -->

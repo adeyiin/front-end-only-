@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Blog | Codexa</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.13.3/dist/cdn.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: { sans: ['Manrope', 'sans-serif'], display: ['Syne', 'sans-serif'] },
+            colors: { codexa: { black: '#050505', dark: '#0a0a0a', gray: '#1a1a1a', lightGray: '#2a2a2a', accent: '#ccff00', accentHover: '#b3e600', purple: '#7000ff' } },
+            backgroundImage: { 'noise': "url('https://grainy-gradients.vercel.app/noise.svg')" },
+            animation: { 
+              'slide-up': 'slideUp 1s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+            },
+            keyframes: { 
+              slideUp: {
+                '0%': { transform: 'translateY(40px)', opacity: '0' },
+                '100%': { transform: 'translateY(0)', opacity: '1' },
+              },
+            }
+          }
+        }
+      }
+    </script>
+    <style>body { background-color: #050505; color: #ffffff; } .text-outline { -webkit-text-stroke: 1px rgba(255, 255, 255, 0.3); color: transparent; } ::selection { background-color: #ccff00; color: #000000; }</style>
+  </head>
+  <body class="bg-codexa-black text-white antialiased" x-data="{ mobileMenuOpen: false }">
+    <header x-data="{ isScrolled: false }" @scroll.window="isScrolled = (window.pageYOffset > 20)" :class="isScrolled ? 'bg-codexa-black/70 backdrop-blur-xl border-white/10 py-4' : 'bg-transparent border-transparent py-6'" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500 border-b">
+      <div class="container mx-auto px-6 flex items-center justify-between">
+        <a href="index.html" class="font-display font-black text-2xl tracking-tighter text-white">CODEXA<span class="text-codexa-accent">.</span></a>
+        <nav class="hidden md:flex items-center gap-10">
+            <a href="services.html" class="text-xs font-bold text-gray-300 hover:text-white transition-colors uppercase tracking-[0.2em]">Services</a>
+            <a href="work.html" class="text-xs font-bold text-gray-300 hover:text-white transition-colors uppercase tracking-[0.2em]">Work</a>
+            <a href="agency.html" class="text-xs font-bold text-gray-300 hover:text-white transition-colors uppercase tracking-[0.2em]">Agency</a>
+            <a href="blog.html" class="text-xs font-bold text-white transition-colors uppercase tracking-[0.2em] border-b-2 border-codexa-accent">Blog</a>
+            <a href="contact.html" class="text-xs font-bold text-gray-300 hover:text-white transition-colors uppercase tracking-[0.2em]">Contact</a>
+        </nav>
+        <button class="md:hidden text-white p-2 z-50 relative" @click="mobileMenuOpen = !mobileMenuOpen"><i data-lucide="menu"></i></button>
+      </div>
+       <div class="fixed inset-0 bg-codexa-black z-40 flex flex-col items-center justify-center transition-all duration-700 ease-in-out md:hidden" :class="mobileMenuOpen ? 'opacity-100 visible' : 'opacity-0 invisible pointer-events-none'">
+        <nav class="flex flex-col items-center gap-10 relative z-10">
+          <a href="services.html" class="font-display text-5xl font-bold text-transparent text-outline hover:text-white transition-all duration-300 uppercase tracking-tighter">Services</a>
+          <a href="work.html" class="font-display text-5xl font-bold text-transparent text-outline hover:text-white transition-all duration-300 uppercase tracking-tighter">Work</a>
+          <a href="agency.html" class="font-display text-5xl font-bold text-transparent text-outline hover:text-white transition-all duration-300 uppercase tracking-tighter">Agency</a>
+          <a href="blog.html" class="font-display text-5xl font-bold text-white uppercase tracking-tighter">Blog</a>
+          <a href="contact.html" class="font-display text-5xl font-bold text-transparent text-outline hover:text-white transition-all duration-300 uppercase tracking-tighter">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="pt-32">
+       
+       <!-- Hero Section -->
+       <section class="py-20 text-center">
+        <div class="container mx-auto px-6">
+           <div class="opacity-0 animate-slide-up" style="animation-delay: 0.1s">
+              <span class="text-codexa-accent font-mono text-sm tracking-[0.3em] uppercase mb-4 block">Our Journal</span>
+           </div>
+           <h1 class="font-display text-5xl md:text-8xl font-black uppercase tracking-tighter mb-8 opacity-0 animate-slide-up" style="animation-delay: 0.2s">
+             Insights & <span class="text-codexa-accent">Trends</span>
+           </h1>
+           <p class="text-gray-400 max-w-2xl mx-auto text-lg md:text-xl opacity-0 animate-slide-up" style="animation-delay: 0.3s">
+             Stay updated with the latest in web development, branding strategies, and digital marketing tips from our industry experts.
+           </p>
+        </div>
+       </section>
+
+       <!-- Featured Posts (2-Column) -->
+       <section class="pb-20">
+         <div class="container mx-auto px-6">
+           <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 opacity-0 animate-slide-up" style="animation-delay: 0.4s">
+             
+             <!-- Featured Post 1 -->
+             <article class="group cursor-pointer">
+               <div class="relative overflow-hidden rounded-3xl aspect-[16/10] mb-8 border border-white/10">
+                 <img src="https://images.unsplash.com/photo-1547658719-da2b51169166?q=80&w=2064&auto=format&fit=crop" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" alt="Web Design">
+                 <div class="absolute top-6 left-6">
+                   <span class="bg-codexa-accent text-black text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Design</span>
+                 </div>
+               </div>
+               <div class="space-y-4">
+                 <div class="flex items-center gap-4 text-xs font-mono text-gray-500 uppercase tracking-widest">
+                   <span>Oct 24, 2024</span>
+                   <span class="w-1 h-1 rounded-full bg-codexa-accent"></span>
+                   <span>5 Min Read</span>
+                 </div>
+                 <h2 class="font-display text-3xl md:text-4xl font-bold uppercase group-hover:text-codexa-accent transition-colors">Web Design Trends for 2025</h2>
+                 <p class="text-gray-400 leading-relaxed">
+                   Explore how minimalism and micro-interactions are shaping the next generation of web user interfaces.
+                 </p>
+                 <a href="#" class="inline-flex items-center gap-2 text-codexa-accent font-bold uppercase text-sm tracking-widest group-hover:gap-4 transition-all">
+                   Read Article <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                 </a>
+               </div>
+             </article>
+
+             <!-- Featured Post 2 -->
+             <article class="group cursor-pointer">
+               <div class="relative overflow-hidden rounded-3xl aspect-[16/10] mb-8 border border-white/10">
+                 <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?q=80&w=2070&auto=format&fit=crop" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 grayscale group-hover:grayscale-0" alt="Marketing">
+                 <div class="absolute top-6 left-6">
+                   <span class="bg-white text-black text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Marketing</span>
+                 </div>
+               </div>
+               <div class="space-y-4">
+                 <div class="flex items-center gap-4 text-xs font-mono text-gray-500 uppercase tracking-widest">
+                   <span>Nov 02, 2024</span>
+                   <span class="w-1 h-1 rounded-full bg-codexa-accent"></span>
+                   <span>8 Min Read</span>
+                 </div>
+                 <h2 class="font-display text-3xl md:text-4xl font-bold uppercase group-hover:text-codexa-accent transition-colors">Maximizing Ad Spend ROI</h2>
+                 <p class="text-gray-400 leading-relaxed">
+                   A deep dive into cross-channel attribution and how to stop wasting money on low-intent clicks.
+                 </p>
+                 <a href="#" class="inline-flex items-center gap-2 text-codexa-accent font-bold uppercase text-sm tracking-widest group-hover:gap-4 transition-all">
+                   Read Article <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                 </a>
+               </div>
+             </article>
+           </div>
+         </div>
+       </section>
+
+       <!-- Recent Posts Grid -->
+       <section class="py-20 border-t border-white/10 bg-codexa-dark">
+         <div class="container mx-auto px-6">
+            <h3 class="font-display text-2xl font-bold uppercase mb-12">Latest Articles</h3>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-x-8 gap-y-16">
+               <!-- Post 3 -->
+               <article class="group cursor-pointer">
+                  <div class="overflow-hidden rounded-2xl mb-6 aspect-[4/3] border border-white/10">
+                    <img src="https://images.unsplash.com/photo-1620712943543-bcc4688e7485?q=80&w=1965&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" alt="AI">
+                  </div>
+                  <span class="text-codexa-accent text-xs font-bold uppercase tracking-widest block mb-3">Technology</span>
+                  <h4 class="font-display text-xl font-bold uppercase mb-3 group-hover:text-codexa-accent transition-colors">AI in Creative Workflows</h4>
+                  <p class="text-gray-400 text-sm mb-4 line-clamp-2">How generative AI is augmenting human creativity rather than replacing it.</p>
+               </article>
+
+               <!-- Post 4 -->
+               <article class="group cursor-pointer">
+                  <div class="overflow-hidden rounded-2xl mb-6 aspect-[4/3] border border-white/10">
+                    <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?q=80&w=2070&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" alt="Retro">
+                  </div>
+                  <span class="text-codexa-accent text-xs font-bold uppercase tracking-widest block mb-3">Branding</span>
+                  <h4 class="font-display text-xl font-bold uppercase mb-3 group-hover:text-codexa-accent transition-colors">The Return of Retro</h4>
+                  <p class="text-gray-400 text-sm mb-4 line-clamp-2">Why 90s aesthetics are making a massive comeback in digital product design.</p>
+               </article>
+
+               <!-- Post 5 -->
+               <article class="group cursor-pointer">
+                  <div class="overflow-hidden rounded-2xl mb-6 aspect-[4/3] border border-white/10">
+                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=2070&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" alt="Data">
+                  </div>
+                  <span class="text-codexa-accent text-xs font-bold uppercase tracking-widest block mb-3">Analytics</span>
+                  <h4 class="font-display text-xl font-bold uppercase mb-3 group-hover:text-codexa-accent transition-colors">Data Privacy in 2024</h4>
+                  <p class="text-gray-400 text-sm mb-4 line-clamp-2">Navigating the new landscape of cookies, consent, and user tracking.</p>
+               </article>
+            </div>
+         </div>
+       </section>
+
+       <!-- Newsletter -->
+       <section class="py-32 bg-codexa-black relative border-t border-white/10">
+          <div class="absolute inset-0 bg-codexa-purple/5 pointer-events-none"></div>
+          <div class="container mx-auto px-6 max-w-4xl relative z-10 text-center">
+             <h2 class="font-display text-4xl md:text-6xl font-bold uppercase mb-6">Don't Miss an Update</h2>
+             <p class="text-gray-400 text-lg mb-12">Subscribe to our newsletter and get the best digital strategies delivered straight to your inbox every two weeks.</p>
+             
+             <form class="flex flex-col md:flex-row gap-4 justify-center" @submit.prevent="alert('Subscribed!')">
+                <input 
+                  type="email" 
+                  placeholder="Enter your email" 
+                  class="bg-white/5 border border-white/20 rounded-full px-8 py-4 text-white placeholder-gray-500 focus:outline-none focus:border-codexa-accent w-full md:w-96 transition-colors"
+                  required
+                >
+                <button type="submit" class="bg-codexa-purple text-white hover:bg-white hover:text-black font-bold uppercase tracking-widest px-10 py-4 rounded-full transition-all duration-300">
+                  Subscribe
+                </button>
+             </form>
+          </div>
+       </section>
+
+    </main>
+    <footer class="bg-codexa-black py-10 border-t border-white/10 text-center text-gray-500 text-sm uppercase tracking-widest">
+        &copy; 2024 Codexa.
+    </footer>
+    <script>lucide.createIcons();</script>
+  </body>
+</html>
