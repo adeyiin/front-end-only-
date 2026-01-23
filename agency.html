@@ -31,11 +31,70 @@
         }
       }
     </script>
-    <style>body { background-color: #050505; color: #ffffff; } .text-outline { -webkit-text-stroke: 1px rgba(255, 255, 255, 0.3); color: transparent; } ::selection { background-color: #ccff00; color: #000000; }</style>
+    <style>
+      body { background-color: #050505; color: #ffffff; } 
+      .text-outline { -webkit-text-stroke: 1px rgba(255, 255, 255, 0.3); color: transparent; } 
+      ::selection { background-color: #ccff00; color: #000000; }
+      .no-scroll { overflow: hidden; }
+    </style>
   </head>
   <body 
     class="bg-codexa-black text-white antialiased selection:bg-codexa-accent selection:text-black" 
-    x-data="{ mobileMenuOpen: false, mouseX: 0, mouseY: 0 }"
+    x-data="{ 
+      mobileMenuOpen: false, 
+      mouseX: 0, 
+      mouseY: 0,
+      selectedMember: null,
+      team: [
+        {
+          id: 1,
+          name: 'Elena Vance',
+          role: 'Founder & Creative Director',
+          shortBio: '12+ years of experience in digital marketing and brand storytelling.',
+          fullBio: 'Elena started Codexa with a vision to merge art and code. With over a decade of experience leading creative teams for Fortune 500 companies, she brings a unique blend of strategic foresight and impeccable taste to every project. She believes that design is not just how it looks, but how it works.',
+          image: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=1888&auto=format&fit=crop',
+          socials: [
+            { platform: 'twitter', url: '#' },
+            { platform: 'linkedin', url: '#' },
+            { platform: 'instagram', url: '#' }
+          ]
+        },
+        {
+          id: 2,
+          name: 'Marcus Chen',
+          role: 'Lead Developer',
+          shortBio: 'Specialist in high-performance web applications and scalable architecture.',
+          fullBio: 'Marcus is a full-stack wizard who loves nothing more than clean code and sub-second load times. Before Codexa, he architected scalable cloud solutions for major fintech startups. He ensures that every pixel Elena designs is rendered perfectly and performantly in the browser.',
+          image: 'https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=1887&auto=format&fit=crop',
+          socials: [
+            { platform: 'github', url: '#' },
+            { platform: 'linkedin', url: '#' },
+            { platform: 'twitter', url: '#' }
+          ]
+        },
+        {
+          id: 3,
+          name: 'Sarah Jenkins',
+          role: 'Strategy Lead',
+          shortBio: 'Data-driven marketer obsessed with ROI and growth hacking.',
+          fullBio: 'Sarah does not guess; she tests. With a background in data science and behavioral economics, she builds marketing strategies that are rooted in hard numbers. She turns our creative output into measurable business growth for our clients.',
+          image: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?q=80&w=1961&auto=format&fit=crop',
+          socials: [
+            { platform: 'linkedin', url: '#' },
+            { platform: 'twitter', url: '#' }
+          ]
+        }
+      ],
+      openMember(member) {
+        this.selectedMember = member;
+        document.body.classList.add('no-scroll');
+        this.$nextTick(() => lucide.createIcons());
+      },
+      closeMember() {
+        this.selectedMember = null;
+        document.body.classList.remove('no-scroll');
+      }
+    }"
     @mousemove.window="mouseX = $event.clientX; mouseY = $event.clientY"
   >
 
@@ -156,38 +215,92 @@
               </div>
 
               <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
-                  <!-- Team Member 1 -->
-                  <div class="text-center group">
-                      <div class="relative overflow-hidden rounded-[3rem] aspect-square mb-8 border border-white/10 bg-white/5 mx-auto max-w-sm">
-                          <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=1888&auto=format&fit=crop" loading="lazy" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500 opacity-80 group-hover:opacity-100" alt="Elena Vance">
-                      </div>
-                      <h3 class="font-display text-2xl font-bold mb-2">Elena Vance</h3>
-                      <p class="text-codexa-accent text-sm font-bold uppercase tracking-widest mb-4">Founder & Creative Director</p>
-                      <p class="text-gray-500 text-sm">12+ years of experience in digital marketing and brand storytelling.</p>
-                  </div>
-
-                  <!-- Team Member 2 -->
-                  <div class="text-center group">
-                      <div class="relative overflow-hidden rounded-[3rem] aspect-square mb-8 border border-white/10 bg-white/5 mx-auto max-w-sm">
-                          <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=1887&auto=format&fit=crop" loading="lazy" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500 opacity-80 group-hover:opacity-100" alt="Marcus Chen">
-                      </div>
-                      <h3 class="font-display text-2xl font-bold mb-2">Marcus Chen</h3>
-                      <p class="text-codexa-accent text-sm font-bold uppercase tracking-widest mb-4">Lead Developer</p>
-                      <p class="text-gray-500 text-sm">Specialist in high-performance web applications and scalable architecture.</p>
-                  </div>
-
-                  <!-- Team Member 3 -->
-                  <div class="text-center group">
-                      <div class="relative overflow-hidden rounded-[3rem] aspect-square mb-8 border border-white/10 bg-white/5 mx-auto max-w-sm">
-                          <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?q=80&w=1961&auto=format&fit=crop" loading="lazy" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500 opacity-80 group-hover:opacity-100" alt="Sarah Jenkins">
-                      </div>
-                      <h3 class="font-display text-2xl font-bold mb-2">Sarah Jenkins</h3>
-                      <p class="text-codexa-accent text-sm font-bold uppercase tracking-widest mb-4">Strategy Lead</p>
-                      <p class="text-gray-500 text-sm">Data-driven marketer obsessed with ROI and growth hacking.</p>
-                  </div>
+                  <template x-for="member in team" :key="member.id">
+                    <div 
+                        class="text-center group cursor-pointer"
+                        @click="openMember(member)"
+                    >
+                        <div class="relative overflow-hidden rounded-[3rem] aspect-square mb-8 border border-white/10 bg-white/5 mx-auto max-w-sm">
+                            <img :src="member.image" loading="lazy" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500 opacity-80 group-hover:opacity-100 group-hover:scale-105" :alt="member.name">
+                            <div class="absolute inset-0 bg-gradient-to-t from-codexa-black/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-center pb-6">
+                                <span class="text-codexa-accent font-bold uppercase tracking-widest text-sm border border-codexa-accent rounded-full px-4 py-2">View Profile</span>
+                            </div>
+                        </div>
+                        <h3 class="font-display text-2xl font-bold mb-2 group-hover:text-codexa-accent transition-colors" x-text="member.name"></h3>
+                        <p class="text-codexa-accent text-sm font-bold uppercase tracking-widest mb-4" x-text="member.role"></p>
+                        <p class="text-gray-500 text-sm" x-text="member.shortBio"></p>
+                    </div>
+                  </template>
               </div>
           </div>
        </section>
+
+       <!-- Team Member Modal -->
+       <div 
+         x-show="selectedMember" 
+         style="display: none;"
+         class="fixed inset-0 z-[100] flex items-center justify-center p-4"
+       >
+          <!-- Backdrop -->
+          <div 
+            x-show="selectedMember"
+            x-transition:enter="ease-out duration-500"
+            x-transition:enter-start="opacity-0"
+            x-transition:enter-end="opacity-100"
+            x-transition:leave="ease-in duration-300"
+            x-transition:leave-start="opacity-100"
+            x-transition:leave-end="opacity-0"
+            @click="closeMember()"
+            class="absolute inset-0 bg-codexa-black/90 backdrop-blur-xl"
+          ></div>
+
+          <!-- Modal Content -->
+          <div 
+            x-show="selectedMember"
+            x-transition:enter="ease-[cubic-bezier(0.16,1,0.3,1)] duration-500"
+            x-transition:enter-start="opacity-0 scale-90 translate-y-8"
+            x-transition:enter-end="opacity-100 scale-100 translate-y-0"
+            x-transition:leave="ease-in duration-300"
+            x-transition:leave-start="opacity-100 scale-100 translate-y-0"
+            x-transition:leave-end="opacity-0 scale-90 translate-y-8"
+            class="relative bg-codexa-dark border border-white/10 rounded-3xl w-full max-w-4xl max-h-[90vh] overflow-y-auto shadow-2xl"
+            @click.stop
+          >
+             <!-- Close Button -->
+             <button @click="closeMember()" class="absolute top-6 right-6 z-20 w-10 h-10 rounded-full bg-black/50 hover:bg-white hover:text-black border border-white/20 text-white flex items-center justify-center transition-colors">
+               <i data-lucide="x" class="w-5 h-5"></i>
+             </button>
+
+             <template x-if="selectedMember">
+               <div class="flex flex-col md:flex-row">
+                  <!-- Image Side -->
+                  <div class="w-full md:w-1/2 h-64 md:h-auto relative">
+                     <img :src="selectedMember.image" class="w-full h-full object-cover">
+                     <div class="absolute inset-0 bg-gradient-to-t md:bg-gradient-to-r from-codexa-dark/90 to-transparent md:hidden"></div>
+                  </div>
+                  
+                  <!-- Info Side -->
+                  <div class="w-full md:w-1/2 p-8 md:p-12 flex flex-col justify-center">
+                     <span class="text-codexa-accent font-mono text-sm tracking-[0.2em] uppercase mb-2" x-text="selectedMember.role"></span>
+                     <h2 class="font-display text-4xl md:text-5xl font-black uppercase tracking-tighter mb-8" x-text="selectedMember.name"></h2>
+                     
+                     <p class="text-gray-300 text-lg leading-relaxed mb-10 font-light" x-text="selectedMember.fullBio"></p>
+                     
+                     <div class="mt-auto">
+                        <p class="text-gray-500 text-xs font-bold uppercase tracking-widest mb-4">Connect</p>
+                        <div class="flex gap-4">
+                           <template x-for="social in selectedMember.socials">
+                              <a :href="social.url" class="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center hover:bg-codexa-accent hover:text-black hover:border-codexa-accent transition-colors">
+                                 <i :data-lucide="social.platform" class="w-4 h-4"></i>
+                              </a>
+                           </template>
+                        </div>
+                     </div>
+                  </div>
+               </div>
+             </template>
+          </div>
+       </div>
 
        <section id="contact" class="py-32 bg-transparent relative border-t border-white/10">
          <div class="container mx-auto px-6 text-center">
