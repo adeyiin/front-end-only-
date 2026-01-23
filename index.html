@@ -10,8 +10,6 @@
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.13.3/dist/cdn.min.js"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
     <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <script>
       tailwind.config = {
@@ -67,23 +65,23 @@
       }
     </script>
     <style>
-      body { background-color: #050505; color: #ffffff; }
+      body { background-color: #050505; color: #ffffff; overflow-x: hidden; }
       .text-outline { -webkit-text-stroke: 1px rgba(255, 255, 255, 0.3); color: transparent; }
       .text-outline-hover:hover { -webkit-text-stroke: 0px; color: #ccff00; }
       ::selection { background-color: #ccff00; color: #000000; }
     </style>
-  <script type="importmap">
+<script type="importmap">
 {
   "imports": {
-    "lucide-react": "https://esm.sh/lucide-react@^0.562.0",
+    "react": "https://esm.sh/react@^19.2.3",
     "react/": "https://esm.sh/react@^19.2.3/",
-    "react": "https://esm.sh/react@^19.2.3"
+    "lucide-react": "https://esm.sh/lucide-react@^0.562.0"
   }
 }
 </script>
 </head>
   <body 
-    class="bg-codexa-black text-white antialiased selection:bg-codexa-accent selection:text-black" 
+    class="bg-codexa-black text-white antialiased selection:bg-codexa-accent selection:text-black overflow-x-hidden w-full" 
     x-data="{ mobileMenuOpen: false, mouseX: 0, mouseY: 0 }"
     @mousemove.window="mouseX = $event.clientX; mouseY = $event.clientY"
   >
@@ -96,13 +94,11 @@
         <div class="absolute top-[40%] left-[50%] -translate-x-1/2 w-[40vw] h-[40vw] bg-blue-600/10 rounded-full blur-[150px] opacity-30 animate-pulse-slow" style="animation-delay: 4s"></div>
         
         <!-- Multi-Layer Reactive Mouse Fluo Effect -->
-        <!-- Layer 1: Larger, softer trail (Purple/Blue) - Slower follow -->
         <div 
             class="absolute top-0 left-0 w-[800px] h-[800px] bg-codexa-purple/15 rounded-full blur-[120px] pointer-events-none mix-blend-screen transition-transform duration-500 ease-out will-change-transform"
             :style="`transform: translate3d(${mouseX - 400}px, ${mouseY - 400}px, 0)`"
         ></div>
         
-        <!-- Layer 2: Smaller, brighter core (Accent Green) - Faster follow -->
         <div 
             class="absolute top-0 left-0 w-[400px] h-[400px] bg-codexa-accent/20 rounded-full blur-[80px] pointer-events-none mix-blend-screen transition-transform duration-100 ease-out will-change-transform"
             :style="`transform: translate3d(${mouseX - 200}px, ${mouseY - 200}px, 0)`"
@@ -151,14 +147,15 @@
       <div 
         class="fixed inset-0 bg-codexa-black z-40 flex flex-col items-center justify-center transition-all duration-700 ease-in-out md:hidden"
         :class="mobileMenuOpen ? 'opacity-100 visible' : 'opacity-0 invisible pointer-events-none'"
+        @click.self="mobileMenuOpen = false"
       >
         <div class="absolute inset-0 bg-noise opacity-10 pointer-events-none"></div>
-        <nav class="flex flex-col items-center gap-10 relative z-10">
-          <a href="services.html" class="font-display text-5xl font-bold text-transparent text-outline hover:text-white transition-all duration-300 uppercase tracking-tighter">Services</a>
-          <a href="work.html" class="font-display text-5xl font-bold text-transparent text-outline hover:text-white transition-all duration-300 uppercase tracking-tighter">Work</a>
-          <a href="agency.html" class="font-display text-5xl font-bold text-transparent text-outline hover:text-white transition-all duration-300 uppercase tracking-tighter">Agency</a>
-          <a href="blog.html" class="font-display text-5xl font-bold text-transparent text-outline hover:text-white transition-all duration-300 uppercase tracking-tighter">Blog</a>
-          <a href="contact.html" class="font-display text-5xl font-bold text-transparent text-outline hover:text-white transition-all duration-300 uppercase tracking-tighter">Contact</a>
+        <nav class="flex flex-col items-center gap-10 relative z-10 p-6 text-center">
+          <a href="services.html" class="font-display text-4xl sm:text-5xl font-bold text-transparent text-outline hover:text-white transition-all duration-300 uppercase tracking-tighter">Services</a>
+          <a href="work.html" class="font-display text-4xl sm:text-5xl font-bold text-transparent text-outline hover:text-white transition-all duration-300 uppercase tracking-tighter">Work</a>
+          <a href="agency.html" class="font-display text-4xl sm:text-5xl font-bold text-transparent text-outline hover:text-white transition-all duration-300 uppercase tracking-tighter">Agency</a>
+          <a href="blog.html" class="font-display text-4xl sm:text-5xl font-bold text-transparent text-outline hover:text-white transition-all duration-300 uppercase tracking-tighter">Blog</a>
+          <a href="contact.html" class="font-display text-4xl sm:text-5xl font-bold text-transparent text-outline hover:text-white transition-all duration-300 uppercase tracking-tighter">Contact</a>
         </nav>
       </div>
     </header>
@@ -167,8 +164,8 @@
       <!-- Hero -->
       <section class="relative min-h-screen flex items-center pt-20 overflow-hidden">
         <!-- Local Hero Ambience (layered on global) -->
-        <div class="absolute top-0 right-0 w-[800px] h-[800px] bg-codexa-purple/20 rounded-full blur-[180px] -translate-y-1/2 translate-x-1/2 animate-pulse-slow mix-blend-screen"></div>
-        <div class="absolute bottom-0 left-0 w-[600px] h-[600px] bg-codexa-accent/10 rounded-full blur-[150px] translate-y-1/3 -translate-x-1/3 mix-blend-screen"></div>
+        <div class="absolute top-0 right-0 w-[800px] h-[800px] bg-codexa-purple/20 rounded-full blur-[180px] -translate-y-1/2 translate-x-1/2 animate-pulse-slow mix-blend-screen pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 w-[600px] h-[600px] bg-codexa-accent/10 rounded-full blur-[150px] translate-y-1/3 -translate-x-1/3 mix-blend-screen pointer-events-none"></div>
         
         <!-- Lottie Animation -->
         <div class="absolute inset-0 z-0 opacity-40 mix-blend-screen pointer-events-none">
@@ -189,7 +186,7 @@
             <div class="animate-slide-up opacity-0" style="animation-delay: 0.1s;">
                <span class="text-codexa-accent font-mono text-sm tracking-[0.3em] uppercase mb-4 block">Digital Creative Agency</span>
             </div>
-            <h1 class="font-display font-black text-[13vw] leading-[0.8] tracking-tighter text-white uppercase mix-blend-normal mb-8 animate-slide-up opacity-0" style="animation-delay: 0.2s;">
+            <h1 class="font-display font-black text-[13vw] sm:text-[10vw] md:text-[9vw] leading-[0.9] tracking-tighter text-white uppercase mix-blend-normal mb-8 animate-slide-up opacity-0" style="animation-delay: 0.2s;">
               We Design <br />
               <span class="text-outline text-outline-hover transition-all duration-500 cursor-default">The Future</span>
             </h1>
@@ -211,8 +208,8 @@
       </section>
 
       <!-- Marquee -->
-      <div class="relative flex overflow-hidden py-10 bg-codexa-black/50 backdrop-blur-sm border-b border-white/5">
-        <div class="flex whitespace-nowrap animate-marquee">
+      <div class="relative flex overflow-hidden py-10 bg-codexa-black/50 backdrop-blur-sm border-b border-white/5 w-full">
+        <div class="flex whitespace-nowrap animate-marquee w-max">
           <template x-for="item in ['Strategy', 'Design', 'Development', 'Marketing', 'Content', 'Strategy', 'Design', 'Development', 'Marketing', 'Content']">
             <span class="text-6xl md:text-8xl font-display font-black uppercase mx-8 text-outline hover:text-codexa-accent transition-colors duration-300 select-none">
               <span x-text="item"></span> <span class="text-codexa-accent mx-4">•</span>
@@ -225,10 +222,10 @@
       <section id="services" class="py-32 bg-codexa-dark/80 backdrop-blur-md relative" x-data="{ activeService: null }">
         <div class="container mx-auto px-6">
           <div class="flex flex-col md:flex-row justify-between items-end mb-24 pb-8 border-b border-white/10">
-            <h2 class="font-display text-6xl md:text-8xl font-bold uppercase tracking-tighter">
+            <h2 class="font-display text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-bold uppercase tracking-tighter break-words">
               Our <span class="text-codexa-accent">Expertise</span>
             </h2>
-            <p class="text-gray-400 max-w-sm text-right mt-8 md:mt-0 font-mono text-sm uppercase tracking-wider">
+            <p class="text-gray-400 max-w-sm md:text-right mt-8 md:mt-0 font-mono text-sm uppercase tracking-wider">
               Comprehensive solutions for <br/>modern digital challenges
             </p>
           </div>
@@ -245,17 +242,18 @@
               class="group border-b border-white/10 py-12 transition-all duration-500 hover:bg-white/5"
               @mouseenter="activeService = service.id"
               @mouseleave="activeService = null"
+              @click="activeService = activeService === service.id ? null : service.id"
             >
-              <div class="flex flex-col md:flex-row md:items-start gap-8 md:gap-0">
+              <div class="flex flex-col md:flex-row md:items-start gap-8 md:gap-0 cursor-pointer">
                 <div class="w-full md:w-1/4">
                   <span class="font-mono text-codexa-accent text-xl" x-text="service.id"></span>
                 </div>
                 <div class="w-full md:w-2/4">
-                  <h3 class="font-display text-4xl md:text-6xl font-bold uppercase mb-6 group-hover:text-codexa-accent transition-colors duration-300" x-text="service.title"></h3>
+                  <h3 class="font-display text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold uppercase mb-6 group-hover:text-codexa-accent transition-colors duration-300" x-text="service.title"></h3>
                   <div class="overflow-hidden transition-all duration-500 ease-in-out"
-                       :class="activeService === service.id ? 'max-h-56 opacity-100' : 'max-h-0 opacity-0 md:opacity-100 md:max-h-0'">
+                       :class="activeService === service.id ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0 md:opacity-100 md:max-h-0'">
                     <p class="text-xl text-gray-300 leading-relaxed max-w-xl" x-text="service.desc"></p>
-                    <div class="flex gap-4 mt-6">
+                    <div class="flex gap-4 mt-6 flex-wrap">
                        <template x-for="tag in service.tags">
                           <span class="text-xs border border-white/20 px-3 py-1 rounded-full text-gray-400 uppercase tracking-widest" x-text="tag"></span>
                        </template>
@@ -267,7 +265,7 @@
                     </div>
                   </div>
                 </div>
-                <div class="w-full md:w-1/4 flex justify-end items-start">
+                <div class="w-full md:w-1/4 flex justify-end items-start hidden md:flex">
                   <div class="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center group-hover:bg-codexa-accent group-hover:text-black group-hover:border-codexa-accent transition-all duration-300 transform group-hover:-rotate-45">
                     <i data-lucide="arrow-up-right" class="w-6 h-6"></i>
                   </div>
@@ -280,8 +278,8 @@
       </section>
 
       <!-- Marquee Right -->
-      <div class="relative flex overflow-hidden py-10 bg-codexa-black/50 backdrop-blur-sm border-y border-white/10">
-        <div class="flex whitespace-nowrap animate-marquee-reverse">
+      <div class="relative flex overflow-hidden py-10 bg-codexa-black/50 backdrop-blur-sm border-y border-white/10 w-full">
+        <div class="flex whitespace-nowrap animate-marquee-reverse w-max">
           <template x-for="item in ['Innovation', 'Creativity', 'Technology', 'Results', 'Growth', 'Innovation', 'Creativity', 'Technology', 'Results', 'Growth']">
             <span class="text-6xl md:text-8xl font-display font-black uppercase mx-8 text-outline hover:text-codexa-accent transition-colors duration-300 select-none">
               <span x-text="item"></span> <span class="text-codexa-accent mx-4">•</span>
@@ -295,7 +293,7 @@
         <div class="container mx-auto px-6">
           <div class="flex flex-col items-center text-center mb-32">
             <span class="text-codexa-accent font-mono uppercase tracking-[0.2em] mb-4">Selected Works</span>
-            <h2 class="font-display text-6xl md:text-9xl font-black uppercase tracking-tighter">
+            <h2 class="font-display text-4xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-9xl font-black uppercase tracking-tighter leading-none break-words">
               Featured <br /><span class="text-outline">Projects</span>
             </h2>
           </div>
@@ -317,7 +315,7 @@
               </div>
               <div class="flex flex-col border-l-2 border-white/10 pl-6 group-hover:border-codexa-accent transition-colors duration-300">
                 <div class="flex justify-between items-baseline mb-2">
-                   <h3 class="font-display text-4xl font-bold uppercase group-hover:text-codexa-accent transition-colors">Neon Horizon</h3>
+                   <h3 class="font-display text-3xl md:text-4xl font-bold uppercase group-hover:text-codexa-accent transition-colors">Neon Horizon</h3>
                    <span class="font-mono text-gray-500 text-sm">/ 2024</span>
                 </div>
                 <p class="text-gray-400 text-lg uppercase tracking-wide">Web Experience</p>
@@ -340,56 +338,10 @@
               </div>
               <div class="flex flex-col border-l-2 border-white/10 pl-6 group-hover:border-codexa-accent transition-colors duration-300">
                  <div class="flex justify-between items-baseline mb-2">
-                   <h3 class="font-display text-4xl font-bold uppercase group-hover:text-codexa-accent transition-colors">Apex Fitness</h3>
+                   <h3 class="font-display text-3xl md:text-4xl font-bold uppercase group-hover:text-codexa-accent transition-colors">Apex Fitness</h3>
                    <span class="font-mono text-gray-500 text-sm">/ 2023</span>
                 </div>
                 <p class="text-gray-400 text-lg uppercase tracking-wide">Rebranding</p>
-              </div>
-            </a>
-            
-             <!-- Project 3 -->
-             <a href="work.html" class="group cursor-pointer">
-              <div class="relative overflow-hidden aspect-[3/4] mb-8 bg-black/20 backdrop-blur-sm">
-                <div class="absolute inset-0 bg-gray-800 animate-pulse"></div>
-                <img 
-                  src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?q=80&w=2664&auto=format&fit=crop" 
-                  alt="Future Finance"
-                  loading="lazy"
-                  class="w-full h-full object-cover transition-transform duration-1000 ease-out group-hover:scale-110 opacity-60 group-hover:opacity-100 grayscale group-hover:grayscale-0"
-                />
-                <div class="absolute inset-0 flex flex-col justify-end p-8 opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-gradient-to-t from-black/80 to-transparent">
-                    <span class="text-codexa-accent font-mono text-sm tracking-widest uppercase mb-2">View Case Study</span>
-                </div>
-              </div>
-              <div class="flex flex-col border-l-2 border-white/10 pl-6 group-hover:border-codexa-accent transition-colors duration-300">
-                <div class="flex justify-between items-baseline mb-2">
-                   <h3 class="font-display text-4xl font-bold uppercase group-hover:text-codexa-accent transition-colors">Future Finance</h3>
-                   <span class="font-mono text-gray-500 text-sm">/ 2024</span>
-                </div>
-                <p class="text-gray-400 text-lg uppercase tracking-wide">App Development</p>
-              </div>
-            </a>
-
-            <!-- Project 4 -->
-            <a href="work.html" class="group cursor-pointer md:mt-32">
-              <div class="relative overflow-hidden aspect-[3/4] mb-8 bg-black/20 backdrop-blur-sm">
-                <div class="absolute inset-0 bg-gray-800 animate-pulse"></div>
-                <img 
-                  src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=2070&auto=format&fit=crop" 
-                  alt="Urban Architect"
-                  loading="lazy"
-                  class="w-full h-full object-cover transition-transform duration-1000 ease-out group-hover:scale-110 opacity-60 group-hover:opacity-100 grayscale group-hover:grayscale-0"
-                />
-                <div class="absolute inset-0 flex flex-col justify-end p-8 opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-gradient-to-t from-black/80 to-transparent">
-                    <span class="text-codexa-accent font-mono text-sm tracking-widest uppercase mb-2">View Case Study</span>
-                </div>
-              </div>
-              <div class="flex flex-col border-l-2 border-white/10 pl-6 group-hover:border-codexa-accent transition-colors duration-300">
-                 <div class="flex justify-between items-baseline mb-2">
-                   <h3 class="font-display text-4xl font-bold uppercase group-hover:text-codexa-accent transition-colors">Urban Architect</h3>
-                   <span class="font-mono text-gray-500 text-sm">/ 2023</span>
-                </div>
-                <p class="text-gray-400 text-lg uppercase tracking-wide">Digital Strategy</p>
               </div>
             </a>
           </div>
@@ -410,7 +362,7 @@
         <div class="container mx-auto px-6 relative z-10">
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
             <div>
-              <h2 class="font-display text-5xl md:text-7xl font-bold uppercase mb-10 leading-tight">
+              <h2 class="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold uppercase mb-10 leading-tight">
                 We are the <br />
                 <span class="text-codexa-accent">Outliers.</span>
               </h2>
@@ -425,11 +377,11 @@
               
               <div class="grid grid-cols-2 gap-10 mt-16">
                 <div>
-                  <span class="block font-display text-6xl font-bold text-white mb-2">10<span class="text-codexa-accent">+</span></span>
+                  <span class="block font-display text-4xl sm:text-6xl font-bold text-white mb-2">10<span class="text-codexa-accent">+</span></span>
                   <span class="text-sm font-mono uppercase tracking-widest text-gray-500">Years Experience</span>
                 </div>
                 <div>
-                  <span class="block font-display text-6xl font-bold text-white mb-2">50<span class="text-codexa-accent">+</span></span>
+                  <span class="block font-display text-4xl sm:text-6xl font-bold text-white mb-2">50<span class="text-codexa-accent">+</span></span>
                   <span class="text-sm font-mono uppercase tracking-widest text-gray-500">Global Awards</span>
                 </div>
               </div>
@@ -454,7 +406,7 @@
       <!-- Contact CTA -->
       <section id="contact" class="py-32 bg-transparent relative border-t border-white/10">
          <div class="container mx-auto px-6 text-center">
-            <h2 class="font-display text-5xl md:text-7xl font-black uppercase mb-8">Have a vision?</h2>
+            <h2 class="font-display text-4xl sm:text-5xl md:text-7xl font-black uppercase mb-8">Have a vision?</h2>
             <a href="contact.html" class="bg-codexa-accent text-black px-12 py-5 text-xl font-bold inline-block hover:bg-white transition-colors rounded-full">Start Project</a>
          </div>
        </section>

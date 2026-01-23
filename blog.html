@@ -37,7 +37,7 @@
       }
     </script>
     <style>
-      body { background-color: #050505; color: #ffffff; } 
+      body { background-color: #050505; color: #ffffff; overflow-x: hidden; } 
       .text-outline { -webkit-text-stroke: 1px rgba(255, 255, 255, 0.3); color: transparent; } 
       ::selection { background-color: #ccff00; color: #000000; }
       .no-scroll { overflow: hidden; }
@@ -49,7 +49,7 @@
     </style>
   </head>
   <body 
-    class="bg-codexa-black text-white antialiased selection:bg-codexa-accent selection:text-black" 
+    class="bg-codexa-black text-white antialiased selection:bg-codexa-accent selection:text-black overflow-x-hidden w-full" 
     x-data="{ 
       mobileMenuOpen: false,
       selectedPost: null,
@@ -162,24 +162,17 @@
 
     <!-- Global Ambient Background -->
     <div class="fixed inset-0 z-0 pointer-events-none overflow-hidden">
-        <!-- Static Pulsing Blobs -->
         <div class="absolute top-[-10%] left-[-10%] w-[50vw] h-[50vw] bg-codexa-purple/20 rounded-full blur-[120px] opacity-40 animate-pulse-slow"></div>
         <div class="absolute bottom-[-10%] right-[-10%] w-[50vw] h-[50vw] bg-codexa-accent/10 rounded-full blur-[120px] opacity-40 animate-pulse-slow" style="animation-delay: 2s"></div>
         <div class="absolute top-[40%] left-[50%] -translate-x-1/2 w-[40vw] h-[40vw] bg-blue-600/10 rounded-full blur-[150px] opacity-30 animate-pulse-slow" style="animation-delay: 4s"></div>
-        
-        <!-- Multi-Layer Reactive Mouse Fluo Effect -->
-        <!-- Layer 1: Larger, softer trail (Purple/Blue) - Slower follow -->
         <div 
             class="absolute top-0 left-0 w-[800px] h-[800px] bg-codexa-purple/15 rounded-full blur-[120px] pointer-events-none mix-blend-screen transition-transform duration-500 ease-out will-change-transform"
             :style="`transform: translate3d(${mouseX - 400}px, ${mouseY - 400}px, 0)`"
         ></div>
-        
-        <!-- Layer 2: Smaller, brighter core (Accent Green) - Faster follow -->
         <div 
             class="absolute top-0 left-0 w-[400px] h-[400px] bg-codexa-accent/20 rounded-full blur-[80px] pointer-events-none mix-blend-screen transition-transform duration-100 ease-out will-change-transform"
             :style="`transform: translate3d(${mouseX - 200}px, ${mouseY - 200}px, 0)`"
         ></div>
-
         <div class="absolute inset-0 bg-noise opacity-[0.03]"></div>
     </div>
 
@@ -214,7 +207,7 @@
            <div class="opacity-0 animate-slide-up" style="animation-delay: 0.1s">
               <span class="text-codexa-accent font-mono text-sm tracking-[0.3em] uppercase mb-4 block">Our Journal</span>
            </div>
-           <h1 class="font-display text-5xl md:text-8xl font-black uppercase tracking-tighter mb-8 opacity-0 animate-slide-up" style="animation-delay: 0.2s">
+           <h1 class="font-display text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black uppercase tracking-tighter mb-8 opacity-0 animate-slide-up" style="animation-delay: 0.2s">
              Insights & <span class="text-codexa-accent">Trends</span>
            </h1>
            <p class="text-gray-400 max-w-2xl mx-auto text-lg md:text-xl opacity-0 animate-slide-up" style="animation-delay: 0.3s">
@@ -243,7 +236,7 @@
                      <span class="w-1 h-1 rounded-full bg-codexa-accent"></span>
                      <span x-text="post.readTime"></span>
                    </div>
-                   <h2 class="font-display text-3xl md:text-4xl font-bold uppercase group-hover:text-codexa-accent transition-colors" x-text="post.title"></h2>
+                   <h2 class="font-display text-2xl sm:text-3xl md:text-4xl font-bold uppercase group-hover:text-codexa-accent transition-colors" x-text="post.title"></h2>
                    <p class="text-gray-400 leading-relaxed" x-text="post.excerpt"></p>
                    <button class="inline-flex items-center gap-2 text-codexa-accent font-bold uppercase text-sm tracking-widest group-hover:gap-4 transition-all">
                      Read Article <i data-lucide="arrow-right" class="w-4 h-4"></i>
@@ -283,7 +276,7 @@
        <div 
          x-show="selectedPost" 
          style="display: none;"
-         class="fixed inset-0 z-[100] flex items-center justify-center p-4"
+         class="fixed inset-0 z-[100] flex items-center justify-center p-0 md:p-4"
        >
           <!-- Backdrop -->
           <div 
@@ -307,32 +300,32 @@
             x-transition:leave="ease-in duration-300"
             x-transition:leave-start="opacity-100 translate-y-0"
             x-transition:leave-end="opacity-0 translate-y-10"
-            class="relative w-full max-w-4xl h-full md:h-[90vh] bg-codexa-dark border border-white/10 rounded-3xl overflow-hidden shadow-2xl flex flex-col"
+            class="relative w-full h-[100dvh] md:h-auto md:max-h-[90vh] md:max-w-4xl bg-codexa-dark border-none md:border border-white/10 md:rounded-3xl overflow-hidden shadow-2xl flex flex-col"
             @click.stop
           >
              <!-- Close Button -->
-             <button @click="closePost()" class="absolute top-6 right-6 z-20 w-12 h-12 rounded-full bg-black/50 hover:bg-white hover:text-black border border-white/20 text-white flex items-center justify-center transition-colors backdrop-blur-sm">
+             <button @click="closePost()" class="absolute top-4 right-4 z-50 w-12 h-12 rounded-full bg-black/60 hover:bg-white hover:text-black border border-white/20 text-white flex items-center justify-center transition-colors backdrop-blur-md">
                <i data-lucide="x" class="w-6 h-6"></i>
              </button>
 
              <template x-if="selectedPost">
-               <div class="overflow-y-auto h-full scroll-smooth">
+               <div class="h-full overflow-y-auto">
                  <!-- Article Hero Image -->
-                 <div class="h-64 md:h-96 w-full relative">
+                 <div class="h-[40vh] md:h-96 w-full relative shrink-0">
                    <img :src="selectedPost.image" class="w-full h-full object-cover">
                    <div class="absolute inset-0 bg-gradient-to-t from-codexa-dark to-transparent"></div>
-                   <div class="absolute bottom-0 left-0 p-8 md:p-12 w-full">
+                   <div class="absolute bottom-0 left-0 p-6 md:p-12 w-full">
                       <div class="flex items-center gap-4 text-xs font-mono text-codexa-accent uppercase tracking-widest mb-4">
                          <span x-text="selectedPost.date"></span>
                          <span class="w-1 h-1 rounded-full bg-codexa-accent"></span>
                          <span x-text="selectedPost.category"></span>
                       </div>
-                      <h2 class="font-display text-3xl md:text-5xl font-black uppercase tracking-tighter max-w-3xl" x-text="selectedPost.title"></h2>
+                      <h2 class="font-display text-3xl md:text-5xl font-black uppercase tracking-tighter max-w-3xl leading-tight" x-text="selectedPost.title"></h2>
                    </div>
                  </div>
 
                  <!-- Article Content -->
-                 <div class="p-8 md:p-12 max-w-3xl mx-auto">
+                 <div class="p-6 md:p-12 max-w-3xl mx-auto pb-24 md:pb-12">
                     <p class="text-xl text-white leading-relaxed font-light mb-12 border-l-4 border-codexa-accent pl-6 italic" x-text="selectedPost.excerpt"></p>
                     
                     <div class="prose prose-invert prose-lg max-w-none" x-html="selectedPost.content"></div>
@@ -359,7 +352,7 @@
        <section class="py-32 bg-transparent relative border-t border-white/10">
           <div class="absolute inset-0 bg-codexa-purple/5 pointer-events-none"></div>
           <div class="container mx-auto px-6 max-w-4xl relative z-10 text-center">
-             <h2 class="font-display text-4xl md:text-6xl font-bold uppercase mb-6">Don't Miss an Update</h2>
+             <h2 class="font-display text-4xl sm:text-5xl md:text-6xl font-bold uppercase mb-6">Don't Miss an Update</h2>
              <p class="text-gray-400 text-lg mb-12">Subscribe to our newsletter and get the best digital strategies delivered straight to your inbox every two weeks.</p>
              
              <form class="flex flex-col md:flex-row gap-4 justify-center" @submit.prevent="alert('Subscribed!')">

@@ -34,14 +34,14 @@
       }
     </script>
     <style>
-      body { background-color: #050505; color: #ffffff; }
+      body { background-color: #050505; color: #ffffff; overflow-x: hidden; }
       .text-outline { -webkit-text-stroke: 1px rgba(255, 255, 255, 0.3); color: transparent; }
       ::selection { background-color: #ccff00; color: #000000; }
       .no-scroll { overflow: hidden; }
     </style>
   </head>
   <body 
-    class="bg-codexa-black text-white antialiased selection:bg-codexa-accent selection:text-black" 
+    class="bg-codexa-black text-white antialiased selection:bg-codexa-accent selection:text-black overflow-x-hidden w-full" 
     x-data="{ 
       mobileMenuOpen: false, 
       mouseX: 0, 
@@ -110,13 +110,11 @@
         <div class="absolute top-[40%] left-[50%] -translate-x-1/2 w-[40vw] h-[40vw] bg-blue-600/10 rounded-full blur-[150px] opacity-30 animate-pulse-slow" style="animation-delay: 4s"></div>
         
         <!-- Multi-Layer Reactive Mouse Fluo Effect -->
-        <!-- Layer 1: Larger, softer trail (Purple/Blue) - Slower follow -->
         <div 
             class="absolute top-0 left-0 w-[800px] h-[800px] bg-codexa-purple/15 rounded-full blur-[120px] pointer-events-none mix-blend-screen transition-transform duration-500 ease-out will-change-transform"
             :style="`transform: translate3d(${mouseX - 400}px, ${mouseY - 400}px, 0)`"
         ></div>
         
-        <!-- Layer 2: Smaller, brighter core (Accent Green) - Faster follow -->
         <div 
             class="absolute top-0 left-0 w-[400px] h-[400px] bg-codexa-accent/20 rounded-full blur-[80px] pointer-events-none mix-blend-screen transition-transform duration-100 ease-out will-change-transform"
             :style="`transform: translate3d(${mouseX - 200}px, ${mouseY - 200}px, 0)`"
@@ -165,14 +163,13 @@
            <!-- Cards Grid -->
            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-32 opacity-0 animate-slide-up" style="animation-delay: 0.4s">
               <template x-for="service in services" :key="service.id">
-                <div class="p-10 border border-white/10 rounded-3xl bg-white/5 hover:border-codexa-accent transition-all duration-300 group backdrop-blur-sm flex flex-col items-start h-full">
+                <div class="p-10 border border-white/10 rounded-3xl bg-white/5 hover:border-codexa-accent transition-all duration-300 group backdrop-blur-sm flex flex-col items-start h-full cursor-pointer" @click="openService(service)">
                    <div class="w-14 h-14 bg-codexa-lightGray rounded-xl flex items-center justify-center mb-8 group-hover:bg-codexa-accent group-hover:text-black transition-colors">
                       <i :data-lucide="service.icon" class="w-7 h-7"></i>
                    </div>
                    <h3 class="font-display text-2xl font-bold uppercase mb-4 group-hover:text-codexa-accent transition-colors" x-text="service.title"></h3>
                    <p class="text-gray-400 leading-relaxed mb-8 flex-1" x-text="service.shortDesc"></p>
                    <button 
-                     @click="openService(service)"
                      class="text-codexa-accent font-bold uppercase tracking-widest text-sm flex items-center gap-2 hover:gap-3 transition-all"
                    >
                      View Details <i data-lucide="arrow-right" class="w-4 h-4"></i>
@@ -187,7 +184,7 @@
        <div 
          x-show="selectedService" 
          style="display: none;"
-         class="fixed inset-0 z-[100] flex items-center justify-center p-4"
+         class="fixed inset-0 z-[100] flex items-center justify-center p-0 md:p-4"
        >
           <!-- Backdrop -->
           <div 
@@ -211,52 +208,54 @@
             x-transition:leave="ease-in duration-300"
             x-transition:leave-start="opacity-100 scale-100 translate-y-0"
             x-transition:leave-end="opacity-0 scale-90 translate-y-8"
-            class="relative bg-codexa-dark border border-white/10 rounded-3xl w-full max-w-4xl max-h-[90vh] overflow-y-auto shadow-2xl"
+            class="relative bg-codexa-dark border-none md:border border-white/10 rounded-none md:rounded-3xl w-full h-[100dvh] md:h-auto md:max-h-[90vh] md:max-w-4xl shadow-2xl flex flex-col md:block"
             @click.stop
           >
              <!-- Close Button -->
-             <button @click="closeService()" class="absolute top-6 right-6 z-20 w-10 h-10 rounded-full bg-black/50 hover:bg-white hover:text-black border border-white/20 text-white flex items-center justify-center transition-colors">
-               <i data-lucide="x" class="w-5 h-5"></i>
+             <button @click="closeService()" class="absolute top-4 right-4 z-50 w-12 h-12 rounded-full bg-black/60 hover:bg-white hover:text-black border border-white/20 text-white flex items-center justify-center transition-colors backdrop-blur-md">
+               <i data-lucide="x" class="w-6 h-6"></i>
              </button>
 
              <template x-if="selectedService">
-               <div class="p-8 md:p-12">
-                 <!-- Header -->
-                 <div class="flex items-start gap-6 mb-8">
-                   <div class="w-16 h-16 rounded-2xl bg-codexa-accent/10 flex items-center justify-center text-codexa-accent shrink-0">
-                      <i :data-lucide="selectedService.icon" class="w-8 h-8"></i>
-                   </div>
-                   <div>
-                     <span class="text-codexa-accent font-mono text-sm tracking-[0.3em] uppercase mb-2 block">Service</span>
-                     <h2 class="font-display text-3xl md:text-5xl font-black uppercase tracking-tighter text-white" x-text="selectedService.title"></h2>
-                   </div>
-                 </div>
+               <div class="h-full overflow-y-auto">
+                   <div class="p-8 md:p-12 pb-24 md:pb-12">
+                     <!-- Header -->
+                     <div class="flex items-start gap-6 mb-8 mt-4 md:mt-0">
+                       <div class="w-16 h-16 rounded-2xl bg-codexa-accent/10 flex items-center justify-center text-codexa-accent shrink-0">
+                          <i :data-lucide="selectedService.icon" class="w-8 h-8"></i>
+                       </div>
+                       <div>
+                         <span class="text-codexa-accent font-mono text-sm tracking-[0.3em] uppercase mb-2 block">Service</span>
+                         <h2 class="font-display text-3xl md:text-5xl font-black uppercase tracking-tighter text-white" x-text="selectedService.title"></h2>
+                       </div>
+                     </div>
 
-                 <!-- Content Grid -->
-                 <div class="grid grid-cols-1 md:grid-cols-3 gap-12 border-t border-white/10 pt-12">
-                   <div class="md:col-span-2">
-                     <p class="text-xl text-gray-300 leading-relaxed font-light mb-8" x-text="selectedService.fullDesc"></p>
-                     
-                     <h3 class="font-display text-lg font-bold uppercase mb-6 text-white">What's Included</h3>
-                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <template x-for="feature in selectedService.features">
-                           <div class="flex items-center gap-3 bg-white/5 rounded-xl p-4 border border-white/5">
-                              <i data-lucide="check-circle" class="text-codexa-accent w-5 h-5 shrink-0"></i>
-                              <span class="font-medium text-gray-200 text-sm" x-text="feature"></span>
-                           </div>
-                        </template>
+                     <!-- Content Grid -->
+                     <div class="grid grid-cols-1 md:grid-cols-3 gap-12 border-t border-white/10 pt-12">
+                       <div class="md:col-span-2">
+                         <p class="text-xl text-gray-300 leading-relaxed font-light mb-8" x-text="selectedService.fullDesc"></p>
+                         
+                         <h3 class="font-display text-lg font-bold uppercase mb-6 text-white">What's Included</h3>
+                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <template x-for="feature in selectedService.features">
+                               <div class="flex items-center gap-3 bg-white/5 rounded-xl p-4 border border-white/5">
+                                  <i data-lucide="check-circle" class="text-codexa-accent w-5 h-5 shrink-0"></i>
+                                  <span class="font-medium text-gray-200 text-sm" x-text="feature"></span>
+                               </div>
+                            </template>
+                         </div>
+                       </div>
+
+                       <!-- Sidebar CTA -->
+                       <div class="bg-codexa-lightGray rounded-2xl p-8 border border-white/10 h-fit">
+                          <h4 class="font-display text-xl font-bold uppercase mb-4 text-white">Ready to start?</h4>
+                          <p class="text-gray-400 text-sm mb-6">Let's discuss how our <span x-text="selectedService.title"></span> services can help your business grow.</p>
+                          <a href="contact.html" class="block w-full bg-codexa-accent text-black text-center font-bold uppercase tracking-widest py-4 rounded-xl hover:bg-white transition-colors">
+                            Get a Quote
+                          </a>
+                       </div>
                      </div>
                    </div>
-
-                   <!-- Sidebar CTA -->
-                   <div class="bg-codexa-lightGray rounded-2xl p-8 border border-white/10 h-fit">
-                      <h4 class="font-display text-xl font-bold uppercase mb-4 text-white">Ready to start?</h4>
-                      <p class="text-gray-400 text-sm mb-6">Let's discuss how our <span x-text="selectedService.title"></span> services can help your business grow.</p>
-                      <a href="contact.html" class="block w-full bg-codexa-accent text-black text-center font-bold uppercase tracking-widest py-4 rounded-xl hover:bg-white transition-colors">
-                        Get a Quote
-                      </a>
-                   </div>
-                 </div>
                </div>
              </template>
           </div>
@@ -265,7 +264,7 @@
        <!-- CTA -->
        <section id="contact" class="py-32 bg-transparent relative">
          <div class="container mx-auto px-6 text-center">
-            <h2 class="font-display text-5xl md:text-7xl font-black uppercase mb-8">Ready to start?</h2>
+            <h2 class="font-display text-4xl sm:text-5xl md:text-7xl font-black uppercase mb-8">Ready to start?</h2>
             <a href="mailto:hello@codexa.com" class="bg-codexa-accent text-black px-12 py-5 text-xl font-bold inline-block hover:bg-white transition-colors rounded-full">Contact Us</a>
          </div>
        </section>

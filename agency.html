@@ -32,14 +32,20 @@
       }
     </script>
     <style>
-      body { background-color: #050505; color: #ffffff; } 
+      body { background-color: #050505; color: #ffffff; overflow-x: hidden; } 
       .text-outline { -webkit-text-stroke: 1px rgba(255, 255, 255, 0.3); color: transparent; } 
       ::selection { background-color: #ccff00; color: #000000; }
       .no-scroll { overflow: hidden; }
+      
+      /* Custom Scrollbar for Modal Content */
+      .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+      .custom-scrollbar::-webkit-scrollbar-track { background: rgba(255,255,255,0.05); }
+      .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); border-radius: 10px; }
+      .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.3); }
     </style>
   </head>
   <body 
-    class="bg-codexa-black text-white antialiased selection:bg-codexa-accent selection:text-black" 
+    class="bg-codexa-black text-white antialiased selection:bg-codexa-accent selection:text-black overflow-x-hidden w-full" 
     x-data="{ 
       mobileMenuOpen: false, 
       mouseX: 0, 
@@ -51,7 +57,7 @@
           name: 'Elena Vance',
           role: 'Founder & Creative Director',
           shortBio: '12+ years of experience in digital marketing and brand storytelling.',
-          fullBio: 'Elena started Codexa with a vision to merge art and code. With over a decade of experience leading creative teams for Fortune 500 companies, she brings a unique blend of strategic foresight and impeccable taste to every project. She believes that design is not just how it looks, but how it works.',
+          fullBio: 'Elena started Codexa with a vision to merge art and code. With over a decade of experience leading creative teams for Fortune 500 companies, she brings a unique blend of strategic foresight and impeccable taste to every project. She believes that design is not just how it looks, but how it works. Her work has been featured in Awwwards, FWA, and Behance.',
           image: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=1888&auto=format&fit=crop',
           socials: [
             { platform: 'twitter', url: '#' },
@@ -64,7 +70,7 @@
           name: 'Marcus Chen',
           role: 'Lead Developer',
           shortBio: 'Specialist in high-performance web applications and scalable architecture.',
-          fullBio: 'Marcus is a full-stack wizard who loves nothing more than clean code and sub-second load times. Before Codexa, he architected scalable cloud solutions for major fintech startups. He ensures that every pixel Elena designs is rendered perfectly and performantly in the browser.',
+          fullBio: 'Marcus is a full-stack wizard who loves nothing more than clean code and sub-second load times. Before Codexa, he architected scalable cloud solutions for major fintech startups. He ensures that every pixel Elena designs is rendered perfectly and performantly in the browser. He contributes actively to open source React libraries.',
           image: 'https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=1887&auto=format&fit=crop',
           socials: [
             { platform: 'github', url: '#' },
@@ -77,7 +83,7 @@
           name: 'Sarah Jenkins',
           role: 'Strategy Lead',
           shortBio: 'Data-driven marketer obsessed with ROI and growth hacking.',
-          fullBio: 'Sarah does not guess; she tests. With a background in data science and behavioral economics, she builds marketing strategies that are rooted in hard numbers. She turns our creative output into measurable business growth for our clients.',
+          fullBio: 'Sarah does not guess; she tests. With a background in data science and behavioral economics, she builds marketing strategies that are rooted in hard numbers. She turns our creative output into measurable business growth for our clients. Her campaigns have generated over $50M in revenue for clients.',
           image: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?q=80&w=1961&auto=format&fit=crop',
           socials: [
             { platform: 'linkedin', url: '#' },
@@ -100,24 +106,17 @@
 
     <!-- Global Ambient Background -->
     <div class="fixed inset-0 z-0 pointer-events-none overflow-hidden">
-        <!-- Static Pulsing Blobs -->
         <div class="absolute top-[-10%] left-[-10%] w-[50vw] h-[50vw] bg-codexa-purple/20 rounded-full blur-[120px] opacity-40 animate-pulse-slow"></div>
         <div class="absolute bottom-[-10%] right-[-10%] w-[50vw] h-[50vw] bg-codexa-accent/10 rounded-full blur-[120px] opacity-40 animate-pulse-slow" style="animation-delay: 2s"></div>
         <div class="absolute top-[40%] left-[50%] -translate-x-1/2 w-[40vw] h-[40vw] bg-blue-600/10 rounded-full blur-[150px] opacity-30 animate-pulse-slow" style="animation-delay: 4s"></div>
-        
-        <!-- Multi-Layer Reactive Mouse Fluo Effect -->
-        <!-- Layer 1: Larger, softer trail (Purple/Blue) - Slower follow -->
         <div 
             class="absolute top-0 left-0 w-[800px] h-[800px] bg-codexa-purple/15 rounded-full blur-[120px] pointer-events-none mix-blend-screen transition-transform duration-500 ease-out will-change-transform"
             :style="`transform: translate3d(${mouseX - 400}px, ${mouseY - 400}px, 0)`"
         ></div>
-        
-        <!-- Layer 2: Smaller, brighter core (Accent Green) - Faster follow -->
         <div 
             class="absolute top-0 left-0 w-[400px] h-[400px] bg-codexa-accent/20 rounded-full blur-[80px] pointer-events-none mix-blend-screen transition-transform duration-100 ease-out will-change-transform"
             :style="`transform: translate3d(${mouseX - 200}px, ${mouseY - 200}px, 0)`"
         ></div>
-
         <div class="absolute inset-0 bg-noise opacity-[0.03]"></div>
     </div>
 
@@ -145,101 +144,73 @@
     </header>
 
     <main class="pt-32 relative z-10">
-       
-       <!-- Mission & Vision Section -->
        <section class="py-20 relative">
         <div class="container mx-auto px-6">
            <div class="grid grid-cols-1 lg:grid-cols-2 gap-20 items-start">
-            <!-- Left Text -->
             <div class="lg:sticky lg:top-32">
-              <h1 class="font-display text-5xl md:text-7xl font-bold uppercase mb-10 leading-tight opacity-0 animate-slide-up" style="animation-delay: 0.1s">
+              <h1 class="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold uppercase mb-10 leading-tight opacity-0 animate-slide-up" style="animation-delay: 0.1s">
                 We're on a mission to <br />
                 redefine digital <br />
                 <span class="text-codexa-accent">excellence.</span>
               </h1>
               <div class="space-y-8 text-lg text-gray-400 font-light leading-relaxed max-w-xl opacity-0 animate-slide-up" style="animation-delay: 0.3s">
-                <p>
-                  Founded in 2015, Codexa was born out of a simple observation: most businesses were being underserved by agencies that focused either on code or marketing—rarely both.
-                </p>
-                <p>
-                  We decided to bridge that gap. By combining technical brilliance with strategic marketing insight, we help brands not just exist online, but dominate their niche.
-                </p>
+                <p>Founded in 2015, Codexa was born out of a simple observation: most businesses were being underserved by agencies that focused either on code or marketing—rarely both.</p>
+                <p>We decided to bridge that gap. By combining technical brilliance with strategic marketing insight, we help brands not just exist online, but dominate their niche.</p>
               </div>
             </div>
-
-            <!-- Right Cards -->
             <div class="space-y-8 opacity-0 animate-slide-up" style="animation-delay: 0.5s">
-              <!-- Mission Card -->
               <div class="bg-white/5 border border-white/10 p-10 rounded-3xl backdrop-blur-sm">
-                <div class="w-12 h-12 rounded-full bg-codexa-accent/10 flex items-center justify-center mb-6 text-codexa-accent">
-                   <i data-lucide="target" class="w-6 h-6"></i>
-                </div>
+                <div class="w-12 h-12 rounded-full bg-codexa-accent/10 flex items-center justify-center mb-6 text-codexa-accent"><i data-lucide="target" class="w-6 h-6"></i></div>
                 <h3 class="font-display text-2xl font-bold uppercase mb-4">Our Mission</h3>
-                <p class="text-gray-400 leading-relaxed">
-                  To provide small and medium businesses with enterprise-level digital solutions that are scalable, secure, and stunning.
-                </p>
+                <p class="text-gray-400 leading-relaxed">To provide small and medium businesses with enterprise-level digital solutions that are scalable, secure, and stunning.</p>
               </div>
-
-              <!-- Vision Card -->
               <div class="bg-white/5 border border-white/10 p-10 rounded-3xl backdrop-blur-sm">
-                 <div class="w-12 h-12 rounded-full bg-codexa-accent/10 flex items-center justify-center mb-6 text-codexa-accent">
-                   <i data-lucide="eye" class="w-6 h-6"></i>
-                </div>
+                 <div class="w-12 h-12 rounded-full bg-codexa-accent/10 flex items-center justify-center mb-6 text-codexa-accent"><i data-lucide="eye" class="w-6 h-6"></i></div>
                 <h3 class="font-display text-2xl font-bold uppercase mb-4">Our Vision</h3>
-                <p class="text-gray-400 leading-relaxed">
-                  To become the world's most trusted partner for end-to-end digital transformation, where creativity meets logic.
-                </p>
+                <p class="text-gray-400 leading-relaxed">To become the world's most trusted partner for end-to-end digital transformation, where creativity meets logic.</p>
               </div>
-
-              <!-- Values Section (Inset) -->
               <div class="bg-codexa-lightGray/80 backdrop-blur-md border border-white/10 p-10 rounded-3xl mt-8">
-                 <div class="w-12 h-12 rounded-full bg-codexa-accent/10 flex items-center justify-center mb-6 text-codexa-accent">
-                   <i data-lucide="heart" class="w-6 h-6"></i>
-                </div>
+                 <div class="w-12 h-12 rounded-full bg-codexa-accent/10 flex items-center justify-center mb-6 text-codexa-accent"><i data-lucide="heart" class="w-6 h-6"></i></div>
                 <h3 class="font-display text-2xl font-bold uppercase mb-4">Our Values</h3>
-                <p class="text-gray-400 leading-relaxed">
-                   Integrity, continuous innovation, and radical transparency in everything we build and manage.
-                </p>
+                <p class="text-gray-400 leading-relaxed">Integrity, continuous innovation, and radical transparency in everything we build and manage.</p>
               </div>
             </div>
            </div>
         </div>
        </section>
 
-       <!-- Meet The Experts -->
        <section class="py-32 bg-codexa-dark/80 backdrop-blur-md border-t border-white/10">
           <div class="container mx-auto px-6">
               <div class="text-center mb-20">
-                 <h2 class="font-display text-5xl md:text-6xl font-bold uppercase mb-4">Meet the Experts</h2>
+                 <h2 class="font-display text-4xl sm:text-5xl md:text-6xl font-bold uppercase mb-4">Meet the Experts</h2>
                  <p class="text-gray-400">The brilliant minds behind Codexa's award-winning solutions.</p>
               </div>
-
               <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
                   <template x-for="member in team" :key="member.id">
-                    <div 
-                        class="text-center group cursor-pointer"
-                        @click="openMember(member)"
-                    >
-                        <div class="relative overflow-hidden rounded-[3rem] aspect-square mb-8 border border-white/10 bg-white/5 mx-auto max-w-sm">
-                            <img :src="member.image" loading="lazy" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500 opacity-80 group-hover:opacity-100 group-hover:scale-105" :alt="member.name">
-                            <div class="absolute inset-0 bg-gradient-to-t from-codexa-black/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-center pb-6">
-                                <span class="text-codexa-accent font-bold uppercase tracking-widest text-sm border border-codexa-accent rounded-full px-4 py-2">View Profile</span>
+                    <div class="text-center group cursor-pointer relative" @click="openMember(member)">
+                        <div class="relative overflow-hidden rounded-[3rem] aspect-square mb-8 border border-white/10 bg-white/5 mx-auto max-w-sm transition-transform duration-500 group-hover:scale-[1.02]">
+                            <img :src="member.image" loading="lazy" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500 opacity-80 group-hover:opacity-100" :alt="member.name">
+                            <div class="absolute inset-0 bg-gradient-to-t from-codexa-black/90 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-center pb-8">
+                                <span class="text-codexa-accent font-bold uppercase tracking-widest text-sm border border-codexa-accent rounded-full px-6 py-3 bg-black/50 backdrop-blur-sm hover:bg-codexa-accent hover:text-black transition-colors">View Profile</span>
                             </div>
                         </div>
                         <h3 class="font-display text-2xl font-bold mb-2 group-hover:text-codexa-accent transition-colors" x-text="member.name"></h3>
                         <p class="text-codexa-accent text-sm font-bold uppercase tracking-widest mb-4" x-text="member.role"></p>
                         <p class="text-gray-500 text-sm" x-text="member.shortBio"></p>
+                        <div class="md:hidden mt-4">
+                           <span class="text-xs text-white/50 border-b border-white/20 pb-1">Tap to read bio</span>
+                        </div>
                     </div>
                   </template>
               </div>
           </div>
        </section>
 
-       <!-- Team Member Modal -->
+       <!-- Team Member Modal (Optimized for Mobile & Desktop) -->
        <div 
          x-show="selectedMember" 
          style="display: none;"
-         class="fixed inset-0 z-[100] flex items-center justify-center p-4"
+         class="fixed inset-0 z-[100] flex items-center justify-center p-0 md:p-4"
        >
           <!-- Backdrop -->
           <div 
@@ -251,7 +222,7 @@
             x-transition:leave-start="opacity-100"
             x-transition:leave-end="opacity-0"
             @click="closeMember()"
-            class="absolute inset-0 bg-codexa-black/90 backdrop-blur-xl"
+            class="absolute inset-0 bg-codexa-black/95 backdrop-blur-xl"
           ></div>
 
           <!-- Modal Content -->
@@ -263,30 +234,33 @@
             x-transition:leave="ease-in duration-300"
             x-transition:leave-start="opacity-100 scale-100 translate-y-0"
             x-transition:leave-end="opacity-0 scale-90 translate-y-8"
-            class="relative bg-codexa-dark border border-white/10 rounded-3xl w-full max-w-4xl max-h-[90vh] overflow-y-auto shadow-2xl"
+            class="relative w-full h-[100dvh] md:h-auto md:max-h-[90vh] md:w-full md:max-w-4xl bg-codexa-dark border-none md:border border-white/10 md:rounded-3xl shadow-2xl flex flex-col md:block overflow-hidden"
             @click.stop
           >
-             <!-- Close Button -->
-             <button @click="closeMember()" class="absolute top-6 right-6 z-20 w-10 h-10 rounded-full bg-black/50 hover:bg-white hover:text-black border border-white/20 text-white flex items-center justify-center transition-colors">
-               <i data-lucide="x" class="w-5 h-5"></i>
+             <!-- Close Button (Fixed on Mobile, Absolute on Desktop) -->
+             <button @click="closeMember()" class="absolute top-4 right-4 z-50 w-12 h-12 rounded-full bg-black/60 hover:bg-white hover:text-black border border-white/20 text-white flex items-center justify-center transition-colors backdrop-blur-md">
+               <i data-lucide="x" class="w-6 h-6"></i>
              </button>
 
              <template x-if="selectedMember">
-               <div class="flex flex-col md:flex-row">
+               <div class="flex flex-col md:flex-row h-full">
                   <!-- Image Side -->
-                  <div class="w-full md:w-1/2 h-64 md:h-auto relative">
+                  <div class="w-full h-[35vh] md:h-auto md:w-1/2 md:min-h-[500px] relative shrink-0">
                      <img :src="selectedMember.image" class="w-full h-full object-cover">
-                     <div class="absolute inset-0 bg-gradient-to-t md:bg-gradient-to-r from-codexa-dark/90 to-transparent md:hidden"></div>
+                     <!-- Gradient for text readability on mobile overlaps, but mainly for aesthetic transition on desktop -->
+                     <div class="absolute inset-0 bg-gradient-to-t from-codexa-dark via-transparent to-black/30 md:bg-gradient-to-r md:from-codexa-dark md:to-transparent"></div>
                   </div>
                   
                   <!-- Info Side -->
-                  <div class="w-full md:w-1/2 p-8 md:p-12 flex flex-col justify-center">
-                     <span class="text-codexa-accent font-mono text-sm tracking-[0.2em] uppercase mb-2" x-text="selectedMember.role"></span>
-                     <h2 class="font-display text-4xl md:text-5xl font-black uppercase tracking-tighter mb-8" x-text="selectedMember.name"></h2>
+                  <div class="flex-1 p-6 md:p-12 flex flex-col bg-codexa-dark overflow-y-auto custom-scrollbar relative z-10 -mt-8 md:mt-0 rounded-t-3xl md:rounded-none border-t border-white/10 md:border-none">
+                     <span class="text-codexa-accent font-mono text-xs md:text-sm tracking-[0.2em] uppercase mb-2" x-text="selectedMember.role"></span>
+                     <h2 class="font-display text-3xl md:text-5xl font-black uppercase tracking-tighter mb-6 md:mb-8 text-white leading-none" x-text="selectedMember.name"></h2>
                      
-                     <p class="text-gray-300 text-lg leading-relaxed mb-10 font-light" x-text="selectedMember.fullBio"></p>
+                     <div class="mb-8">
+                        <p class="text-gray-300 text-base md:text-lg leading-relaxed font-light" x-text="selectedMember.fullBio"></p>
+                     </div>
                      
-                     <div class="mt-auto">
+                     <div class="mt-auto pt-6 border-t border-white/10 pb-20 md:pb-0">
                         <p class="text-gray-500 text-xs font-bold uppercase tracking-widest mb-4">Connect</p>
                         <div class="flex gap-4">
                            <template x-for="social in selectedMember.socials">
@@ -304,7 +278,7 @@
 
        <section id="contact" class="py-32 bg-transparent relative border-t border-white/10">
          <div class="container mx-auto px-6 text-center">
-            <h2 class="font-display text-5xl md:text-7xl font-black uppercase mb-8">Join the movement</h2>
+            <h2 class="font-display text-4xl sm:text-5xl md:text-7xl font-black uppercase mb-8">Join the movement</h2>
             <a href="contact.html" class="bg-codexa-accent text-black px-12 py-5 text-xl font-bold inline-block hover:bg-white transition-colors rounded-full">Get in touch</a>
          </div>
        </section>

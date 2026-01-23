@@ -1,8 +1,195 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="View our portfolio of award-winning digital projects. Web design, branding, and app development case studies." />
+    <title>Work | Codexa</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.13.3/dist/cdn.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: { sans: ['Manrope', 'sans-serif'], display: ['Syne', 'sans-serif'] },
+            colors: { codexa: { black: '#050505', dark: '#0a0a0a', gray: '#1a1a1a', lightGray: '#2a2a2a', accent: '#ccff00', accentHover: '#b3e600', purple: '#7000ff', purpleLight: '#7c3aed' } },
+            backgroundImage: { 'noise': "url('https://grainy-gradients.vercel.app/noise.svg')" },
+            animation: { 
+              'slide-up': 'slideUp 1s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+              'pulse-slow': 'pulse 8s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            },
+            keyframes: { 
+              slideUp: {
+                '0%': { transform: 'translateY(40px)', opacity: '0' },
+                '100%': { transform: 'translateY(0)', opacity: '1' },
+              },
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      body { background-color: #050505; color: #ffffff; overflow-x: hidden; } 
+      .text-outline { -webkit-text-stroke: 1px rgba(255, 255, 255, 0.3); color: transparent; } 
+      ::selection { background-color: #ccff00; color: #000000; }
+      .no-scroll { overflow: hidden; }
+      .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+      .custom-scrollbar::-webkit-scrollbar-track { background: rgba(255,255,255,0.05); }
+      .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); border-radius: 10px; }
+    </style>
+  </head>
+  <body 
+    class="bg-codexa-black text-white antialiased selection:bg-codexa-accent selection:text-black overflow-x-hidden w-full" 
+    x-data="{ 
+      mobileMenuOpen: false, 
+      mouseX: 0, 
+      mouseY: 0,
+      selectedProject: null,
+      projects: [
+        {
+          id: '1',
+          title: 'Neon Horizon',
+          category: 'Web Experience',
+          year: '2024',
+          image: 'https://images.unsplash.com/photo-1550684848-fac1c5b4e853?q=80&w=2070&auto=format&fit=crop',
+          description: 'A futuristic web platform for a next-gen VR gaming startup. We utilized WebGL and Three.js to create an immersive 3D environment directly in the browser, allowing users to experience the game world before even downloading the client.',
+          results: ['200% Increase in Signups', '45s Avg. Site Time', 'Awwwards Site of the Day', '98/100 Performance Score']
+        },
+        {
+          id: '2',
+          title: 'Apex Fitness',
+          category: 'Rebranding',
+          year: '2023',
+          image: 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=2070&auto=format&fit=crop',
+          description: 'Complete brand overhaul for a high-end fitness equipment manufacturer. We shifted their positioning from \'gym gear\' to \'lifestyle luxury\', implementing a bold new visual identity, packaging design, and a direct-to-consumer e-commerce strategy.',
+          results: ['35% Revenue Growth', 'Sold Out in 48 Hours', 'Featured in Vogue', 'Brand Sentiment +40%']
+        },
+        {
+          id: '3',
+          title: 'Future Finance',
+          category: 'App Development',
+          year: '2024',
+          image: 'https://images.unsplash.com/photo-1556761175-5973dc0f32e7?q=80&w=2664&auto=format&fit=crop',
+          description: 'A mobile-first banking application designed for Gen Z. We focused on radical transparency and gamified savings goals. The UI breaks traditional fintech conventions with dark mode defaults and fluid, gesture-based navigation.',
+          results: ['1M+ Downloads', '4.9 Star App Store Rating', 'Best Fintech UI 2024', 'Zero Security Breaches']
+        },
+        {
+          id: '4',
+          title: 'Urban Architect',
+          category: 'Digital Strategy',
+          year: '2023',
+          image: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=2070&auto=format&fit=crop',
+          description: 'We helped this traditional architecture firm pivot to a digital-first lead generation model. By creating a content-rich portfolio and optimizing for local SEO, we connected them with high-value commercial developers.',
+          results: ['10x Lead Quality', '300% ROI on Ad Spend', 'Top 3 SERP Ranking', 'Global Partnership Deals']
+        }
+      ],
+      openProject(project) {
+        this.selectedProject = project;
+        document.body.classList.add('no-scroll');
+        this.$nextTick(() => lucide.createIcons());
+      },
+      closeProject() {
+        this.selectedProject = null;
+        document.body.classList.remove('no-scroll');
+      }
+    }"
+    @mousemove.window="mouseX = $event.clientX; mouseY = $event.clientY"
+  >
+
+    <!-- Global Ambient Background -->
+    <div class="fixed inset-0 z-0 pointer-events-none overflow-hidden">
+        <div class="absolute top-[-10%] left-[-10%] w-[50vw] h-[50vw] bg-codexa-purple/20 rounded-full blur-[120px] opacity-40 animate-pulse-slow"></div>
+        <div class="absolute bottom-[-10%] right-[-10%] w-[50vw] h-[50vw] bg-codexa-accent/10 rounded-full blur-[120px] opacity-40 animate-pulse-slow" style="animation-delay: 2s"></div>
+        <div class="absolute top-[40%] left-[50%] -translate-x-1/2 w-[40vw] h-[40vw] bg-blue-600/10 rounded-full blur-[150px] opacity-30 animate-pulse-slow" style="animation-delay: 4s"></div>
+        <div 
+            class="absolute top-0 left-0 w-[800px] h-[800px] bg-codexa-purple/15 rounded-full blur-[120px] pointer-events-none mix-blend-screen transition-transform duration-500 ease-out will-change-transform"
+            :style="`transform: translate3d(${mouseX - 400}px, ${mouseY - 400}px, 0)`"
+        ></div>
+        <div 
+            class="absolute top-0 left-0 w-[400px] h-[400px] bg-codexa-accent/20 rounded-full blur-[80px] pointer-events-none mix-blend-screen transition-transform duration-100 ease-out will-change-transform"
+            :style="`transform: translate3d(${mouseX - 200}px, ${mouseY - 200}px, 0)`"
+        ></div>
+        <div class="absolute inset-0 bg-noise opacity-[0.03]"></div>
+    </div>
+
+    <header x-data="{ isScrolled: false }" @scroll.window="isScrolled = (window.pageYOffset > 20)" :class="isScrolled ? 'bg-codexa-black/70 backdrop-blur-xl border-white/10 py-4' : 'bg-transparent border-transparent py-6'" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500 border-b">
+      <div class="container mx-auto px-6 flex items-center justify-between">
+        <a href="index.html" class="font-display font-black text-2xl tracking-tighter text-white">CODEXA<span class="text-codexa-accent">.</span></a>
+        <nav class="hidden md:flex items-center gap-10">
+            <a href="services.html" class="text-xs font-bold text-gray-300 hover:text-white transition-colors uppercase tracking-[0.2em]">Services</a>
+            <a href="work.html" class="text-xs font-bold text-white transition-colors uppercase tracking-[0.2em] border-b-2 border-codexa-accent">Work</a>
+            <a href="agency.html" class="text-xs font-bold text-gray-300 hover:text-white transition-colors uppercase tracking-[0.2em]">Agency</a>
+            <a href="blog.html" class="text-xs font-bold text-gray-300 hover:text-white transition-colors uppercase tracking-[0.2em]">Blog</a>
+            <a href="contact.html" class="text-xs font-bold text-gray-300 hover:text-white transition-colors uppercase tracking-[0.2em]">Contact</a>
+        </nav>
+        <button class="md:hidden text-white p-2 z-50 relative" @click="mobileMenuOpen = !mobileMenuOpen"><i data-lucide="menu"></i></button>
+      </div>
+       <div class="fixed inset-0 bg-codexa-black z-40 flex flex-col items-center justify-center transition-all duration-700 ease-in-out md:hidden" :class="mobileMenuOpen ? 'opacity-100 visible' : 'opacity-0 invisible pointer-events-none'">
+        <nav class="flex flex-col items-center gap-10 relative z-10">
+          <a href="services.html" class="font-display text-5xl font-bold text-transparent text-outline hover:text-white transition-all duration-300 uppercase tracking-tighter">Services</a>
+          <a href="work.html" class="font-display text-5xl font-bold text-white uppercase tracking-tighter">Work</a>
+          <a href="agency.html" class="font-display text-5xl font-bold text-transparent text-outline hover:text-white transition-all duration-300 uppercase tracking-tighter">Agency</a>
+          <a href="blog.html" class="font-display text-5xl font-bold text-transparent text-outline hover:text-white transition-all duration-300 uppercase tracking-tighter">Blog</a>
+          <a href="contact.html" class="font-display text-5xl font-bold text-transparent text-outline hover:text-white transition-all duration-300 uppercase tracking-tighter">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="pt-32 relative z-10">
+       
+       <!-- Hero -->
+       <section class="py-20 text-center">
+        <div class="container mx-auto px-6">
+           <div class="opacity-0 animate-slide-up" style="animation-delay: 0.1s">
+              <span class="text-codexa-accent font-mono text-sm tracking-[0.3em] uppercase mb-4 block">Our Portfolio</span>
+           </div>
+           <h1 class="font-display text-4xl sm:text-6xl md:text-8xl font-black uppercase tracking-tighter mb-8 opacity-0 animate-slide-up" style="animation-delay: 0.2s">
+             Selected <span class="text-codexa-accent">Works</span>
+           </h1>
+           <p class="text-gray-400 max-w-2xl mx-auto text-lg md:text-xl opacity-0 animate-slide-up" style="animation-delay: 0.3s">
+             A collection of projects where strategy meets design to create unforgettable digital experiences.
+           </p>
+        </div>
+       </section>
+
+       <!-- Projects Grid -->
+       <section class="pb-32">
+         <div class="container mx-auto px-6">
+           <div class="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-24">
+             <template x-for="(project, index) in projects" :key="project.id">
+               <div 
+                 class="group cursor-pointer opacity-0 animate-slide-up"
+                 :class="index % 2 !== 0 ? 'md:mt-32' : ''"
+                 :style="`animation-delay: ${0.4 + (index * 0.1)}s`"
+                 @click="openProject(project)"
+               >
+                 <div class="relative overflow-hidden aspect-[3/4] mb-8 bg-black/20 backdrop-blur-sm">
+                    <img :src="project.image" class="w-full h-full object-cover transition-transform duration-1000 ease-out group-hover:scale-110 opacity-60 group-hover:opacity-100 grayscale group-hover:grayscale-0">
+                    <div class="absolute inset-0 flex flex-col justify-end p-8 opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-gradient-to-t from-black/80 to-transparent">
+                        <span class="text-codexa-accent font-mono text-sm tracking-widest uppercase mb-2 flex items-center gap-2">View Case Study <i data-lucide="arrow-right" class="w-4 h-4"></i></span>
+                    </div>
+                 </div>
+                 <div class="flex flex-col border-l-2 border-white/10 pl-6 group-hover:border-codexa-accent transition-colors duration-300">
+                    <div class="flex justify-between items-baseline mb-2">
+                       <h3 class="font-display text-3xl md:text-4xl font-bold uppercase group-hover:text-codexa-accent transition-colors" x-text="project.title"></h3>
+                       <span class="font-mono text-gray-500 text-sm" x-text="`/ ${project.year}`"></span>
+                    </div>
+                    <p class="text-gray-400 text-lg uppercase tracking-wide" x-text="project.category"></p>
+                 </div>
+               </div>
+             </template>
+           </div>
+         </div>
+       </section>
+
        <!-- Project Details Modal -->
        <div 
          x-show="selectedProject" 
          style="display: none;"
-         class="fixed inset-0 z-[100] flex items-center justify-center p-4"
+         class="fixed inset-0 z-[100] flex items-center justify-center p-0 md:p-4"
        >
           <!-- Backdrop -->
           <div 
@@ -14,7 +201,7 @@
             x-transition:leave-start="opacity-100"
             x-transition:leave-end="opacity-0"
             @click="closeProject()"
-            class="absolute inset-0 bg-codexa-black/90 backdrop-blur-xl"
+            class="absolute inset-0 bg-codexa-black/95 backdrop-blur-xl"
           ></div>
 
           <!-- Modal Content -->
@@ -26,41 +213,41 @@
             x-transition:leave="ease-in duration-300"
             x-transition:leave-start="opacity-100 scale-100 translate-y-0"
             x-transition:leave-end="opacity-0 scale-90 translate-y-8"
-            class="relative bg-codexa-dark border border-white/10 rounded-3xl w-full max-w-5xl max-h-[90vh] overflow-y-auto shadow-2xl"
+            class="relative w-full h-[100dvh] md:h-auto md:max-h-[90vh] md:max-w-5xl bg-codexa-dark border-none md:border border-white/10 md:rounded-3xl overflow-hidden shadow-2xl flex flex-col"
             @click.stop
           >
              <!-- Close Button -->
-             <button @click="closeProject()" class="absolute top-6 right-6 z-20 w-10 h-10 rounded-full bg-black/50 hover:bg-white hover:text-black border border-white/20 text-white flex items-center justify-center transition-colors">
-               <i data-lucide="x" class="w-5 h-5"></i>
+             <button @click="closeProject()" class="absolute top-4 right-4 z-50 w-12 h-12 rounded-full bg-black/60 hover:bg-white hover:text-black border border-white/20 text-white flex items-center justify-center transition-colors backdrop-blur-md">
+               <i data-lucide="x" class="w-6 h-6"></i>
              </button>
 
              <template x-if="selectedProject">
-               <div>
+               <div class="overflow-y-auto h-full custom-scrollbar">
                  <!-- Header Image -->
-                 <div class="w-full h-64 md:h-96 relative">
+                 <div class="w-full h-[40vh] md:h-96 relative shrink-0">
                    <img :src="selectedProject.image" class="w-full h-full object-cover" />
                    <div class="absolute inset-0 bg-gradient-to-t from-codexa-dark to-transparent"></div>
-                   <div class="absolute bottom-8 left-8 md:bottom-12 md:left-12">
+                   <div class="absolute bottom-8 left-6 md:bottom-12 md:left-12 max-w-2xl">
                      <span class="inline-block px-3 py-1 rounded-full bg-codexa-accent text-black text-xs font-bold uppercase tracking-widest mb-4" x-text="selectedProject.category"></span>
-                     <h2 class="font-display text-4xl md:text-6xl font-black uppercase tracking-tighter" x-text="selectedProject.title"></h2>
+                     <h2 class="font-display text-4xl md:text-6xl font-black uppercase tracking-tighter leading-none" x-text="selectedProject.title"></h2>
                    </div>
                  </div>
 
-                 <div class="p-8 md:p-12 grid grid-cols-1 md:grid-cols-3 gap-12">
+                 <div class="p-6 md:p-12 grid grid-cols-1 md:grid-cols-3 gap-12 bg-codexa-dark pb-20 md:pb-12">
                    <!-- Main Content -->
                    <div class="md:col-span-2 space-y-8">
                       <div>
                         <h3 class="font-display text-2xl font-bold uppercase mb-4 text-white">About the project</h3>
-                        <p class="text-gray-400 text-lg leading-relaxed" x-text="selectedProject.description"></p>
+                        <p class="text-gray-300 text-lg leading-relaxed font-light" x-text="selectedProject.description"></p>
                       </div>
                       
                       <div class="pt-8 border-t border-white/10">
                         <h3 class="font-display text-xl font-bold uppercase mb-6 text-white">Key Results</h3>
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                           <template x-for="result in selectedProject.results">
-                            <div class="flex items-center gap-3 bg-white/5 rounded-xl p-4 border border-white/5">
-                              <i data-lucide="bar-chart-2" class="text-codexa-accent w-5 h-5"></i>
-                              <span class="font-bold text-gray-200" x-text="result"></span>
+                            <div class="flex items-center gap-3 bg-white/5 rounded-xl p-4 border border-white/5 hover:border-codexa-accent/30 transition-colors">
+                              <i data-lucide="bar-chart-2" class="text-codexa-accent w-5 h-5 shrink-0"></i>
+                              <span class="font-bold text-gray-200 text-sm" x-text="result"></span>
                             </div>
                           </template>
                         </div>
@@ -68,18 +255,23 @@
                    </div>
 
                    <!-- Sidebar -->
-                   <div class="space-y-8">
+                   <div class="space-y-6">
                       <div class="bg-white/5 rounded-2xl p-6 border border-white/10">
-                        <h4 class="text-gray-500 uppercase tracking-widest text-xs font-bold mb-4">Client</h4>
-                        <p class="text-xl font-display font-bold" x-text="selectedProject.title"></p>
+                        <h4 class="text-gray-500 uppercase tracking-widest text-xs font-bold mb-2">Client</h4>
+                        <p class="text-xl font-display font-bold text-white" x-text="selectedProject.title"></p>
                       </div>
                       
                       <div class="bg-white/5 rounded-2xl p-6 border border-white/10">
-                        <h4 class="text-gray-500 uppercase tracking-widest text-xs font-bold mb-4">Services</h4>
+                        <h4 class="text-gray-500 uppercase tracking-widest text-xs font-bold mb-2">Services</h4>
                         <p class="text-gray-300" x-text="selectedProject.category"></p>
                       </div>
+                      
+                      <div class="bg-white/5 rounded-2xl p-6 border border-white/10">
+                         <h4 class="text-gray-500 uppercase tracking-widest text-xs font-bold mb-2">Year</h4>
+                         <p class="text-gray-300" x-text="selectedProject.year"></p>
+                      </div>
 
-                      <a href="#contact" @click="closeProject()" class="block w-full bg-codexa-accent text-black text-center font-bold uppercase tracking-widest py-4 rounded-xl hover:bg-white transition-colors">
+                      <a href="contact.html" @click="closeProject()" class="block w-full bg-codexa-accent text-black text-center font-bold uppercase tracking-widest py-4 rounded-xl hover:bg-white transition-colors mt-8">
                         Start Similar Project
                       </a>
                    </div>
@@ -88,3 +280,17 @@
              </template>
           </div>
        </div>
+
+       <section id="contact" class="py-32 bg-transparent relative border-t border-white/10">
+         <div class="container mx-auto px-6 text-center">
+            <h2 class="font-display text-4xl sm:text-5xl md:text-7xl font-black uppercase mb-8">Have a vision?</h2>
+            <a href="contact.html" class="bg-codexa-accent text-black px-12 py-5 text-xl font-bold inline-block hover:bg-white transition-colors rounded-full">Start Project</a>
+         </div>
+       </section>
+    </main>
+    <footer class="bg-codexa-black py-10 border-t border-white/10 text-center text-gray-500 text-sm uppercase tracking-widest">
+        &copy; 2024 Codexa.
+    </footer>
+    <script>lucide.createIcons();</script>
+  </body>
+</html>
