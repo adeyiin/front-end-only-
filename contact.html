@@ -3,7 +3,9 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Contact Codexa today to discuss your digital project. Our team is ready to help you build something great with custom web solutions and marketing strategies." />
     <title>Contact | Codexa</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>">
     <script src="https://cdn.tailwindcss.com"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.13.3/dist/cdn.min.js"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
@@ -13,9 +15,12 @@
         theme: {
           extend: {
             fontFamily: { sans: ['Manrope', 'sans-serif'], display: ['Syne', 'sans-serif'] },
-            colors: { codexa: { black: '#050505', dark: '#0a0a0a', gray: '#1a1a1a', lightGray: '#2a2a2a', accent: '#ccff00', accentHover: '#b3e600', purple: '#5b21b6', purpleLight: '#7c3aed' } },
+            colors: { codexa: { black: '#050505', dark: '#0a0a0a', gray: '#1a1a1a', lightGray: '#2a2a2a', accent: '#ccff00', accentHover: '#b3e600', purple: '#7000ff', purpleLight: '#7c3aed' } },
             backgroundImage: { 'noise': "url('https://grainy-gradients.vercel.app/noise.svg')" },
-            animation: { 'fade-in': 'fadeIn 1s ease-out forwards', 'slide-up': 'slideUp 1s cubic-bezier(0.16, 1, 0.3, 1) forwards' },
+            animation: { 
+              'slide-up': 'slideUp 1s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+              'fade-in': 'fadeIn 0.5s ease-out forwards',
+            },
             keyframes: { 
               fadeIn: { '0%': { opacity: '0' }, '100%': { opacity: '1' } },
               slideUp: { '0%': { transform: 'translateY(40px)', opacity: '0' }, '100%': { transform: 'translateY(0)', opacity: '1' } }
