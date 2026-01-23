@@ -15,6 +15,15 @@
             fontFamily: { sans: ['Manrope', 'sans-serif'], display: ['Syne', 'sans-serif'] },
             colors: { codexa: { black: '#050505', dark: '#0a0a0a', gray: '#1a1a1a', lightGray: '#2a2a2a', accent: '#ccff00', accentHover: '#b3e600' } },
             backgroundImage: { 'noise': "url('https://grainy-gradients.vercel.app/noise.svg')" },
+            animation: { 
+              'slide-up': 'slideUp 1s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+            },
+            keyframes: { 
+              slideUp: {
+                '0%': { transform: 'translateY(40px)', opacity: '0' },
+                '100%': { transform: 'translateY(0)', opacity: '1' },
+              },
+            }
           }
         }
       }
@@ -44,70 +53,113 @@
     </header>
 
     <main class="pt-32">
+       
+       <!-- Mission & Vision Section (Matching Screenshot 2) -->
        <section class="py-20 relative">
         <div class="container mx-auto px-6">
-           <div class="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
-            <div>
-              <span class="text-codexa-accent font-mono text-sm tracking-[0.3em] uppercase mb-4 block">About Us</span>
-              <h1 class="font-display text-5xl md:text-7xl font-bold uppercase mb-10 leading-tight">
-                We are the <br />
-                <span class="text-codexa-accent">Outliers.</span>
+           <div class="grid grid-cols-1 lg:grid-cols-2 gap-20 items-start">
+            <!-- Left Text -->
+            <div class="lg:sticky lg:top-32">
+              <h1 class="font-display text-5xl md:text-7xl font-bold uppercase mb-10 leading-tight opacity-0 animate-slide-up" style="animation-delay: 0.1s">
+                We're on a mission to <br />
+                redefine digital <br />
+                <span class="text-codexa-accent">excellence.</span>
               </h1>
-              <div class="space-y-8 text-lg md:text-xl text-gray-400 font-light leading-relaxed">
+              <div class="space-y-8 text-lg text-gray-400 font-light leading-relaxed max-w-xl opacity-0 animate-slide-up" style="animation-delay: 0.3s">
                 <p>
-                  Codexa isn't just an agency; it's a collective of visionaries, rule-breakers, and technical wizards. We believe that true innovation happens at the edge of comfort.
+                  Founded in 2015, Codexa was born out of a simple observation: most businesses were being underserved by agencies that focused either on code or marketing—rarely both.
                 </p>
                 <p>
-                  Founded in 2014, we've spent a decade redefining what's possible in the digital space, helping ambitious brands turn abstract ideas into market-shaping realities.
+                  We decided to bridge that gap. By combining technical brilliance with strategic marketing insight, we help brands not just exist online, but dominate their niche.
                 </p>
-              </div>
-              <div class="grid grid-cols-2 gap-10 mt-16">
-                <div>
-                  <span class="block font-display text-6xl font-bold text-white mb-2">10<span class="text-codexa-accent">+</span></span>
-                  <span class="text-sm font-mono uppercase tracking-widest text-gray-500">Years Experience</span>
-                </div>
-                <div>
-                  <span class="block font-display text-6xl font-bold text-white mb-2">50<span class="text-codexa-accent">+</span></span>
-                  <span class="text-sm font-mono uppercase tracking-widest text-gray-500">Global Awards</span>
-                </div>
               </div>
             </div>
-            <div class="relative">
-               <div class="aspect-square bg-codexa-dark overflow-hidden relative grayscale hover:grayscale-0 transition-all duration-700">
-                 <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=2070&auto=format&fit=crop" class="w-full h-full object-cover opacity-80" />
-                 <div class="absolute bottom-10 left-10">
-                    <p class="font-display text-3xl font-bold text-white max-w-xs uppercase leading-none">Strategy <br/> meets <br/> Soul</p>
-                 </div>
-               </div>
+
+            <!-- Right Cards -->
+            <div class="space-y-8 opacity-0 animate-slide-up" style="animation-delay: 0.5s">
+              <!-- Mission Card -->
+              <div class="bg-white/5 border border-white/10 p-10 rounded-3xl">
+                <div class="w-12 h-12 rounded-full bg-codexa-accent/10 flex items-center justify-center mb-6 text-codexa-accent">
+                   <i data-lucide="target" class="w-6 h-6"></i>
+                </div>
+                <h3 class="font-display text-2xl font-bold uppercase mb-4">Our Mission</h3>
+                <p class="text-gray-400 leading-relaxed">
+                  To provide small and medium businesses with enterprise-level digital solutions that are scalable, secure, and stunning.
+                </p>
+              </div>
+
+              <!-- Vision Card -->
+              <div class="bg-white/5 border border-white/10 p-10 rounded-3xl">
+                 <div class="w-12 h-12 rounded-full bg-codexa-accent/10 flex items-center justify-center mb-6 text-codexa-accent">
+                   <i data-lucide="eye" class="w-6 h-6"></i>
+                </div>
+                <h3 class="font-display text-2xl font-bold uppercase mb-4">Our Vision</h3>
+                <p class="text-gray-400 leading-relaxed">
+                  To become the world's most trusted partner for end-to-end digital transformation, where creativity meets logic.
+                </p>
+              </div>
+
+              <!-- Values Section (Inset) -->
+              <div class="bg-codexa-lightGray border border-white/10 p-10 rounded-3xl mt-8">
+                 <div class="w-12 h-12 rounded-full bg-codexa-accent/10 flex items-center justify-center mb-6 text-codexa-accent">
+                   <i data-lucide="heart" class="w-6 h-6"></i>
+                </div>
+                <h3 class="font-display text-2xl font-bold uppercase mb-4">Our Values</h3>
+                <p class="text-gray-400 leading-relaxed">
+                   Integrity, continuous innovation, and radical transparency in everything we build and manage.
+                </p>
+              </div>
             </div>
            </div>
         </div>
        </section>
-       
-       <section class="py-20 bg-codexa-dark border-y border-white/10">
-          <div class="container mx-auto px-6 text-center">
-              <h3 class="font-display text-4xl font-bold uppercase mb-12">Our Core Values</h3>
+
+       <!-- Meet The Experts (Matching Screenshot 2 Bottom) -->
+       <section class="py-32 bg-codexa-dark border-t border-white/10">
+          <div class="container mx-auto px-6">
+              <div class="text-center mb-20">
+                 <h2 class="font-display text-5xl md:text-6xl font-bold uppercase mb-4">Meet the Experts</h2>
+                 <p class="text-gray-400">The brilliant minds behind Codexa's award-winning solutions.</p>
+              </div>
+
               <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
-                  <div class="p-8 border border-white/5 hover:border-codexa-accent transition-colors">
-                      <h4 class="text-xl font-bold uppercase mb-4 text-white">Radical Transparency</h4>
-                      <p class="text-gray-400">No hidden fees, no jargon. Just honest collaboration.</p>
+                  <!-- Team Member 1 -->
+                  <div class="text-center group">
+                      <div class="relative overflow-hidden rounded-[3rem] aspect-square mb-8 border border-white/10 bg-white/5 mx-auto max-w-sm">
+                          <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=1888&auto=format&fit=crop" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500 opacity-80 group-hover:opacity-100" alt="Elena Vance">
+                      </div>
+                      <h3 class="font-display text-2xl font-bold mb-2">Elena Vance</h3>
+                      <p class="text-codexa-accent text-sm font-bold uppercase tracking-widest mb-4">Founder & Creative Director</p>
+                      <p class="text-gray-500 text-sm">12+ years of experience in digital marketing and brand storytelling.</p>
                   </div>
-                   <div class="p-8 border border-white/5 hover:border-codexa-accent transition-colors">
-                      <h4 class="text-xl font-bold uppercase mb-4 text-white">Design First</h4>
-                      <p class="text-gray-400">Aesthetics are not an afterthought, they are the foundation.</p>
+
+                  <!-- Team Member 2 -->
+                  <div class="text-center group">
+                      <div class="relative overflow-hidden rounded-[3rem] aspect-square mb-8 border border-white/10 bg-white/5 mx-auto max-w-sm">
+                          <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=1887&auto=format&fit=crop" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500 opacity-80 group-hover:opacity-100" alt="Marcus Chen">
+                      </div>
+                      <h3 class="font-display text-2xl font-bold mb-2">Marcus Chen</h3>
+                      <p class="text-codexa-accent text-sm font-bold uppercase tracking-widest mb-4">Lead Developer</p>
+                      <p class="text-gray-500 text-sm">Specialist in high-performance web applications and scalable architecture.</p>
                   </div>
-                   <div class="p-8 border border-white/5 hover:border-codexa-accent transition-colors">
-                      <h4 class="text-xl font-bold uppercase mb-4 text-white">Tech Forward</h4>
-                      <p class="text-gray-400">We don't follow trends, we build the tech that defines them.</p>
+
+                  <!-- Team Member 3 -->
+                  <div class="text-center group">
+                      <div class="relative overflow-hidden rounded-[3rem] aspect-square mb-8 border border-white/10 bg-white/5 mx-auto max-w-sm">
+                          <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?q=80&w=1961&auto=format&fit=crop" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500 opacity-80 group-hover:opacity-100" alt="Sarah Jenkins">
+                      </div>
+                      <h3 class="font-display text-2xl font-bold mb-2">Sarah Jenkins</h3>
+                      <p class="text-codexa-accent text-sm font-bold uppercase tracking-widest mb-4">Strategy Lead</p>
+                      <p class="text-gray-500 text-sm">Data-driven marketer obsessed with ROI and growth hacking.</p>
                   </div>
               </div>
           </div>
        </section>
 
-       <section id="contact" class="py-32 bg-codexa-black relative">
+       <section id="contact" class="py-32 bg-codexa-black relative border-t border-white/10">
          <div class="container mx-auto px-6 text-center">
             <h2 class="font-display text-5xl md:text-7xl font-black uppercase mb-8">Join the movement</h2>
-            <a href="mailto:hello@codexa.com" class="bg-codexa-accent text-black px-12 py-5 text-xl font-bold inline-block hover:bg-white transition-colors">Get in touch</a>
+            <a href="mailto:hello@codexa.com" class="bg-codexa-accent text-black px-12 py-5 text-xl font-bold inline-block hover:bg-white transition-colors rounded-full">Get in touch</a>
          </div>
        </section>
     </main>

@@ -15,8 +15,17 @@
             fontFamily: { sans: ['Manrope', 'sans-serif'], display: ['Syne', 'sans-serif'] },
             colors: { codexa: { black: '#050505', dark: '#0a0a0a', gray: '#1a1a1a', lightGray: '#2a2a2a', accent: '#ccff00', accentHover: '#b3e600', purple: '#7000ff' } },
             backgroundImage: { 'noise': "url('https://grainy-gradients.vercel.app/noise.svg')" },
-            animation: { 'fade-in': 'fadeIn 1s ease-out forwards' },
-            keyframes: { fadeIn: { '0%': { opacity: '0' }, '100%': { opacity: '1' } } }
+            animation: { 
+              'fade-in': 'fadeIn 1s ease-out forwards',
+              'slide-up': 'slideUp 1s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+            },
+            keyframes: { 
+              fadeIn: { '0%': { opacity: '0' }, '100%': { opacity: '1' } },
+              slideUp: {
+                '0%': { transform: 'translateY(40px)', opacity: '0' },
+                '100%': { transform: 'translateY(0)', opacity: '1' },
+              },
+            }
           }
         }
       }
@@ -50,78 +59,174 @@
     </header>
 
     <main class="pt-32">
+       
+       <!-- Hero & Grid Section (Matching Screenshot 5) -->
        <section class="py-20 relative">
         <div class="container mx-auto px-6">
-           <span class="text-codexa-accent font-mono text-sm tracking-[0.3em] uppercase mb-4 block animate-fade-in">What we do</span>
-           <h1 class="font-display text-6xl md:text-9xl font-black uppercase tracking-tighter mb-12 animate-fade-in">
-             Our <span class="text-codexa-accent">Expertise</span>
-           </h1>
-           <div class="w-full h-[1px] bg-white/10 mb-20"></div>
+           <div class="text-center mb-20">
+             <div class="opacity-0 animate-slide-up" style="animation-delay: 0.1s">
+               <span class="text-codexa-accent font-mono text-sm tracking-[0.3em] uppercase mb-4 block">What We Do</span>
+             </div>
+             <h1 class="font-display text-5xl md:text-7xl font-black uppercase tracking-tighter opacity-0 animate-slide-up" style="animation-delay: 0.2s">
+               Digital <span class="text-codexa-accent">Mastery</span>
+             </h1>
+           </div>
 
-           <div class="flex flex-col" x-data="{ activeService: '01' }">
-             <!-- Service 1 -->
-             <div class="group border-b border-white/10 py-16 transition-all duration-500 hover:bg-white/5" @click="activeService = activeService === '01' ? null : '01'">
-                <div class="flex flex-col md:flex-row md:items-start gap-8">
-                  <span class="font-mono text-codexa-accent text-xl w-20">01</span>
-                  <div class="flex-1">
-                    <h3 class="font-display text-4xl md:text-6xl font-bold uppercase mb-6 cursor-pointer">Brand Strategy</h3>
-                    <div x-show="activeService === '01'" x-collapse class="text-xl text-gray-300 leading-relaxed max-w-3xl">
-                      We dig deep to find the soul of your brand, crafting a voice and visual identity that cuts through the noise.
-                      <div class="flex flex-wrap gap-4 mt-8">
-                         <span class="border border-white/20 px-4 py-2 rounded-full text-xs uppercase tracking-widest">Identity</span>
-                         <span class="border border-white/20 px-4 py-2 rounded-full text-xs uppercase tracking-widest">Positioning</span>
-                         <span class="border border-white/20 px-4 py-2 rounded-full text-xs uppercase tracking-widest">Art Direction</span>
-                      </div>
-                    </div>
-                  </div>
-                  <i data-lucide="plus" class="transition-transform duration-300" :class="activeService === '01' ? 'rotate-45' : ''"></i>
-                </div>
-             </div>
-             <!-- Service 2 -->
-             <div class="group border-b border-white/10 py-16 transition-all duration-500 hover:bg-white/5" @click="activeService = activeService === '02' ? null : '02'">
-                <div class="flex flex-col md:flex-row md:items-start gap-8">
-                  <span class="font-mono text-codexa-accent text-xl w-20">02</span>
-                  <div class="flex-1">
-                    <h3 class="font-display text-4xl md:text-6xl font-bold uppercase mb-6 cursor-pointer">Web Experience</h3>
-                    <div x-show="activeService === '02'" x-collapse class="text-xl text-gray-300 leading-relaxed max-w-3xl">
-                       We use the latest frameworks like React, Vue, and WebGL to build lightning-fast, accessible web platforms.
-                      <div class="flex flex-wrap gap-4 mt-8">
-                         <span class="border border-white/20 px-4 py-2 rounded-full text-xs uppercase tracking-widest">Development</span>
-                         <span class="border border-white/20 px-4 py-2 rounded-full text-xs uppercase tracking-widest">Creative Coding</span>
-                         <span class="border border-white/20 px-4 py-2 rounded-full text-xs uppercase tracking-widest">E-Commerce</span>
-                      </div>
-                    </div>
-                  </div>
-                   <i data-lucide="plus" class="transition-transform duration-300" :class="activeService === '02' ? 'rotate-45' : ''"></i>
-                </div>
-             </div>
-             <!-- Service 3 -->
-             <div class="group border-b border-white/10 py-16 transition-all duration-500 hover:bg-white/5" @click="activeService = activeService === '03' ? null : '03'">
-                <div class="flex flex-col md:flex-row md:items-start gap-8">
-                  <span class="font-mono text-codexa-accent text-xl w-20">03</span>
-                  <div class="flex-1">
-                    <h3 class="font-display text-4xl md:text-6xl font-bold uppercase mb-6 cursor-pointer">Digital Marketing</h3>
-                    <div x-show="activeService === '03'" x-collapse class="text-xl text-gray-300 leading-relaxed max-w-3xl">
-                       Data-driven campaigns that convert. We analyze, optimize, and scale your reach.
-                      <div class="flex flex-wrap gap-4 mt-8">
-                         <span class="border border-white/20 px-4 py-2 rounded-full text-xs uppercase tracking-widest">SEO/SEM</span>
-                         <span class="border border-white/20 px-4 py-2 rounded-full text-xs uppercase tracking-widest">Social Media</span>
-                         <span class="border border-white/20 px-4 py-2 rounded-full text-xs uppercase tracking-widest">Analytics</span>
-                      </div>
-                    </div>
-                  </div>
-                   <i data-lucide="plus" class="transition-transform duration-300" :class="activeService === '03' ? 'rotate-45' : ''"></i>
-                </div>
-             </div>
+           <!-- Cards Grid -->
+           <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-32 opacity-0 animate-slide-up" style="animation-delay: 0.4s">
+              <!-- Card 1 -->
+              <div class="p-10 border border-white/10 rounded-3xl bg-white/5 hover:border-codexa-accent transition-colors duration-300 group">
+                 <div class="w-14 h-14 bg-codexa-lightGray rounded-xl flex items-center justify-center mb-8 group-hover:bg-codexa-accent group-hover:text-black transition-colors">
+                    <i data-lucide="monitor" class="w-7 h-7"></i>
+                 </div>
+                 <h3 class="font-display text-2xl font-bold uppercase mb-4">Website Development</h3>
+                 <p class="text-gray-400 leading-relaxed mb-8">Bespoke, high-performance web solutions tailored to your business goals.</p>
+              </div>
+
+              <!-- Card 2 -->
+              <div class="p-10 border border-white/10 rounded-3xl bg-white/5 hover:border-codexa-accent transition-colors duration-300 group">
+                 <div class="w-14 h-14 bg-codexa-lightGray rounded-xl flex items-center justify-center mb-8 group-hover:bg-codexa-accent group-hover:text-black transition-colors">
+                    <i data-lucide="user" class="w-7 h-7"></i>
+                 </div>
+                 <h3 class="font-display text-2xl font-bold uppercase mb-4">Personal Branding</h3>
+                 <p class="text-gray-400 leading-relaxed mb-8">Crafting a unique identity that resonates with your professional narrative.</p>
+              </div>
+
+              <!-- Card 3 -->
+              <div class="p-10 border border-white/10 rounded-3xl bg-white/5 hover:border-codexa-accent transition-colors duration-300 group">
+                 <div class="w-14 h-14 bg-codexa-lightGray rounded-xl flex items-center justify-center mb-8 group-hover:bg-codexa-accent group-hover:text-black transition-colors">
+                    <i data-lucide="megaphone" class="w-7 h-7"></i>
+                 </div>
+                 <h3 class="font-display text-2xl font-bold uppercase mb-4">Advertising Campaigns</h3>
+                 <p class="text-gray-400 leading-relaxed mb-8">Strategic ad placements that drive traffic and maximize ROI.</p>
+              </div>
+
+              <!-- Card 4 -->
+              <div class="p-10 border border-white/10 rounded-3xl bg-white/5 hover:border-codexa-accent transition-colors duration-300 group">
+                 <div class="w-14 h-14 bg-codexa-lightGray rounded-xl flex items-center justify-center mb-8 group-hover:bg-codexa-accent group-hover:text-black transition-colors">
+                    <i data-lucide="pen-tool" class="w-7 h-7"></i>
+                 </div>
+                 <h3 class="font-display text-2xl font-bold uppercase mb-4">Graphic Design</h3>
+                 <p class="text-gray-400 leading-relaxed mb-8">Creative visual communication that tells your brand story beautifully.</p>
+              </div>
+
+              <!-- Card 5 -->
+              <div class="p-10 border border-white/10 rounded-3xl bg-white/5 hover:border-codexa-accent transition-colors duration-300 group">
+                 <div class="w-14 h-14 bg-codexa-lightGray rounded-xl flex items-center justify-center mb-8 group-hover:bg-codexa-accent group-hover:text-black transition-colors">
+                    <i data-lucide="share-2" class="w-7 h-7"></i>
+                 </div>
+                 <h3 class="font-display text-2xl font-bold uppercase mb-4">Social Media</h3>
+                 <p class="text-gray-400 leading-relaxed mb-8">Engaging content and community management across all platforms.</p>
+              </div>
+
+              <!-- Card 6 (CTA) -->
+              <div class="p-10 border border-white/10 rounded-3xl bg-codexa-accent flex flex-col justify-center items-center text-center group cursor-pointer hover:scale-[1.02] transition-transform duration-300">
+                 <h3 class="font-display text-3xl font-bold uppercase mb-4 text-black">Explore All Services</h3>
+                 <p class="text-black/70 mb-8">Discover how we can transform your digital presence.</p>
+                 <span class="w-12 h-12 rounded-full bg-black text-white flex items-center justify-center">
+                    <i data-lucide="arrow-right" class="w-6 h-6"></i>
+                 </span>
+              </div>
            </div>
         </div>
        </section>
 
-       <!-- Contact Footer -->
-       <section id="contact" class="py-32 bg-codexa-dark relative border-t border-white/10">
+       <!-- Detailed Alternating Sections (Matching Screenshot 4) -->
+       <section class="py-20 bg-codexa-dark border-y border-white/10">
+         <div class="container mx-auto px-6 space-y-32">
+           
+           <!-- Item 1: Web Dev -->
+           <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+             <div class="order-2 lg:order-1">
+               <div class="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center mb-6 text-codexa-accent">
+                 <i data-lucide="code-2" class="w-6 h-6"></i>
+               </div>
+               <h2 class="font-display text-4xl md:text-5xl font-bold uppercase mb-6">Website Development</h2>
+               <p class="text-gray-400 text-lg leading-relaxed mb-8">
+                 We build more than just websites; we build digital engines that drive your business forward. Secure, scalable, and optimized for performance.
+               </p>
+               
+               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-10">
+                 <div class="flex items-center gap-3">
+                   <i data-lucide="check-circle" class="text-codexa-accent w-5 h-5"></i>
+                   <span class="font-medium">Custom CMS</span>
+                 </div>
+                 <div class="flex items-center gap-3">
+                   <i data-lucide="check-circle" class="text-codexa-accent w-5 h-5"></i>
+                   <span class="font-medium">E-commerce Solutions</span>
+                 </div>
+                 <div class="flex items-center gap-3">
+                   <i data-lucide="check-circle" class="text-codexa-accent w-5 h-5"></i>
+                   <span class="font-medium">PWA Optimization</span>
+                 </div>
+                 <div class="flex items-center gap-3">
+                   <i data-lucide="check-circle" class="text-codexa-accent w-5 h-5"></i>
+                   <span class="font-medium">API Integration</span>
+                 </div>
+               </div>
+
+               <a href="#contact" class="text-codexa-accent font-bold uppercase tracking-widest flex items-center gap-2 hover:gap-4 transition-all">
+                 Inquire Now <i data-lucide="arrow-right" class="w-4 h-4"></i>
+               </a>
+             </div>
+             <div class="order-1 lg:order-2">
+               <div class="rounded-3xl overflow-hidden border border-white/10 bg-white/5 relative aspect-square lg:aspect-[4/3]">
+                 <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=2072&auto=format&fit=crop" class="w-full h-full object-cover opacity-80" alt="Coding">
+                 <div class="absolute inset-0 bg-gradient-to-t from-codexa-black/80 to-transparent"></div>
+               </div>
+             </div>
+           </div>
+
+           <!-- Item 2: Personal Branding -->
+           <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+             <div class="order-1">
+               <div class="rounded-3xl overflow-hidden border border-white/10 bg-white/5 relative aspect-square lg:aspect-[4/3]">
+                 <img src="https://images.unsplash.com/photo-1557804506-669a67965ba0?q=80&w=2074&auto=format&fit=crop" class="w-full h-full object-cover opacity-80" alt="Branding">
+                 <div class="absolute inset-0 bg-gradient-to-t from-codexa-black/80 to-transparent"></div>
+               </div>
+             </div>
+             <div class="order-2">
+               <div class="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center mb-6 text-codexa-accent">
+                 <i data-lucide="fingerprint" class="w-6 h-6"></i>
+               </div>
+               <h2 class="font-display text-4xl md:text-5xl font-bold uppercase mb-6">Personal Branding</h2>
+               <p class="text-gray-400 text-lg leading-relaxed mb-8">
+                 In the digital age, your personal brand is your most valuable asset. We help you define, refine, and project your authentic voice.
+               </p>
+               
+               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-10">
+                 <div class="flex items-center gap-3">
+                   <i data-lucide="check-circle" class="text-codexa-accent w-5 h-5"></i>
+                   <span class="font-medium">Executive Identity</span>
+                 </div>
+                 <div class="flex items-center gap-3">
+                   <i data-lucide="check-circle" class="text-codexa-accent w-5 h-5"></i>
+                   <span class="font-medium">Profile Audits</span>
+                 </div>
+                 <div class="flex items-center gap-3">
+                   <i data-lucide="check-circle" class="text-codexa-accent w-5 h-5"></i>
+                   <span class="font-medium">Narrative Strategy</span>
+                 </div>
+                 <div class="flex items-center gap-3">
+                   <i data-lucide="check-circle" class="text-codexa-accent w-5 h-5"></i>
+                   <span class="font-medium">Visual Consistency</span>
+                 </div>
+               </div>
+
+               <a href="#contact" class="text-codexa-accent font-bold uppercase tracking-widest flex items-center gap-2 hover:gap-4 transition-all">
+                 Inquire Now <i data-lucide="arrow-right" class="w-4 h-4"></i>
+               </a>
+             </div>
+           </div>
+
+         </div>
+       </section>
+
+       <!-- CTA -->
+       <section id="contact" class="py-32 bg-codexa-black relative">
          <div class="container mx-auto px-6 text-center">
             <h2 class="font-display text-5xl md:text-7xl font-black uppercase mb-8">Ready to start?</h2>
-            <a href="mailto:hello@codexa.com" class="bg-codexa-accent text-black px-12 py-5 text-xl font-bold inline-block hover:bg-white transition-colors">Contact Us</a>
+            <a href="mailto:hello@codexa.com" class="bg-codexa-accent text-black px-12 py-5 text-xl font-bold inline-block hover:bg-white transition-colors rounded-full">Contact Us</a>
          </div>
        </section>
     </main>

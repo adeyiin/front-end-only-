@@ -15,6 +15,15 @@
             fontFamily: { sans: ['Manrope', 'sans-serif'], display: ['Syne', 'sans-serif'] },
             colors: { codexa: { black: '#050505', dark: '#0a0a0a', gray: '#1a1a1a', lightGray: '#2a2a2a', accent: '#ccff00', accentHover: '#b3e600' } },
             backgroundImage: { 'noise': "url('https://grainy-gradients.vercel.app/noise.svg')" },
+            animation: { 
+              'slide-up': 'slideUp 1s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+            },
+            keyframes: { 
+              slideUp: {
+                '0%': { transform: 'translateY(40px)', opacity: '0' },
+                '100%': { transform: 'translateY(0)', opacity: '1' },
+              },
+            }
           }
         }
       }
@@ -44,50 +53,104 @@
     </header>
 
     <main class="pt-32">
+       
+       <!-- Hero & 3-Column Grid (Matching Screenshot 3) -->
        <section class="py-20">
         <div class="container mx-auto px-6">
-           <span class="text-codexa-accent font-mono text-sm tracking-[0.3em] uppercase mb-4 block">Selected Works</span>
-           <h1 class="font-display text-6xl md:text-9xl font-black uppercase tracking-tighter mb-24">
-             Featured <span class="text-outline">Case Studies</span>
-           </h1>
+           <div class="text-center mb-24">
+             <h1 class="font-display text-6xl md:text-8xl font-black uppercase tracking-tighter mb-4 opacity-0 animate-slide-up" style="animation-delay: 0.1s">
+               Our Success <span class="text-codexa-accent">Stories</span>
+             </h1>
+             <p class="text-gray-400 max-w-2xl mx-auto opacity-0 animate-slide-up" style="animation-delay: 0.2s">
+               Take a look at some of our favorite projects where we've helped brands redefine their digital presence and achieve remarkable growth.
+             </p>
+           </div>
 
-           <div class="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-y-32">
-             <div class="group cursor-pointer">
-                <div class="relative overflow-hidden aspect-[4/5] mb-6">
-                   <img src="https://images.unsplash.com/photo-1550684848-fac1c5b4e853?q=80&w=2070&auto=format&fit=crop" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110 grayscale group-hover:grayscale-0" />
+           <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-24 opacity-0 animate-slide-up" style="animation-delay: 0.3s">
+             <!-- Project 1 -->
+             <div class="group cursor-pointer bg-white/5 rounded-3xl overflow-hidden border border-white/10 hover:border-codexa-accent transition-all duration-300 flex flex-col">
+                <div class="relative overflow-hidden aspect-video">
+                   <img src="https://images.unsplash.com/photo-1549488344-c73885b4528d?q=80&w=2070&auto=format&fit=crop" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110" />
                 </div>
-                <h3 class="font-display text-4xl font-bold uppercase mb-2">Neon Horizon</h3>
-                <p class="font-mono text-gray-500 uppercase tracking-widest text-sm">Web Experience / 2024</p>
+                <div class="p-8 flex-1 flex flex-col">
+                   <span class="inline-block px-3 py-1 rounded-full bg-codexa-accent/20 text-codexa-accent text-xs font-bold uppercase tracking-widest mb-4 w-fit">Website Development</span>
+                   <h3 class="font-display text-2xl font-bold uppercase mb-2">EcoStore E-commerce</h3>
+                   <p class="text-gray-400 text-sm leading-relaxed mb-6 flex-1">A full-scale sustainable marketplace with advanced filtering.</p>
+                </div>
              </div>
-             <div class="group cursor-pointer md:mt-24">
-                <div class="relative overflow-hidden aspect-[4/5] mb-6">
-                   <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=2070&auto=format&fit=crop" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110 grayscale group-hover:grayscale-0" />
+
+             <!-- Project 2 -->
+             <div class="group cursor-pointer bg-white/5 rounded-3xl overflow-hidden border border-white/10 hover:border-codexa-accent transition-all duration-300 flex flex-col">
+                <div class="relative overflow-hidden aspect-video">
+                   <img src="https://images.unsplash.com/photo-1611162617474-5b21e879e113?q=80&w=1974&auto=format&fit=crop" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110 grayscale group-hover:grayscale-0" />
                 </div>
-                <h3 class="font-display text-4xl font-bold uppercase mb-2">Apex Fitness</h3>
-                <p class="font-mono text-gray-500 uppercase tracking-widest text-sm">Rebranding / 2023</p>
+                <div class="p-8 flex-1 flex flex-col">
+                   <span class="inline-block px-3 py-1 rounded-full bg-codexa-accent/20 text-codexa-accent text-xs font-bold uppercase tracking-widest mb-4 w-fit">Personal Branding</span>
+                   <h3 class="font-display text-2xl font-bold uppercase mb-2">The Modern Leader</h3>
+                   <p class="text-gray-400 text-sm leading-relaxed mb-6 flex-1">Brand identity and digital presence for a tech executive.</p>
+                </div>
              </div>
-             <div class="group cursor-pointer">
-                <div class="relative overflow-hidden aspect-[4/5] mb-6">
-                   <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?q=80&w=2664&auto=format&fit=crop" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110 grayscale group-hover:grayscale-0" />
+
+             <!-- Project 3 -->
+             <div class="group cursor-pointer bg-white/5 rounded-3xl overflow-hidden border border-white/10 hover:border-codexa-accent transition-all duration-300 flex flex-col">
+                <div class="relative overflow-hidden aspect-video">
+                   <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=2073&auto=format&fit=crop" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110 grayscale group-hover:grayscale-0" />
                 </div>
-                <h3 class="font-display text-4xl font-bold uppercase mb-2">Future Finance</h3>
-                <p class="font-mono text-gray-500 uppercase tracking-widest text-sm">App Development / 2024</p>
-             </div>
-             <div class="group cursor-pointer md:mt-24">
-                <div class="relative overflow-hidden aspect-[4/5] mb-6">
-                   <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=2070&auto=format&fit=crop" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110 grayscale group-hover:grayscale-0" />
+                <div class="p-8 flex-1 flex flex-col">
+                   <span class="inline-block px-3 py-1 rounded-full bg-codexa-accent/20 text-codexa-accent text-xs font-bold uppercase tracking-widest mb-4 w-fit">Advertising</span>
+                   <h3 class="font-display text-2xl font-bold uppercase mb-2">Summer Launch</h3>
+                   <p class="text-gray-400 text-sm leading-relaxed mb-6 flex-1">A 30-day social ads campaign resulting in 400% ROI.</p>
                 </div>
-                <h3 class="font-display text-4xl font-bold uppercase mb-2">Urban Architect</h3>
-                <p class="font-mono text-gray-500 uppercase tracking-widest text-sm">Digital Strategy / 2023</p>
              </div>
            </div>
         </div>
        </section>
 
-       <section id="contact" class="py-32 bg-codexa-dark relative border-t border-white/10">
+       <!-- Testimonials (Matching Screenshot 3 Bottom) -->
+       <section class="py-24 bg-codexa-lightGray border-t border-white/10">
+         <div class="container mx-auto px-6">
+           <h2 class="font-display text-4xl md:text-5xl font-bold uppercase text-center mb-16">What Our Clients Say</h2>
+           
+           <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+             <!-- Testimonial 1 -->
+             <div class="bg-white p-10 rounded-3xl text-codexa-black relative">
+               <div class="flex items-center gap-4 mb-6">
+                 <div class="w-12 h-12 rounded-full overflow-hidden bg-gray-200">
+                   <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=1887&auto=format&fit=crop" class="w-full h-full object-cover" />
+                 </div>
+                 <div>
+                   <h4 class="font-bold text-lg">John Miller</h4>
+                   <p class="text-sm text-gray-500">TechFlow Inc.</p>
+                 </div>
+               </div>
+               <p class="text-lg italic leading-relaxed">
+                 "Codexa transformed our online presence. Our new site is fast, beautiful, and converting at double our old rate."
+               </p>
+             </div>
+
+             <!-- Testimonial 2 -->
+             <div class="bg-white p-10 rounded-3xl text-codexa-black relative">
+               <div class="flex items-center gap-4 mb-6">
+                 <div class="w-12 h-12 rounded-full overflow-hidden bg-gray-200">
+                   <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=1964&auto=format&fit=crop" class="w-full h-full object-cover" />
+                 </div>
+                 <div>
+                   <h4 class="font-bold text-lg">Amanda Brooks</h4>
+                   <p class="text-sm text-gray-500">The Coaching Collective</p>
+                 </div>
+               </div>
+               <p class="text-lg italic leading-relaxed">
+                 "The branding process was so insightful. I finally feel like my website reflects who I actually am."
+               </p>
+             </div>
+           </div>
+         </div>
+       </section>
+
+       <section id="contact" class="py-32 bg-codexa-black relative border-t border-white/10">
          <div class="container mx-auto px-6 text-center">
             <h2 class="font-display text-5xl md:text-7xl font-black uppercase mb-8">Have a vision?</h2>
-            <a href="mailto:hello@codexa.com" class="bg-codexa-accent text-black px-12 py-5 text-xl font-bold inline-block hover:bg-white transition-colors">Start Project</a>
+            <a href="mailto:hello@codexa.com" class="bg-codexa-accent text-black px-12 py-5 text-xl font-bold inline-block hover:bg-white transition-colors rounded-full">Start Project</a>
          </div>
        </section>
     </main>
