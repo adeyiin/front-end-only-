@@ -9,6 +9,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.13.3/dist/cdn.min.js"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -94,10 +95,17 @@
         <div class="absolute bottom-[-10%] right-[-10%] w-[50vw] h-[50vw] bg-codexa-accent/10 rounded-full blur-[120px] opacity-40 animate-pulse-slow" style="animation-delay: 2s"></div>
         <div class="absolute top-[40%] left-[50%] -translate-x-1/2 w-[40vw] h-[40vw] bg-blue-600/10 rounded-full blur-[150px] opacity-30 animate-pulse-slow" style="animation-delay: 4s"></div>
         
-        <!-- Reactive Mouse Fluo Effect -->
+        <!-- Multi-Layer Reactive Mouse Fluo Effect -->
+        <!-- Layer 1: Larger, softer trail (Purple/Blue) - Slower follow -->
         <div 
-            class="absolute top-0 left-0 w-[600px] h-[600px] bg-codexa-accent/15 rounded-full blur-[100px] pointer-events-none mix-blend-screen transition-transform duration-75 ease-out will-change-transform"
-            :style="`transform: translate3d(${mouseX - 300}px, ${mouseY - 300}px, 0)`"
+            class="absolute top-0 left-0 w-[800px] h-[800px] bg-codexa-purple/15 rounded-full blur-[120px] pointer-events-none mix-blend-screen transition-transform duration-500 ease-out will-change-transform"
+            :style="`transform: translate3d(${mouseX - 400}px, ${mouseY - 400}px, 0)`"
+        ></div>
+        
+        <!-- Layer 2: Smaller, brighter core (Accent Green) - Faster follow -->
+        <div 
+            class="absolute top-0 left-0 w-[400px] h-[400px] bg-codexa-accent/20 rounded-full blur-[80px] pointer-events-none mix-blend-screen transition-transform duration-100 ease-out will-change-transform"
+            :style="`transform: translate3d(${mouseX - 200}px, ${mouseY - 200}px, 0)`"
         ></div>
 
         <div class="absolute inset-0 bg-noise opacity-[0.03]"></div>
@@ -161,6 +169,19 @@
         <!-- Local Hero Ambience (layered on global) -->
         <div class="absolute top-0 right-0 w-[800px] h-[800px] bg-codexa-purple/20 rounded-full blur-[180px] -translate-y-1/2 translate-x-1/2 animate-pulse-slow mix-blend-screen"></div>
         <div class="absolute bottom-0 left-0 w-[600px] h-[600px] bg-codexa-accent/10 rounded-full blur-[150px] translate-y-1/3 -translate-x-1/3 mix-blend-screen"></div>
+        
+        <!-- Lottie Animation -->
+        <div class="absolute inset-0 z-0 opacity-40 mix-blend-screen pointer-events-none">
+            <lottie-player 
+                src="https://assets2.lottiefiles.com/packages/lf20_w51pcehl.json" 
+                background="transparent" 
+                speed="0.5" 
+                style="width: 100%; height: 100%; object-fit: cover;" 
+                loop 
+                autoplay>
+            </lottie-player>
+        </div>
+
         <div class="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:6rem_6rem] [mask-image:radial-gradient(ellipse_70%_70%_at_50%_0%,#000_70%,transparent_100%)] pointer-events-none"></div>
 
         <div class="container mx-auto px-6 relative z-10 flex flex-col justify-center h-full min-h-[80vh]">
@@ -232,12 +253,17 @@
                 <div class="w-full md:w-2/4">
                   <h3 class="font-display text-4xl md:text-6xl font-bold uppercase mb-6 group-hover:text-codexa-accent transition-colors duration-300" x-text="service.title"></h3>
                   <div class="overflow-hidden transition-all duration-500 ease-in-out"
-                       :class="activeService === service.id ? 'max-h-48 opacity-100' : 'max-h-0 opacity-0 md:opacity-100 md:max-h-0'">
+                       :class="activeService === service.id ? 'max-h-56 opacity-100' : 'max-h-0 opacity-0 md:opacity-100 md:max-h-0'">
                     <p class="text-xl text-gray-300 leading-relaxed max-w-xl" x-text="service.desc"></p>
                     <div class="flex gap-4 mt-6">
                        <template x-for="tag in service.tags">
                           <span class="text-xs border border-white/20 px-3 py-1 rounded-full text-gray-400 uppercase tracking-widest" x-text="tag"></span>
                        </template>
+                    </div>
+                    <div class="mt-8">
+                      <a href="services.html" class="inline-flex items-center gap-2 text-codexa-accent font-bold uppercase text-sm tracking-widest hover:text-white transition-colors group/link">
+                        Explore Service <i data-lucide="arrow-right" class="w-4 h-4 group-hover/link:translate-x-1 transition-transform"></i>
+                      </a>
                     </div>
                   </div>
                 </div>

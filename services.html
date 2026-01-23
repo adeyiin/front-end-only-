@@ -37,11 +37,68 @@
       body { background-color: #050505; color: #ffffff; }
       .text-outline { -webkit-text-stroke: 1px rgba(255, 255, 255, 0.3); color: transparent; }
       ::selection { background-color: #ccff00; color: #000000; }
+      .no-scroll { overflow: hidden; }
     </style>
   </head>
   <body 
     class="bg-codexa-black text-white antialiased selection:bg-codexa-accent selection:text-black" 
-    x-data="{ mobileMenuOpen: false, mouseX: 0, mouseY: 0 }"
+    x-data="{ 
+      mobileMenuOpen: false, 
+      mouseX: 0, 
+      mouseY: 0,
+      selectedService: null,
+      services: [
+        {
+          id: 1,
+          icon: 'monitor',
+          title: 'Website Development',
+          shortDesc: 'Bespoke, high-performance web solutions tailored to your business goals.',
+          fullDesc: 'We build more than just websites; we build digital engines that drive your business forward. Our development process focuses on security, scalability, and optimizing for peak performance. Whether it is a complex web application or a stunning marketing site, we use cutting-edge technologies like React, Next.js, and WebGL.',
+          features: ['Custom CMS Development', 'E-commerce Solutions', 'PWA Optimization', 'API Integration']
+        },
+        {
+          id: 2,
+          icon: 'user',
+          title: 'Personal Branding',
+          shortDesc: 'Crafting a unique identity that resonates with your professional narrative.',
+          fullDesc: 'In the digital age, your personal brand is your most valuable asset. We help executives, founders, and creators define, refine, and project their authentic voice. Our holistic approach covers everything from visual identity to narrative strategy across all digital touchpoints.',
+          features: ['Executive Identity', 'Profile Audits', 'Narrative Strategy', 'Visual Consistency']
+        },
+        {
+          id: 3,
+          icon: 'megaphone',
+          title: 'Advertising Campaigns',
+          shortDesc: 'Strategic ad placements that drive traffic and maximize ROI.',
+          fullDesc: 'Stop wasting budget on clicks that don\'t convert. Our data-driven advertising strategies target your ideal customer with laser precision. We analyze, optimize, and scale your reach across the channels that matter most to your audience.',
+          features: ['PPC Management', 'Social Media Ads', 'Retargeting Strategies', 'A/B Testing']
+        },
+        {
+          id: 4,
+          icon: 'pen-tool',
+          title: 'Graphic Design',
+          shortDesc: 'Creative visual communication that tells your brand story beautifully.',
+          fullDesc: 'We create visual languages that tell your story without words. From logos to full marketing collateral, our design team combines artistic flair with strategic purpose to ensure every pixel serves your brand\'s mission.',
+          features: ['Logo Design', 'Brand Guidelines', 'Marketing Materials', 'Illustration']
+        },
+        {
+          id: 5,
+          icon: 'share-2',
+          title: 'Social Media',
+          shortDesc: 'Engaging content and community management across all platforms.',
+          fullDesc: 'Building communities around your brand through authentic engagement and viral content strategies. We handle everything from content creation and scheduling to community management and analytics reporting.',
+          features: ['Content Creation', 'Community Management', 'Influencer Partnerships', 'Analytics Reporting']
+        }
+      ],
+      openService(service) {
+        this.selectedService = service;
+        document.body.classList.add('no-scroll');
+        this.$nextTick(() => lucide.createIcons());
+      },
+      closeService() {
+        this.selectedService = null;
+        document.body.classList.remove('no-scroll');
+      }
+    }"
     @mousemove.window="mouseX = $event.clientX; mouseY = $event.clientY"
   >
 
@@ -52,10 +109,17 @@
         <div class="absolute bottom-[-10%] right-[-10%] w-[50vw] h-[50vw] bg-codexa-accent/10 rounded-full blur-[120px] opacity-40 animate-pulse-slow" style="animation-delay: 2s"></div>
         <div class="absolute top-[40%] left-[50%] -translate-x-1/2 w-[40vw] h-[40vw] bg-blue-600/10 rounded-full blur-[150px] opacity-30 animate-pulse-slow" style="animation-delay: 4s"></div>
         
-        <!-- Reactive Mouse Fluo Effect -->
+        <!-- Multi-Layer Reactive Mouse Fluo Effect -->
+        <!-- Layer 1: Larger, softer trail (Purple/Blue) - Slower follow -->
         <div 
-            class="absolute top-0 left-0 w-[600px] h-[600px] bg-codexa-accent/15 rounded-full blur-[100px] pointer-events-none mix-blend-screen transition-transform duration-75 ease-out will-change-transform"
-            :style="`transform: translate3d(${mouseX - 300}px, ${mouseY - 300}px, 0)`"
+            class="absolute top-0 left-0 w-[800px] h-[800px] bg-codexa-purple/15 rounded-full blur-[120px] pointer-events-none mix-blend-screen transition-transform duration-500 ease-out will-change-transform"
+            :style="`transform: translate3d(${mouseX - 400}px, ${mouseY - 400}px, 0)`"
+        ></div>
+        
+        <!-- Layer 2: Smaller, brighter core (Accent Green) - Faster follow -->
+        <div 
+            class="absolute top-0 left-0 w-[400px] h-[400px] bg-codexa-accent/20 rounded-full blur-[80px] pointer-events-none mix-blend-screen transition-transform duration-100 ease-out will-change-transform"
+            :style="`transform: translate3d(${mouseX - 200}px, ${mouseY - 200}px, 0)`"
         ></div>
 
         <div class="absolute inset-0 bg-noise opacity-[0.03]"></div>
@@ -100,144 +164,103 @@
 
            <!-- Cards Grid -->
            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-32 opacity-0 animate-slide-up" style="animation-delay: 0.4s">
-              <!-- Card 1 -->
-              <div class="p-10 border border-white/10 rounded-3xl bg-white/5 hover:border-codexa-accent transition-colors duration-300 group backdrop-blur-sm">
-                 <div class="w-14 h-14 bg-codexa-lightGray rounded-xl flex items-center justify-center mb-8 group-hover:bg-codexa-accent group-hover:text-black transition-colors">
-                    <i data-lucide="monitor" class="w-7 h-7"></i>
-                 </div>
-                 <h3 class="font-display text-2xl font-bold uppercase mb-4">Website Development</h3>
-                 <p class="text-gray-400 leading-relaxed mb-8">Bespoke, high-performance web solutions tailored to your business goals.</p>
-              </div>
-
-              <!-- Card 2 -->
-              <div class="p-10 border border-white/10 rounded-3xl bg-white/5 hover:border-codexa-accent transition-colors duration-300 group backdrop-blur-sm">
-                 <div class="w-14 h-14 bg-codexa-lightGray rounded-xl flex items-center justify-center mb-8 group-hover:bg-codexa-accent group-hover:text-black transition-colors">
-                    <i data-lucide="user" class="w-7 h-7"></i>
-                 </div>
-                 <h3 class="font-display text-2xl font-bold uppercase mb-4">Personal Branding</h3>
-                 <p class="text-gray-400 leading-relaxed mb-8">Crafting a unique identity that resonates with your professional narrative.</p>
-              </div>
-
-              <!-- Card 3 -->
-              <div class="p-10 border border-white/10 rounded-3xl bg-white/5 hover:border-codexa-accent transition-colors duration-300 group backdrop-blur-sm">
-                 <div class="w-14 h-14 bg-codexa-lightGray rounded-xl flex items-center justify-center mb-8 group-hover:bg-codexa-accent group-hover:text-black transition-colors">
-                    <i data-lucide="megaphone" class="w-7 h-7"></i>
-                 </div>
-                 <h3 class="font-display text-2xl font-bold uppercase mb-4">Advertising Campaigns</h3>
-                 <p class="text-gray-400 leading-relaxed mb-8">Strategic ad placements that drive traffic and maximize ROI.</p>
-              </div>
-
-              <!-- Card 4 -->
-              <div class="p-10 border border-white/10 rounded-3xl bg-white/5 hover:border-codexa-accent transition-colors duration-300 group backdrop-blur-sm">
-                 <div class="w-14 h-14 bg-codexa-lightGray rounded-xl flex items-center justify-center mb-8 group-hover:bg-codexa-accent group-hover:text-black transition-colors">
-                    <i data-lucide="pen-tool" class="w-7 h-7"></i>
-                 </div>
-                 <h3 class="font-display text-2xl font-bold uppercase mb-4">Graphic Design</h3>
-                 <p class="text-gray-400 leading-relaxed mb-8">Creative visual communication that tells your brand story beautifully.</p>
-              </div>
-
-              <!-- Card 5 -->
-              <div class="p-10 border border-white/10 rounded-3xl bg-white/5 hover:border-codexa-accent transition-colors duration-300 group backdrop-blur-sm">
-                 <div class="w-14 h-14 bg-codexa-lightGray rounded-xl flex items-center justify-center mb-8 group-hover:bg-codexa-accent group-hover:text-black transition-colors">
-                    <i data-lucide="share-2" class="w-7 h-7"></i>
-                 </div>
-                 <h3 class="font-display text-2xl font-bold uppercase mb-4">Social Media</h3>
-                 <p class="text-gray-400 leading-relaxed mb-8">Engaging content and community management across all platforms.</p>
-              </div>
+              <template x-for="service in services" :key="service.id">
+                <div class="p-10 border border-white/10 rounded-3xl bg-white/5 hover:border-codexa-accent transition-all duration-300 group backdrop-blur-sm flex flex-col items-start h-full">
+                   <div class="w-14 h-14 bg-codexa-lightGray rounded-xl flex items-center justify-center mb-8 group-hover:bg-codexa-accent group-hover:text-black transition-colors">
+                      <i :data-lucide="service.icon" class="w-7 h-7"></i>
+                   </div>
+                   <h3 class="font-display text-2xl font-bold uppercase mb-4 group-hover:text-codexa-accent transition-colors" x-text="service.title"></h3>
+                   <p class="text-gray-400 leading-relaxed mb-8 flex-1" x-text="service.shortDesc"></p>
+                   <button 
+                     @click="openService(service)"
+                     class="text-codexa-accent font-bold uppercase tracking-widest text-sm flex items-center gap-2 hover:gap-3 transition-all"
+                   >
+                     View Details <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                   </button>
+                </div>
+              </template>
            </div>
         </div>
        </section>
 
-       <!-- Detailed Alternating Sections -->
-       <section class="py-20 bg-codexa-dark/80 backdrop-blur-md border-y border-white/10">
-         <div class="container mx-auto px-6 space-y-32">
-           
-           <!-- Item 1: Web Dev -->
-           <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-             <div class="order-2 lg:order-1">
-               <div class="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center mb-6 text-codexa-accent">
-                 <i data-lucide="code-2" class="w-6 h-6"></i>
-               </div>
-               <h2 class="font-display text-4xl md:text-5xl font-bold uppercase mb-6">Website Development</h2>
-               <p class="text-gray-400 text-lg leading-relaxed mb-8">
-                 We build more than just websites; we build digital engines that drive your business forward. Secure, scalable, and optimized for performance.
-               </p>
-               
-               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-10">
-                 <div class="flex items-center gap-3">
-                   <i data-lucide="check-circle" class="text-codexa-accent w-5 h-5"></i>
-                   <span class="font-medium">Custom CMS</span>
-                 </div>
-                 <div class="flex items-center gap-3">
-                   <i data-lucide="check-circle" class="text-codexa-accent w-5 h-5"></i>
-                   <span class="font-medium">E-commerce Solutions</span>
-                 </div>
-                 <div class="flex items-center gap-3">
-                   <i data-lucide="check-circle" class="text-codexa-accent w-5 h-5"></i>
-                   <span class="font-medium">PWA Optimization</span>
-                 </div>
-                 <div class="flex items-center gap-3">
-                   <i data-lucide="check-circle" class="text-codexa-accent w-5 h-5"></i>
-                   <span class="font-medium">API Integration</span>
-                 </div>
-               </div>
+       <!-- Service Details Modal -->
+       <div 
+         x-show="selectedService" 
+         style="display: none;"
+         class="fixed inset-0 z-[100] flex items-center justify-center p-4"
+       >
+          <!-- Backdrop -->
+          <div 
+            x-show="selectedService"
+            x-transition:enter="ease-out duration-500"
+            x-transition:enter-start="opacity-0"
+            x-transition:enter-end="opacity-100"
+            x-transition:leave="ease-in duration-300"
+            x-transition:leave-start="opacity-100"
+            x-transition:leave-end="opacity-0"
+            @click="closeService()"
+            class="absolute inset-0 bg-codexa-black/90 backdrop-blur-xl"
+          ></div>
 
-               <a href="contact.html" class="text-codexa-accent font-bold uppercase tracking-widest flex items-center gap-2 hover:gap-4 transition-all">
-                 Inquire Now <i data-lucide="arrow-right" class="w-4 h-4"></i>
-               </a>
-             </div>
-             <div class="order-1 lg:order-2">
-               <div class="rounded-3xl overflow-hidden border border-white/10 bg-white/5 relative aspect-square lg:aspect-[4/3]">
-                 <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=2072&auto=format&fit=crop" loading="lazy" class="w-full h-full object-cover opacity-80" alt="Coding">
-                 <div class="absolute inset-0 bg-gradient-to-t from-codexa-black/80 to-transparent"></div>
-               </div>
-             </div>
-           </div>
+          <!-- Modal Content -->
+          <div 
+            x-show="selectedService"
+            x-transition:enter="ease-[cubic-bezier(0.16,1,0.3,1)] duration-500"
+            x-transition:enter-start="opacity-0 scale-90 translate-y-8"
+            x-transition:enter-end="opacity-100 scale-100 translate-y-0"
+            x-transition:leave="ease-in duration-300"
+            x-transition:leave-start="opacity-100 scale-100 translate-y-0"
+            x-transition:leave-end="opacity-0 scale-90 translate-y-8"
+            class="relative bg-codexa-dark border border-white/10 rounded-3xl w-full max-w-4xl max-h-[90vh] overflow-y-auto shadow-2xl"
+            @click.stop
+          >
+             <!-- Close Button -->
+             <button @click="closeService()" class="absolute top-6 right-6 z-20 w-10 h-10 rounded-full bg-black/50 hover:bg-white hover:text-black border border-white/20 text-white flex items-center justify-center transition-colors">
+               <i data-lucide="x" class="w-5 h-5"></i>
+             </button>
 
-           <!-- Item 2: Personal Branding -->
-           <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-             <div class="order-1">
-               <div class="rounded-3xl overflow-hidden border border-white/10 bg-white/5 relative aspect-square lg:aspect-[4/3]">
-                 <img src="https://images.unsplash.com/photo-1557804506-669a67965ba0?q=80&w=2074&auto=format&fit=crop" loading="lazy" class="w-full h-full object-cover opacity-80" alt="Branding">
-                 <div class="absolute inset-0 bg-gradient-to-t from-codexa-black/80 to-transparent"></div>
-               </div>
-             </div>
-             <div class="order-2">
-               <div class="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center mb-6 text-codexa-accent">
-                 <i data-lucide="fingerprint" class="w-6 h-6"></i>
-               </div>
-               <h2 class="font-display text-4xl md:text-5xl font-bold uppercase mb-6">Personal Branding</h2>
-               <p class="text-gray-400 text-lg leading-relaxed mb-8">
-                 In the digital age, your personal brand is your most valuable asset. We help you define, refine, and project your authentic voice.
-               </p>
-               
-               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-10">
-                 <div class="flex items-center gap-3">
-                   <i data-lucide="check-circle" class="text-codexa-accent w-5 h-5"></i>
-                   <span class="font-medium">Executive Identity</span>
+             <template x-if="selectedService">
+               <div class="p-8 md:p-12">
+                 <!-- Header -->
+                 <div class="flex items-start gap-6 mb-8">
+                   <div class="w-16 h-16 rounded-2xl bg-codexa-accent/10 flex items-center justify-center text-codexa-accent shrink-0">
+                      <i :data-lucide="selectedService.icon" class="w-8 h-8"></i>
+                   </div>
+                   <div>
+                     <span class="text-codexa-accent font-mono text-sm tracking-[0.3em] uppercase mb-2 block">Service</span>
+                     <h2 class="font-display text-3xl md:text-5xl font-black uppercase tracking-tighter text-white" x-text="selectedService.title"></h2>
+                   </div>
                  </div>
-                 <div class="flex items-center gap-3">
-                   <i data-lucide="check-circle" class="text-codexa-accent w-5 h-5"></i>
-                   <span class="font-medium">Profile Audits</span>
-                 </div>
-                 <div class="flex items-center gap-3">
-                   <i data-lucide="check-circle" class="text-codexa-accent w-5 h-5"></i>
-                   <span class="font-medium">Narrative Strategy</span>
-                 </div>
-                 <div class="flex items-center gap-3">
-                   <i data-lucide="check-circle" class="text-codexa-accent w-5 h-5"></i>
-                   <span class="font-medium">Visual Consistency</span>
-                 </div>
-               </div>
 
-               <a href="contact.html" class="text-codexa-accent font-bold uppercase tracking-widest flex items-center gap-2 hover:gap-4 transition-all">
-                 Inquire Now <i data-lucide="arrow-right" class="w-4 h-4"></i>
-               </a>
-             </div>
-           </div>
+                 <!-- Content Grid -->
+                 <div class="grid grid-cols-1 md:grid-cols-3 gap-12 border-t border-white/10 pt-12">
+                   <div class="md:col-span-2">
+                     <p class="text-xl text-gray-300 leading-relaxed font-light mb-8" x-text="selectedService.fullDesc"></p>
+                     
+                     <h3 class="font-display text-lg font-bold uppercase mb-6 text-white">What's Included</h3>
+                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <template x-for="feature in selectedService.features">
+                           <div class="flex items-center gap-3 bg-white/5 rounded-xl p-4 border border-white/5">
+                              <i data-lucide="check-circle" class="text-codexa-accent w-5 h-5 shrink-0"></i>
+                              <span class="font-medium text-gray-200 text-sm" x-text="feature"></span>
+                           </div>
+                        </template>
+                     </div>
+                   </div>
 
-         </div>
-       </section>
+                   <!-- Sidebar CTA -->
+                   <div class="bg-codexa-lightGray rounded-2xl p-8 border border-white/10 h-fit">
+                      <h4 class="font-display text-xl font-bold uppercase mb-4 text-white">Ready to start?</h4>
+                      <p class="text-gray-400 text-sm mb-6">Let's discuss how our <span x-text="selectedService.title"></span> services can help your business grow.</p>
+                      <a href="contact.html" class="block w-full bg-codexa-accent text-black text-center font-bold uppercase tracking-widest py-4 rounded-xl hover:bg-white transition-colors">
+                        Get a Quote
+                      </a>
+                   </div>
+                 </div>
+               </div>
+             </template>
+          </div>
+       </div>
 
        <!-- CTA -->
        <section id="contact" class="py-32 bg-transparent relative">

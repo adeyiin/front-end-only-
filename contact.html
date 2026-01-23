@@ -45,10 +45,17 @@
         <div class="absolute bottom-[-10%] right-[-10%] w-[50vw] h-[50vw] bg-codexa-accent/10 rounded-full blur-[120px] opacity-40 animate-pulse-slow" style="animation-delay: 2s"></div>
         <div class="absolute top-[40%] left-[50%] -translate-x-1/2 w-[40vw] h-[40vw] bg-blue-600/10 rounded-full blur-[150px] opacity-30 animate-pulse-slow" style="animation-delay: 4s"></div>
         
-        <!-- Reactive Mouse Fluo Effect -->
+        <!-- Multi-Layer Reactive Mouse Fluo Effect -->
+        <!-- Layer 1: Larger, softer trail (Purple/Blue) - Slower follow -->
         <div 
-            class="absolute top-0 left-0 w-[600px] h-[600px] bg-codexa-accent/15 rounded-full blur-[100px] pointer-events-none mix-blend-screen transition-transform duration-75 ease-out will-change-transform"
-            :style="`transform: translate3d(${mouseX - 300}px, ${mouseY - 300}px, 0)`"
+            class="absolute top-0 left-0 w-[800px] h-[800px] bg-codexa-purple/15 rounded-full blur-[120px] pointer-events-none mix-blend-screen transition-transform duration-500 ease-out will-change-transform"
+            :style="`transform: translate3d(${mouseX - 400}px, ${mouseY - 400}px, 0)`"
+        ></div>
+        
+        <!-- Layer 2: Smaller, brighter core (Accent Green) - Faster follow -->
+        <div 
+            class="absolute top-0 left-0 w-[400px] h-[400px] bg-codexa-accent/20 rounded-full blur-[80px] pointer-events-none mix-blend-screen transition-transform duration-100 ease-out will-change-transform"
+            :style="`transform: translate3d(${mouseX - 200}px, ${mouseY - 200}px, 0)`"
         ></div>
 
         <div class="absolute inset-0 bg-noise opacity-[0.03]"></div>
