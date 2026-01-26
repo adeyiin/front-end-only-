@@ -136,6 +136,74 @@
             </div>
         </section>
 
+        <!-- Our Process -->
+        <section class="py-20 bg-codexa-black relative">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16">
+                    <h3 class="font-display text-3xl font-bold uppercase mb-4 text-white">How We Build It</h3>
+                    <p class="text-gray-400 max-w-2xl mx-auto">Our development lifecycle is designed for transparency and velocity.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                    <div class="relative p-6 border-l border-white/10">
+                        <span class="absolute -left-[9px] top-6 w-4 h-4 rounded-full bg-codexa-accent border-4 border-codexa-black"></span>
+                        <h4 class="text-codexa-accent font-bold uppercase tracking-widest text-sm mb-2">01. Discovery</h4>
+                        <p class="text-gray-400 text-sm">We analyze your requirements, tech stack needs, and business goals.</p>
+                    </div>
+                    <div class="relative p-6 border-l border-white/10">
+                        <span class="absolute -left-[9px] top-6 w-4 h-4 rounded-full bg-gray-700 border-4 border-codexa-black"></span>
+                        <h4 class="text-white font-bold uppercase tracking-widest text-sm mb-2">02. Architecture</h4>
+                        <p class="text-gray-400 text-sm">Designing scalable database schemas and system architecture.</p>
+                    </div>
+                    <div class="relative p-6 border-l border-white/10">
+                        <span class="absolute -left-[9px] top-6 w-4 h-4 rounded-full bg-gray-700 border-4 border-codexa-black"></span>
+                        <h4 class="text-white font-bold uppercase tracking-widest text-sm mb-2">03. Development</h4>
+                        <p class="text-gray-400 text-sm">Agile sprints with regular updates and staging previews.</p>
+                    </div>
+                    <div class="relative p-6 border-l border-white/10">
+                        <span class="absolute -left-[9px] top-6 w-4 h-4 rounded-full bg-gray-700 border-4 border-codexa-black"></span>
+                        <h4 class="text-white font-bold uppercase tracking-widest text-sm mb-2">04. Launch</h4>
+                        <p class="text-gray-400 text-sm">Rigorous testing, deployment, and post-launch support.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section class="py-20 bg-codexa-dark border-t border-white/10" x-data="{ activeAccordion: null }">
+            <div class="container mx-auto px-6 max-w-3xl">
+                <h3 class="font-display text-3xl font-bold uppercase mb-12 text-center text-white">Common Questions</h3>
+                <div class="space-y-4">
+                    <div class="border border-white/10 rounded-xl overflow-hidden bg-white/5">
+                        <button @click="activeAccordion = activeAccordion === 1 ? null : 1" class="w-full flex items-center justify-between p-6 text-left hover:bg-white/5 transition-colors">
+                            <span class="font-bold text-white">How long does a typical website build take?</span>
+                            <i :class="activeAccordion === 1 ? 'rotate-180' : ''" data-lucide="chevron-down" class="w-5 h-5 text-codexa-accent transition-transform duration-300"></i>
+                        </button>
+                        <div x-show="activeAccordion === 1" x-collapse class="px-6 pb-6 text-gray-400 text-sm leading-relaxed">
+                            For a standard marketing website, timelines typically range from 4-8 weeks. Complex web applications with custom backends can take 3-6 months depending on the scope of features.
+                        </div>
+                    </div>
+                    <div class="border border-white/10 rounded-xl overflow-hidden bg-white/5">
+                        <button @click="activeAccordion = activeAccordion === 2 ? null : 2" class="w-full flex items-center justify-between p-6 text-left hover:bg-white/5 transition-colors">
+                            <span class="font-bold text-white">Do you use templates or build from scratch?</span>
+                            <i :class="activeAccordion === 2 ? 'rotate-180' : ''" data-lucide="chevron-down" class="w-5 h-5 text-codexa-accent transition-transform duration-300"></i>
+                        </button>
+                        <div x-show="activeAccordion === 2" x-collapse class="px-6 pb-6 text-gray-400 text-sm leading-relaxed">
+                            We primarily build custom solutions tailored to your specific needs to ensure maximum performance and uniqueness. However, we can utilize headless CMS platforms to speed up content management setup.
+                        </div>
+                    </div>
+                    <div class="border border-white/10 rounded-xl overflow-hidden bg-white/5">
+                        <button @click="activeAccordion = activeAccordion === 3 ? null : 3" class="w-full flex items-center justify-between p-6 text-left hover:bg-white/5 transition-colors">
+                            <span class="font-bold text-white">Will my website be SEO friendly?</span>
+                            <i :class="activeAccordion === 3 ? 'rotate-180' : ''" data-lucide="chevron-down" class="w-5 h-5 text-codexa-accent transition-transform duration-300"></i>
+                        </button>
+                        <div x-show="activeAccordion === 3" x-collapse class="px-6 pb-6 text-gray-400 text-sm leading-relaxed">
+                            Absolutely. We build with semantic HTML, optimized meta tags, fast loading speeds (Core Web Vitals), and mobile-first responsiveness as standard practices.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <!-- CTA -->
         <section class="py-32 text-center border-t border-white/10">
             <div class="container mx-auto px-6">

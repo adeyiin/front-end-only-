@@ -129,6 +129,93 @@
             </div>
         </section>
 
+        <!-- Our Process -->
+        <section class="py-20 bg-codexa-black relative">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16">
+                    <h3 class="font-display text-3xl font-bold uppercase mb-4 text-white">How We Do It</h3>
+                    <p class="text-gray-400 max-w-2xl mx-auto">We distill your essence into a market-ready brand.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                    <div class="relative p-6 border-l border-white/10">
+                        <span class="absolute -left-[9px] top-6 w-4 h-4 rounded-full bg-codexa-accent border-4 border-codexa-black"></span>
+                        <h4 class="text-codexa-accent font-bold uppercase tracking-widest text-sm mb-2">01. Audit</h4>
+                        <p class="text-gray-400 text-sm">Deep dive into your current digital footprint and reputation.</p>
+                    </div>
+                    <div class="relative p-6 border-l border-white/10">
+                        <span class="absolute -left-[9px] top-6 w-4 h-4 rounded-full bg-gray-700 border-4 border-codexa-black"></span>
+                        <h4 class="text-white font-bold uppercase tracking-widest text-sm mb-2">02. Strategy</h4>
+                        <p class="text-gray-400 text-sm">Defining your audience, tone of voice, and content pillars.</p>
+                    </div>
+                    <div class="relative p-6 border-l border-white/10">
+                        <span class="absolute -left-[9px] top-6 w-4 h-4 rounded-full bg-gray-700 border-4 border-codexa-black"></span>
+                        <h4 class="text-white font-bold uppercase tracking-widest text-sm mb-2">03. Identity</h4>
+                        <p class="text-gray-400 text-sm">Creating the visual assets and style guide for your brand.</p>
+                    </div>
+                    <div class="relative p-6 border-l border-white/10">
+                        <span class="absolute -left-[9px] top-6 w-4 h-4 rounded-full bg-gray-700 border-4 border-codexa-black"></span>
+                        <h4 class="text-white font-bold uppercase tracking-widest text-sm mb-2">04. Rollout</h4>
+                        <p class="text-gray-400 text-sm">Launching your new presence across all selected channels.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonial Section -->
+        <section class="py-20 bg-codexa-dark/80 backdrop-blur-md border-t border-white/10">
+            <div class="container mx-auto px-6 text-center">
+               <i data-lucide="quote" class="w-12 h-12 text-codexa-accent mx-auto mb-8 opacity-50"></i>
+               <blockquote class="text-2xl md:text-4xl font-display font-bold leading-tight max-w-4xl mx-auto mb-8">
+                 "Codexa didn't just update my website; they clarified my entire career narrative. I've received 3x more speaking requests since the rebrand."
+               </blockquote>
+               <div class="flex items-center justify-center gap-4">
+                  <div class="w-12 h-12 rounded-full bg-gray-600 overflow-hidden">
+                     <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=100" class="w-full h-full object-cover">
+                  </div>
+                  <div class="text-left">
+                     <p class="text-white font-bold uppercase tracking-widest text-sm">David Miller</p>
+                     <p class="text-codexa-accent text-xs uppercase tracking-widest">Tech Entrepreneur</p>
+                  </div>
+               </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section class="py-20 bg-codexa-black border-t border-white/10" x-data="{ activeAccordion: null }">
+            <div class="container mx-auto px-6 max-w-3xl">
+                <h3 class="font-display text-3xl font-bold uppercase mb-12 text-center text-white">Common Questions</h3>
+                <div class="space-y-4">
+                    <div class="border border-white/10 rounded-xl overflow-hidden bg-white/5">
+                        <button @click="activeAccordion = activeAccordion === 1 ? null : 1" class="w-full flex items-center justify-between p-6 text-left hover:bg-white/5 transition-colors">
+                            <span class="font-bold text-white">Is personal branding only for executives?</span>
+                            <i :class="activeAccordion === 1 ? 'rotate-180' : ''" data-lucide="chevron-down" class="w-5 h-5 text-codexa-accent transition-transform duration-300"></i>
+                        </button>
+                        <div x-show="activeAccordion === 1" x-collapse class="px-6 pb-6 text-gray-400 text-sm leading-relaxed">
+                            No. While executives benefit greatly, we also work with consultants, creatives, and founders who need to establish authority in their niche.
+                        </div>
+                    </div>
+                    <div class="border border-white/10 rounded-xl overflow-hidden bg-white/5">
+                        <button @click="activeAccordion = activeAccordion === 2 ? null : 2" class="w-full flex items-center justify-between p-6 text-left hover:bg-white/5 transition-colors">
+                            <span class="font-bold text-white">Do I need a professional photoshoot?</span>
+                            <i :class="activeAccordion === 2 ? 'rotate-180' : ''" data-lucide="chevron-down" class="w-5 h-5 text-codexa-accent transition-transform duration-300"></i>
+                        </button>
+                        <div x-show="activeAccordion === 2" x-collapse class="px-6 pb-6 text-gray-400 text-sm leading-relaxed">
+                            Highly recommended. High-quality imagery is 50% of your first impression online. We can provide guidelines for your local photographer or arrange a shoot.
+                        </div>
+                    </div>
+                    <div class="border border-white/10 rounded-xl overflow-hidden bg-white/5">
+                        <button @click="activeAccordion = activeAccordion === 3 ? null : 3" class="w-full flex items-center justify-between p-6 text-left hover:bg-white/5 transition-colors">
+                            <span class="font-bold text-white">Can you manage my LinkedIn posts?</span>
+                            <i :class="activeAccordion === 3 ? 'rotate-180' : ''" data-lucide="chevron-down" class="w-5 h-5 text-codexa-accent transition-transform duration-300"></i>
+                        </button>
+                        <div x-show="activeAccordion === 3" x-collapse class="px-6 pb-6 text-gray-400 text-sm leading-relaxed">
+                            Yes. We offer ongoing content management packages where we ghostwrite and schedule posts that align with your voice and strategy.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <section class="py-32 text-center border-t border-white/10">
             <div class="container mx-auto px-6">
                 <h2 class="font-display text-4xl md:text-6xl font-black uppercase mb-8">Define your legacy.</h2>

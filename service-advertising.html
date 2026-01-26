@@ -129,6 +129,74 @@
             </div>
         </section>
 
+        <!-- Our Process -->
+        <section class="py-20 bg-codexa-black relative">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16">
+                    <h3 class="font-display text-3xl font-bold uppercase mb-4 text-white">How We Launch</h3>
+                    <p class="text-gray-400 max-w-2xl mx-auto">A data-backed approach to media buying.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                    <div class="relative p-6 border-l border-white/10">
+                        <span class="absolute -left-[9px] top-6 w-4 h-4 rounded-full bg-codexa-accent border-4 border-codexa-black"></span>
+                        <h4 class="text-codexa-accent font-bold uppercase tracking-widest text-sm mb-2">01. Audit</h4>
+                        <p class="text-gray-400 text-sm">Reviewing past performance and competitor landscape.</p>
+                    </div>
+                    <div class="relative p-6 border-l border-white/10">
+                        <span class="absolute -left-[9px] top-6 w-4 h-4 rounded-full bg-gray-700 border-4 border-codexa-black"></span>
+                        <h4 class="text-white font-bold uppercase tracking-widest text-sm mb-2">02. Creative</h4>
+                        <p class="text-gray-400 text-sm">Designing scroll-stopping visuals and copy.</p>
+                    </div>
+                    <div class="relative p-6 border-l border-white/10">
+                        <span class="absolute -left-[9px] top-6 w-4 h-4 rounded-full bg-gray-700 border-4 border-codexa-black"></span>
+                        <h4 class="text-white font-bold uppercase tracking-widest text-sm mb-2">03. Launch</h4>
+                        <p class="text-gray-400 text-sm">Setting up tracking and going live with campaigns.</p>
+                    </div>
+                    <div class="relative p-6 border-l border-white/10">
+                        <span class="absolute -left-[9px] top-6 w-4 h-4 rounded-full bg-gray-700 border-4 border-codexa-black"></span>
+                        <h4 class="text-white font-bold uppercase tracking-widest text-sm mb-2">04. Scale</h4>
+                        <p class="text-gray-400 text-sm">Increasing budget on winning ad sets to maximize ROAS.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section class="py-20 bg-codexa-dark border-t border-white/10" x-data="{ activeAccordion: null }">
+            <div class="container mx-auto px-6 max-w-3xl">
+                <h3 class="font-display text-3xl font-bold uppercase mb-12 text-center text-white">Common Questions</h3>
+                <div class="space-y-4">
+                    <div class="border border-white/10 rounded-xl overflow-hidden bg-white/5">
+                        <button @click="activeAccordion = activeAccordion === 1 ? null : 1" class="w-full flex items-center justify-between p-6 text-left hover:bg-white/5 transition-colors">
+                            <span class="font-bold text-white">What is the minimum budget?</span>
+                            <i :class="activeAccordion === 1 ? 'rotate-180' : ''" data-lucide="chevron-down" class="w-5 h-5 text-codexa-accent transition-transform duration-300"></i>
+                        </button>
+                        <div x-show="activeAccordion === 1" x-collapse class="px-6 pb-6 text-gray-400 text-sm leading-relaxed">
+                            We recommend a minimum media spend of $3,000/month to gather enough data for effective optimization. Our management fee is separate.
+                        </div>
+                    </div>
+                    <div class="border border-white/10 rounded-xl overflow-hidden bg-white/5">
+                        <button @click="activeAccordion = activeAccordion === 2 ? null : 2" class="w-full flex items-center justify-between p-6 text-left hover:bg-white/5 transition-colors">
+                            <span class="font-bold text-white">Which platforms are best for me?</span>
+                            <i :class="activeAccordion === 2 ? 'rotate-180' : ''" data-lucide="chevron-down" class="w-5 h-5 text-codexa-accent transition-transform duration-300"></i>
+                        </button>
+                        <div x-show="activeAccordion === 2" x-collapse class="px-6 pb-6 text-gray-400 text-sm leading-relaxed">
+                            It depends on your audience. B2B excels on LinkedIn, while D2C ecommerce thrives on Meta and TikTok. We help you choose the right mix.
+                        </div>
+                    </div>
+                    <div class="border border-white/10 rounded-xl overflow-hidden bg-white/5">
+                        <button @click="activeAccordion = activeAccordion === 3 ? null : 3" class="w-full flex items-center justify-between p-6 text-left hover:bg-white/5 transition-colors">
+                            <span class="font-bold text-white">How do you track ROI?</span>
+                            <i :class="activeAccordion === 3 ? 'rotate-180' : ''" data-lucide="chevron-down" class="w-5 h-5 text-codexa-accent transition-transform duration-300"></i>
+                        </button>
+                        <div x-show="activeAccordion === 3" x-collapse class="px-6 pb-6 text-gray-400 text-sm leading-relaxed">
+                            We use advanced server-side tracking (CAPI) and GA4 to attribute conversions accurately, giving you a transparent view of your Return on Ad Spend (ROAS).
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <section class="py-32 text-center border-t border-white/10">
             <div class="container mx-auto px-6">
                 <h2 class="font-display text-4xl md:text-6xl font-black uppercase mb-8">Scale your growth.</h2>
