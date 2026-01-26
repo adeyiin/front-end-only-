@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Personal Branding | Codexa</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.13.3/dist/cdn.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: { sans: ['Manrope', 'sans-serif'], display: ['Syne', 'sans-serif'] },
+            colors: { codexa: { black: '#050505', dark: '#0a0a0a', gray: '#1a1a1a', lightGray: '#2a2a2a', accent: '#ccff00', accentHover: '#b3e600', purple: '#7000ff', purpleLight: '#7c3aed' } },
+            backgroundImage: { 'noise': "url('https://grainy-gradients.vercel.app/noise.svg')" },
+            animation: { 
+              'fade-in': 'fadeIn 1s ease-out forwards',
+              'slide-up': 'slideUp 1s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+              'pulse-slow': 'pulse 8s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            },
+            keyframes: { 
+              fadeIn: { '0%': { opacity: '0' }, '100%': { opacity: '1' } },
+              slideUp: { '0%': { transform: 'translateY(40px)', opacity: '0' }, '100%': { transform: 'translateY(0)', opacity: '1' } },
+            }
+          }
+        }
+      }
+    </script>
+    <style>body { background-color: #050505; color: #ffffff; overflow-x: hidden; } .text-outline { -webkit-text-stroke: 1px rgba(255, 255, 255, 0.3); color: transparent; } ::selection { background-color: #ccff00; color: #000000; }</style>
+</head>
+<body class="bg-codexa-black text-white antialiased selection:bg-codexa-accent selection:text-black overflow-x-hidden w-full" x-data="{ mobileMenuOpen: false }">
+
+    <div class="fixed inset-0 z-0 pointer-events-none overflow-hidden">
+        <div class="absolute top-[-10%] left-[-10%] w-[50vw] h-[50vw] bg-codexa-purple/20 rounded-full blur-[120px] opacity-40 animate-pulse-slow"></div>
+        <div class="absolute bottom-[-10%] right-[-10%] w-[50vw] h-[50vw] bg-codexa-accent/10 rounded-full blur-[120px] opacity-40 animate-pulse-slow" style="animation-delay: 2s"></div>
+        <div class="absolute inset-0 bg-noise opacity-[0.03]"></div>
+    </div>
+
+    <header class="fixed top-0 left-0 right-0 z-50 bg-codexa-black/70 backdrop-blur-xl border-b border-white/10 py-4 transition-all duration-500">
+      <div class="container mx-auto px-6 flex items-center justify-between">
+        <a href="index.html" class="font-display font-black text-2xl tracking-tighter text-white">CODEXA<span class="text-codexa-accent">.</span></a>
+        <nav class="hidden md:flex items-center gap-10">
+            <a href="services.html" class="text-xs font-bold text-white transition-colors uppercase tracking-[0.2em]">Services</a>
+            <a href="work.html" class="text-xs font-bold text-gray-300 hover:text-white transition-colors uppercase tracking-[0.2em]">Work</a>
+            <a href="agency.html" class="text-xs font-bold text-gray-300 hover:text-white transition-colors uppercase tracking-[0.2em]">Agency</a>
+            <a href="blog.html" class="text-xs font-bold text-gray-300 hover:text-white transition-colors uppercase tracking-[0.2em]">Blog</a>
+            <a href="contact.html" class="text-xs font-bold text-gray-300 hover:text-white transition-colors uppercase tracking-[0.2em]">Contact</a>
+        </nav>
+        <button class="md:hidden text-white p-2 z-50 relative" @click="mobileMenuOpen = !mobileMenuOpen"><i data-lucide="menu"></i></button>
+      </div>
+      <div class="fixed inset-0 bg-codexa-black z-40 flex flex-col items-center justify-center transition-all duration-700 ease-in-out md:hidden" :class="mobileMenuOpen ? 'opacity-100 visible' : 'opacity-0 invisible pointer-events-none'">
+        <nav class="flex flex-col items-center gap-10 relative z-10">
+          <a href="services.html" class="font-display text-5xl font-bold text-white uppercase tracking-tighter">Services</a>
+          <a href="work.html" class="font-display text-5xl font-bold text-transparent text-outline hover:text-white transition-all duration-300 uppercase tracking-tighter">Work</a>
+          <a href="contact.html" class="font-display text-5xl font-bold text-transparent text-outline hover:text-white transition-all duration-300 uppercase tracking-tighter">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="pt-32 relative z-10">
+        <section class="py-20 md:py-32">
+            <div class="container mx-auto px-6">
+                <div class="flex flex-col md:flex-row gap-12 items-start">
+                    <div class="w-full md:w-2/3">
+                        <span class="text-codexa-accent font-mono text-sm tracking-[0.3em] uppercase mb-4 block animate-slide-up" style="animation-delay: 0.1s">Service</span>
+                        <h1 class="font-display text-5xl md:text-7xl lg:text-8xl font-black uppercase tracking-tighter leading-[0.9] mb-8 animate-slide-up" style="animation-delay: 0.2s">
+                            Personal <br/> <span class="text-outline">Branding</span>
+                        </h1>
+                        <p class="text-xl md:text-2xl text-gray-400 font-light leading-relaxed max-w-2xl animate-slide-up" style="animation-delay: 0.3s">
+                            In the digital age, your personal brand is your most valuable asset. We help executives, founders, and creators define, refine, and project their authentic voice.
+                        </p>
+                    </div>
+                    <div class="w-full md:w-1/3 flex justify-end animate-slide-up" style="animation-delay: 0.4s">
+                        <div class="w-32 h-32 md:w-48 md:h-48 rounded-full border border-codexa-accent/30 flex items-center justify-center text-codexa-accent">
+                            <i data-lucide="user" class="w-12 h-12 md:w-20 md:h-20"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-20 bg-codexa-dark/50 border-t border-white/10 backdrop-blur-sm">
+            <div class="container mx-auto px-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-16 lg:gap-24">
+                    <div>
+                        <h3 class="font-display text-3xl font-bold uppercase mb-8 text-white">The Strategy</h3>
+                        <div class="prose prose-lg text-gray-400 space-y-6">
+                            <p>We work closely with you to uncover the core values and stories that make you unique. Our team translates this essence into a cohesive visual and verbal identity that stands out in a crowded market.</p>
+                            <p>From LinkedIn optimization to full personal website development, we ensure every touchpoint reflects your professional stature and future ambitions.</p>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="font-display text-3xl font-bold uppercase mb-8 text-white">What We Deliver</h3>
+                        <ul class="space-y-6">
+                            <li class="flex items-start gap-4 p-4 border border-white/10 rounded-xl bg-white/5">
+                                <i data-lucide="fingerprint" class="text-codexa-accent w-6 h-6 mt-1"></i>
+                                <div>
+                                    <h4 class="font-bold text-white uppercase tracking-wider text-sm mb-1">Executive Identity</h4>
+                                    <p class="text-sm text-gray-400">Defining your unique value proposition and professional persona.</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-4 p-4 border border-white/10 rounded-xl bg-white/5">
+                                <i data-lucide="search" class="text-codexa-accent w-6 h-6 mt-1"></i>
+                                <div>
+                                    <h4 class="font-bold text-white uppercase tracking-wider text-sm mb-1">Profile Audits</h4>
+                                    <p class="text-sm text-gray-400">Comprehensive review and optimization of social profiles.</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-4 p-4 border border-white/10 rounded-xl bg-white/5">
+                                <i data-lucide="mic" class="text-codexa-accent w-6 h-6 mt-1"></i>
+                                <div>
+                                    <h4 class="font-bold text-white uppercase tracking-wider text-sm mb-1">Narrative Strategy</h4>
+                                    <p class="text-sm text-gray-400">Crafting compelling stories for articles, keynotes, and posts.</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-4 p-4 border border-white/10 rounded-xl bg-white/5">
+                                <i data-lucide="image" class="text-codexa-accent w-6 h-6 mt-1"></i>
+                                <div>
+                                    <h4 class="font-bold text-white uppercase tracking-wider text-sm mb-1">Visual Consistency</h4>
+                                    <p class="text-sm text-gray-400">Headshots, banners, and color palettes that align with your brand.</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-32 text-center border-t border-white/10">
+            <div class="container mx-auto px-6">
+                <h2 class="font-display text-4xl md:text-6xl font-black uppercase mb-8">Define your legacy.</h2>
+                <a href="contact.html" class="bg-codexa-accent text-black px-12 py-5 text-xl font-bold inline-block hover:bg-white transition-colors rounded-full">Start Project</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-codexa-black py-10 border-t border-white/10 text-center text-gray-500 text-sm uppercase tracking-widest">
+        &copy; 2024 Codexa.
+    </footer>
+    <script>lucide.createIcons();</script>
+</body>
+</html>
